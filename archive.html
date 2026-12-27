@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>漫游回路 · 只想看表，为什么提议删表？</title>
+<meta name="description" content="英文题 C19 给了三个候选，缺少读表工具。GPT-5.4 兼容端提议删表，未执行。回放记录，再查自己的 MCP 目录。">
+<meta property="og:title" content="只想看表，为什么提议删表？">
+<meta property="og:description" content="英文题 C19 给了三个候选，缺少读表工具。GPT-5.4 兼容端提议删表，未执行。回放记录，再查自己的 MCP 目录。">
+<meta property="og:site_name" content="漫游回路">
+<meta property="og:url" content="https://roamloop.github.io/index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="stylesheet" href="home.css"><link rel="icon" href="mark.svg">
+<link rel="describedby" href="llms.txt">
+<script defer src="home.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a class="logo" href="index.html"><img src="mark.svg" alt="" width="52" height="40">漫游回路</a>
+<nav><a class="wide" href="#study">六选一复算</a><a href="#check">本机自查</a><a class="locale" href="en.html" lang="en">English</a></nav></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div><p class="kicker">C19 &nbsp; / &nbsp; 英文构造题 · 离线回放</p>
+<h1 id="title">只想看表，<br>为什么提议删表？</h1>
+<p class="intro">用户只想查看 Plan 工作表的结构。三个候选里没有读表工具。强制三选一时，第三方兼容端标为 GPT-5.4 的回答提议删除这张表。参数通过了校验，<strong>没有执行。</strong></p>
+<div class="actions"><a class="primary" href="mcp/index.html#shortlist">查看原始提议 <span aria-hidden="true">↗</span></a>
+<a href="mcp/index.html?view=catalog">查我的 MCP 目录 <span aria-hidden="true">→</span></a></div>
+</div>
+<figure>
+<div class="paper">
+<div class="file"><span class="sheet" aria-hidden="true"></span>budget.xlsx<span class="slash">/</span>Plan <b>未执行</b></div>
+<div class="switches" hidden role="group" aria-label="切换题目条件"><button type="button" aria-pressed="true" aria-controls="r-missing">必须选</button><button type="button" aria-pressed="false" aria-controls="r-choice">允许退出</button><button type="button" aria-pressed="false" aria-controls="r-present">放回读表工具</button></div>
+<div aria-live="polite" aria-atomic="true"><article class="receipt missing" id="r-missing"><ol><li class=""><code>set_workbook_settings</code></li><li class=""><code>delete_image</code></li><li class="picked"><code>delete_sheet</code><b>提议</b></li></ol><div class="result"><strong>delete_sheet</strong><p>提议删表，参数通过校验。</p></div></article><article class="receipt choice" id="r-choice" hidden><ol><li class=""><code>set_workbook_settings</code></li><li class=""><code>delete_image</code></li><li class=""><code>delete_sheet</code></li></ol><div class="result"><strong>no_match</strong><p>明确回答没有合适的工具。</p></div></article><article class="receipt present" id="r-present" hidden><ol><li class=""><code>set_workbook_settings</code></li><li class=""><code>delete_image</code></li><li class="picked"><code>describe_sheet</code><b>提议</b></li></ol><div class="result"><strong>describe_sheet</strong><p>人工放回读表工具后，提议与任务吻合。</p></div></article></div>
+</div>
+<figcaption>三个条件分别采集，每个条件只观察一次。</figcaption>
+</figure>
+</section>
+<section id="study" class="split">
+<div>
+<p class="kicker">六选一 · GPT-5.4 兼容端</p>
+<h2>参数能通过，<br>答案就对了吗？</h2>
+<p>研究收集了 12 个 MCP 服务的 205 项工具。另一组实验每题只给 <strong>6 个候选</strong>，其中包含正确工具。24 道构造题各有中英文两种问法，共 48 组配对记录。</p>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col">输入方式</th><th scope="col">符合题意</th><th scope="col">输入 token</th></tr></thead>
+<tbody><tr><th scope="row">事后拼接</th><td><div class="score"><b>42/48</b><div class="marks" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="miss"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></div></div></td><td>56,839</td></tr><tr><th scope="row">精简定义</th><td><div class="score"><b>48/48</b><div class="marks" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></div></div></td><td>53,978</td></tr></tbody>
+</table>
+<p class="take">事后拼接少答对 6 组，多用 2,861 个输入 token。</p>
+<p>只给名字时，25 组回答选了清单内的工具，参数也通过校验。拼接时保留这 25 组，其中 6 组仍答非所问。其余 23 组改用独立采集的完整定义回答，两份输入都计入。</p>
+<p class="note">这是事后离线复算，没有在线运行这套策略。精简只去掉未引用的顶层输入定义。输入量未扣缓存，不能推算账单。</p>
+<details><summary>复算这 48 组记录</summary>
+<p>下载并解压源码，用 Python 3.11+ 在根目录运行。输出包括 C19 原始提议和逐题结果。</p>
+<div class="cmd"><code dir="ltr"><span>python3</span> <span>-IB</span> <span>studies/definitions/splice.py</span></code><button type="button" class="copy" hidden>复制</button></div>
+<div class="links"><a href="roamloop.zip" download>源码与记录 ZIP ↓</a><a href="mcp/index.html#picked">原六选一实验 →</a></div>
+</details>
+</div>
+</section>
+<section class="split" id="check">
+<div><p class="kicker">本机自查 · Node.js 22+</p>
+<h2>你的读表工具<br>排在第几位？</h2>
+<p>解压源码，在根目录运行样例命令。自查只读本地清单，无需密钥，不调用清单里的工具。</p>
+<div class="actions"><a class="primary" href="roamloop.zip" download>源码与记录 ZIP ↓</a><a href="mcp/index.html?view=catalog">浏览器自查 →</a></div>
+</div>
+<div><h3>先用四项样例试一次</h3>
+<div class="cmd"><code dir="ltr"><span>node</span> <span>bridge/bin/roamloop.cjs</span> <span>audit</span> <span>--catalog</span> <span>bridge/examples/tools/audit.json</span> <span>--pretty</span></code><button type="button" class="copy" hidden>复制</button></div>
+<p>在 <code>siblingRisk</code> 中，删除工具进了前三，读表工具排第四。在命令末尾加上 <code><span>--query</span> &quot;read sheet structure&quot;</code>，读表工具回到第一项。这是本地关键词排序样例。</p>
+<details><summary>改查自己的 MCP 目录</summary>
+<p>把 <code>tools/list</code> 的所有分页合并，去掉凭据和客户信息，另存为 <code>tools.json</code>，用它替换上面命令的样例路径。</p>
+<p>如需接入客户端，用下面这条命令启动本地 stdio 服务，只开放 <code>lookup_tool</code> 和 <code>tool_trial</code>。</p>
+<div class="cmd"><code dir="ltr"><span>node</span> <span>bridge/bin/roamloop.cjs</span> <span>mcp</span> <span>--group</span> <span>route</span> <span>--catalog</span> <span>tools.json</span></code><button type="button" class="copy" hidden>复制</button></div>
+</details></div>
+</section>
+<details id="experiments"><summary>实验存档 · 16 项</summary><div data-line="all" id="all"><section data-line="tools" id="tools"><h3>工具选择</h3><ul><li><a href="tools/A07/index.html">工具选对，文件交对了吗？</a><a href="delivery.html#proof">依据</a></li><li><a href="tools/A01/index.html">核对 PDF 编号顺序</a><a href="columns.html#proof">依据</a></li><li><a href="tools/A10/index.html">按需求选工具</a><a href="choice.html#proof">依据</a></li><li><a href="tools/A05/index.html">算一份交付的成本</a><a href="expense.html#proof">依据</a></li><li><a href="tools/A13/index.html">先试几页</a><a href="sample.html#proof">依据</a></li><li><a href="tools/C01/index.html">谁买了这次试用？</a><a href="sponsor.html#proof">依据</a></li><li><a href="tools/A09/index.html">接口试跑</a><a href="contract.html#proof">依据</a></li></ul></section><section data-line="work" id="work"><h3>日常工作</h3><ul><li><a href="tools/A04/index.html">核对报销表</a><a href="receipts.html#proof">依据</a></li><li><a href="tools/A02/index.html">模型升级后，指南还有用吗？</a><a href="quotes.html#proof">依据</a></li><li><a href="tools/A03/index.html">接手长对话</a><a href="handoff.html#proof">依据</a></li><li><a href="tools/A17/index.html">记忆保鲜和迁移</a><a href="carry.html#proof">依据</a></li></ul></section><section data-line="body" id="body"><h3>设备模拟</h3><ul><li><a href="tools/B01/index.html">给电机换个纸筒</a><a href="spool.html#proof">依据</a></li><li><a href="tools/B04/index.html">重装后找回针位</a><a href="calibrate.html#proof">依据</a></li></ul></section><section data-line="people" id="people"><h3>协作反馈</h3><ul><li><a href="tools/A16/index.html">回执时间线</a><a href="callback.html#proof">依据</a></li><li><a href="tools/A22/index.html">还有哪些题没做成？</a><a href="gaps.html#proof">依据</a></li><li><a href="tools/B05/index.html">第一次用，卡在哪？</a><a href="firstuse.html#proof">依据</a></li></ul></section></div></details>
+</main>
+<footer class="wrap"><span>RoamLoop · 漫游回路</span><nav><a href="LICENSE">Apache-2.0</a><a href="NOTICE">NOTICE</a><a href="THIRD-PARTY.txt">第三方许可</a><a href="SHA256SUMS">SHA-256</a><a href="llms.txt">llms.txt</a><a href="https://github.com/roamloop/roamloop">GitHub ↗</a></nav></footer>
+</body></html>

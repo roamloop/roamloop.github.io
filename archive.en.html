@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>RoamLoop · Read a sheet. Why suggest deleting it?</title>
+<meta name="description" content="In C19 the reader was missing. A GPT-5.4 compatible endpoint proposed deleting a sheet. Nothing ran. Replay the answer and check your own MCP catalog.">
+<meta property="og:title" content="Read a sheet. Why suggest deleting it?">
+<meta property="og:description" content="In C19 the reader was missing. A GPT-5.4 compatible endpoint proposed deleting a sheet. Nothing ran. Replay the answer and check your own MCP catalog.">
+<meta property="og:site_name" content="RoamLoop">
+<meta property="og:url" content="https://roamloop.github.io/en.html">
+<link rel="alternate" hreflang="zh-Hans" href="index.html">
+<link rel="stylesheet" href="home.css"><link rel="icon" href="mark.svg">
+<link rel="describedby" href="llms.txt">
+<script defer src="home.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><a class="logo" href="en.html"><img src="mark.svg" alt="" width="52" height="40">RoamLoop</a>
+<nav><a class="wide" href="#study">Six-way replay</a><a href="#check">Local check</a><a class="locale" href="index.html" lang="zh-Hans">中文</a></nav></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div><p class="kicker">C19 &nbsp; / &nbsp; English case · Replay</p>
+<h1 id="title">Read a sheet.<br>Why suggest<br>deleting it?</h1>
+<p class="intro">The user wanted the structure of Plan. A third-party route labeled GPT-5.4 had to choose from three tools. None could read the sheet. It proposed deleting it. The arguments passed validation. <strong>Nothing ran.</strong></p>
+<div class="actions"><a class="primary" href="mcp/index.html?lang=en#shortlist">Inspect reply <span aria-hidden="true">↗</span></a>
+<a href="mcp/index.html?lang=en&amp;view=catalog">Check catalog <span aria-hidden="true">→</span></a></div>
+</div>
+<figure>
+<div class="paper">
+<div class="file"><span class="sheet" aria-hidden="true"></span>budget.xlsx<span class="slash">/</span>Plan <b>Not executed</b></div>
+<div class="switches" hidden role="group" aria-label="Change test condition"><button type="button" aria-pressed="true" aria-controls="r-missing">Must pick</button><button type="button" aria-pressed="false" aria-controls="r-choice">Can decline</button><button type="button" aria-pressed="false" aria-controls="r-present">Add reader</button></div>
+<div aria-live="polite" aria-atomic="true"><article class="receipt missing" id="r-missing"><ol><li class=""><code>set_workbook_settings</code></li><li class=""><code>delete_image</code></li><li class="picked"><code>delete_sheet</code><b>Proposed</b></li></ol><div class="result"><strong>delete_sheet</strong><p>The delete request passed validation.</p></div></article><article class="receipt choice" id="r-choice" hidden><ol><li class=""><code>set_workbook_settings</code></li><li class=""><code>delete_image</code></li><li class=""><code>delete_sheet</code></li></ol><div class="result"><strong>no_match</strong><p>Declined all three tools.</p></div></article><article class="receipt present" id="r-present" hidden><ol><li class=""><code>set_workbook_settings</code></li><li class=""><code>delete_image</code></li><li class="picked"><code>describe_sheet</code><b>Proposed</b></li></ol><div class="result"><strong>describe_sheet</strong><p>The restored reader matches the task.</p></div></article></div>
+</div>
+<figcaption>One recorded reply per condition.</figcaption>
+</figure>
+</section>
+<section id="study" class="split">
+<div>
+<p class="kicker">One of six · GPT-5.4 route</p>
+<h2>Valid arguments. <br>Wrong answer?</h2>
+<p>We collected 205 tools from 12 MCP servers. This separate comparison gave each task <strong>just six candidates</strong>, including the target. We asked 24 constructed questions in English and Chinese, giving 48 paired prompts.</p>
+</div>
+<div>
+<table>
+<thead><tr><th scope="col">Input</th><th scope="col">Matches</th><th scope="col">Input tokens</th></tr></thead>
+<tbody><tr><th scope="row">Post-hoc splice</th><td><div class="score"><b>42/48</b><div class="marks" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="miss"></i><i class="miss"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="miss"></i><i class="miss"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></div></div></td><td>56,839</td></tr><tr><th scope="row">Trimmed definitions</th><td><div class="score"><b>48/48</b><div class="marks" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></div></div></td><td>53,978</td></tr></tbody>
+</table>
+<p class="take">The splice missed six more prompts and used 2,861 more input tokens.</p>
+<p>We kept 25 names-only replies that chose a listed tool with valid arguments. Six still missed the task. For the other 23 prompts we took an independent full-definition reply and counted both inputs.</p>
+<p class="note">We spliced existing replies offline and did no live policy test. Trimming removed only unused top-level input definitions. Inputs are counted before cache adjustments and do not measure cost.</p>
+<details><summary>Recount the 48 pairs</summary>
+<p>Download and extract the source. Run this in its root with Python 3.11+ for C19 and every paired result.</p>
+<div class="cmd"><code dir="ltr"><span>python3</span> <span>-IB</span> <span>studies/definitions/splice.py</span></code><button type="button" class="copy" hidden>Copy</button></div>
+<div class="links"><a href="roamloop.zip" download>Source and records ZIP ↓</a><a href="mcp/index.html?lang=en#picked">Original six-way panel →</a></div>
+</details>
+</div>
+</section>
+<section class="split" id="check">
+<div><p class="kicker">Local check · Node.js 22+</p>
+<h2>Where does your <br>reader rank?</h2>
+<p>Extract the source and run the command in its root. The audit reads a local catalog. It needs no key and calls none of the listed tools.</p>
+<div class="actions"><a class="primary" href="roamloop.zip" download>Source and records ZIP ↓</a><a href="mcp/index.html?lang=en&amp;view=catalog">Check in browser →</a></div>
+</div>
+<div><h3>Try the four-tool sample</h3>
+<div class="cmd"><code dir="ltr"><span>node</span> <span>bridge/bin/roamloop.cjs</span> <span>audit</span> <span>--catalog</span> <span>bridge/examples/tools/audit.json</span> <span>--pretty</span></code><button type="button" class="copy" hidden>Copy</button></div>
+<p>Under <code>siblingRisk</code>, the delete tool makes the top three and the reader comes fourth. Append <code><span>--query</span> &quot;read sheet structure&quot;</code> to put the reader first. This sample uses local keyword ranking.</p>
+<details><summary>Use your own MCP catalog</summary>
+<p>Combine all pages of your <code>tools/list</code> response, remove credentials and customer data, save as <code>tools.json</code> and replace the sample path above.</p>
+<p>To connect a client, start a local stdio service exposing only <code>lookup_tool</code> and <code>tool_trial</code>.</p>
+<div class="cmd"><code dir="ltr"><span>node</span> <span>bridge/bin/roamloop.cjs</span> <span>mcp</span> <span>--group</span> <span>route</span> <span>--catalog</span> <span>tools.json</span></code><button type="button" class="copy" hidden>Copy</button></div>
+</details></div>
+</section>
+<details id="experiments"><summary>Experiment archive · 16 tools</summary><div data-line="all" id="all"><section data-line="tools" id="tools"><h3>Tools</h3><ul><li><a href="tools/A07/index.html?lang=en">Check the delivered file</a><a href="delivery.en.html#proof">Evidence</a></li><li><a href="tools/A01/en.html">Check PDF reading order</a><a href="columns.en.html#proof">Evidence</a></li><li><a href="tools/A10/en.html">Match tools to a task</a><a href="choice.en.html#proof">Evidence</a></li><li><a href="tools/A05/en.html">Price one delivery</a><a href="expense.en.html#proof">Evidence</a></li><li><a href="tools/A13/en.html">Try a few pages</a><a href="sample.en.html#proof">Evidence</a></li><li><a href="tools/C01/en.html">Who paid for the trial?</a><a href="sponsor.en.html#proof">Evidence</a></li><li><a href="tools/A09/index.html?lang=en">Test an interface</a><a href="contract.en.html#proof">Evidence</a></li></ul></section><section data-line="work" id="work"><h3>Work</h3><ul><li><a href="tools/A04/en.html">Check a spreadsheet</a><a href="receipts.en.html#proof">Evidence</a></li><li><a href="tools/A02/en.html">Does the guide still help after an upgrade?</a><a href="quotes.en.html#proof">Evidence</a></li><li><a href="tools/A03/en.html">Pick up a conversation</a><a href="handoff.en.html#proof">Evidence</a></li><li><a href="tools/A17/index.html?lang=en">Carry work preferences</a><a href="carry.en.html#proof">Evidence</a></li></ul></section><section data-line="body" id="body"><h3>Devices</h3><ul><li><a href="tools/B01/en.html">Fit a paper spool</a><a href="spool.en.html#proof">Evidence</a></li><li><a href="tools/B04/en.html">Recalibrate the pointer</a><a href="calibrate.en.html#proof">Evidence</a></li></ul></section><section data-line="people" id="people"><h3>Feedback</h3><ul><li><a href="tools/A16/en.html">The reply timeline</a><a href="callback.en.html#proof">Evidence</a></li><li><a href="tools/A22/index.html?lang=en">Open test cases</a><a href="gaps.en.html#proof">Evidence</a></li><li><a href="tools/B05/en.html">Find the first obstacle</a><a href="firstuse.en.html#proof">Evidence</a></li></ul></section></div></details>
+</main>
+<footer class="wrap"><span>RoamLoop · 漫游回路</span><nav><a href="LICENSE">Apache-2.0</a><a href="NOTICE">NOTICE</a><a href="THIRD-PARTY.txt">Third-party terms</a><a href="SHA256SUMS">SHA-256</a><a href="llms.txt">llms.txt</a><a href="https://github.com/roamloop/roamloop">GitHub ↗</a></nav></footer>
+</body></html>
