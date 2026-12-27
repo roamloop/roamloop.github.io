@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-IlFHgumkNmNgELTn1U3VmSAq6Pch0dgDWRHNeqL8GDY='; script-src 'sha256-Bdr0/PeeJw6QlBaFnSV84CvWhtfbsAQzRVl1yOYpWGk='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDMyIDI0KSI+CiAgICA8cGF0aCBkPSJNMzIgMjRDMjcgMTYgMjMgMTEgMTcgMTFhMTMgMTMgMCAwIDAgMCAyNmM2IDAgMTAtNSAxNS0xM3M5LTEzIDE1LTEzYTEzIDEzIDAgMCAxIDAgMjZjLTYgMC0xMC01LTE1LTEzWiIgc3Ryb2tlPSIjMTczZTM1IiBzdHJva2Utd2lkdGg9IjcuNSIvPgogICAgPHBhdGggZD0iTTI0IDM1UTI4IDMyIDMyIDI0VDQwIDEzIiBzdHJva2U9IiNmMzljMzMiIHN0cm9rZS13aWR0aD0iNy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjQ3IiBjeT0iMjQiIHI9IjQiIGZpbGw9IiNmMzljMzMiLz4KICA8L2c+Cjwvc3ZnPg==">
+<title>Two boxes · RoamLoop</title>
+<style>:root{--ink:#172f29;--muted:#4b635b;--teal:#075c50;--edge:#cdd7ce;--white:#fffffb;--amber:#ffd38d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;background:#f8f8f1;color:var(--ink);max-width:1120px;padding:0 36px 50px;font:17px/1.52 system-ui,"PingFang SC",sans-serif}
+header,footer,.top,.actions,.brand,.head,.box,.name,.result{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:19px 0;border-bottom:1px solid var(--edge)}
+a,button{color:var(--teal);text-underline-offset:.22em}
+.brand{font-size:24px;color:var(--ink);text-decoration:none;font-weight:720;letter-spacing:-.04em;gap:8px}
+.brand svg{width:38px;height:32px}
+header button{background:none;border:0;padding:8px 4px}
+button,select{font:inherit;cursor:pointer;font-size:16px;border:1px solid #aebfb5;min-height:44px;padding:10px 14px;border-radius:7px;background:var(--white)}
+button:hover{background:#e2eee9}
+a:focus-visible,button:focus-visible,select:focus-visible{outline-offset:4px;outline:3px solid #b36918}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4vw,50px);line-height:1.16;letter-spacing:-.045em;text-wrap:balance;margin:15px 0}
+:lang(zh-CN) h1{line-height:1.28;letter-spacing:-.025em}
+h2{font-size:21px;font-weight:650;line-height:1.4;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:660;margin-bottom:10px}
+h3:focus,h1:focus{outline:none}
+main{padding:35px 0}
+p{color:var(--muted)}
+#sub{font-size:18px;max-width:80ch}
+.top,#kicker{font-weight:600;font-size:16px;color:var(--teal)}
+.top{justify-content:flex-start;gap:6px 20px}
+#position{font-variant-numeric:tabular-nums}
+.stage{display:grid;grid-template-columns:1.36fr 1fr;gap:36px;margin-top:30px;align-items:start}
+article{padding-top:20px;border-top:2px solid var(--ink)}
+#route{margin:9px 0 14px;color:var(--muted);font-size:16px}
+#store{display:flex;flex-wrap:wrap;gap:7px 24px;line-height:1.5}
+#store span{font-variant-numeric:tabular-nums}
+#warehouse{margin-top:23px;font-variant-numeric:tabular-nums}
+.head,.box{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--edge)}
+.head{padding:10px 0;font-size:16px;color:var(--muted);border-top:1px solid var(--edge)}
+.box b,.box span{display:block}
+.box span{white-space:pre-wrap;word-spacing:.08em}
+.row b,.row span{overflow-wrap:anywhere}
+.box small{display:block;font-size:15px;color:var(--muted);margin-top:3px}
+.read{margin-bottom:18px}
+.name{color:var(--teal);font-size:17px;font-weight:640;margin-bottom:6px}
+#foot,#help{color:var(--muted);font-size:15px;margin-top:14px}
+aside{padding:25px 26px 24px;border-radius:13px;background:#e9f0e9}
+#choices{display:flex;gap:9px;flex-direction:column;margin-top:18px}
+#choices button{text-align:left;color:var(--ink);padding:12px 15px}
+#choices button b{display:block;font-size:17px;font-weight:630}
+#choices button span{display:block;font-size:15px;color:var(--muted);line-height:1.36;margin-top:3px}
+#choices button:hover{background:var(--white);border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}
+#choices button:last-child{background:transparent;border-color:transparent;color:var(--teal);text-decoration:underline}
+#answer p{font-size:16px;margin-top:14px;color:var(--ink)}
+#answer .result{border-bottom:1px solid #c4d5c9;font-size:16px;padding:8px 0}
+#answer .result b{font-weight:630}
+label{display:block;font-size:16px;margin:18px 0 8px}
+select,.primary{display:block;max-width:100%;width:100%}
+.primary{background:var(--teal);border:0;color:white;font-weight:600;padding:13px 16px}
+.primary:hover{background:#064940}
+#next{margin-top:15px}
+#wrap .primary{width:auto}
+#wrap .actions{justify-content:flex-start;margin-top:22px}
+#table{margin:24px 0}
+.row{border-bottom:1px solid var(--edge);display:grid;gap:8px;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:baseline;padding:12px 0}
+.row:first-child{font-size:15px;color:var(--muted)}
+.row b{font-weight:640}
+.row .diff{color:#9c401c}
+details{margin-top:25px;max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+summary{cursor:pointer;color:var(--teal)}
+footer{border:0;border-top:1px solid var(--edge);font-size:15px;color:var(--muted)}
+@media(max-width:870px){
+ body{padding-inline:23px}.stage{gap:23px;grid-template-columns:1.18fr 1fr}aside{padding:18px}
+ .box,.head{font-size:16px}
+}
+@media(max-width:740px){
+ .stage{grid-template-columns:minmax(0,1fr);gap:21px;margin-top:23px}
+ main{padding:22px 0}header{padding:10px 0}.top{font-size:15px}h1{font-size:32px}
+ body{padding-inline:17px}
+ #sub{font-size:17px}#warehouse{margin-top:17px}
+ .brand{font-size:21px}.brand svg{width:31px}header .actions{gap:8px}
+ header button{padding:6px 2px;font-size:15px}
+ .box,.head{gap:7px;padding:10px 0;font-size:15px;grid-template-columns:1.1fr 1fr 1fr}
+ .box small{font-size:14px}#foot,#help{font-size:15px}
+ .row{grid-template-columns:1fr 1fr;font-size:16px;gap:9px}
+ .row:first-child{display:none}
+ .row span:before{content:attr(data-head);display:block;font-size:14px;color:var(--muted)}
+ .row b{grid-column:1/-1}
+ #wrap .primary{width:100%}
+}
+@media(max-width:375px){.brand{font-size:18px}body{padding-inline:12px}header button{font-size:14px}#store{font-size:16px;gap:8px 15px}.box,.head{font-size:14px;gap:3px}aside{padding:15px}}
+
+#changes{max-width:930px}
+#tabBar{display:flex;gap:6px 20px;flex-wrap:wrap;margin:0 0 18px}
+#tabBar button{padding:4px 0;background:none;color:var(--muted);font-size:16px;border:0;border-radius:0;border-bottom:3px solid transparent}
+#tabBar button[aria-pressed=true]{font-weight:650;border-color:var(--teal);color:var(--teal)}
+#changeSub,#changeNote{font-size:18px;max-width:74ch}
+.compareTables{border-top:2px solid var(--ink);margin:28px auto 22px}
+.caseRow{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;align-items:baseline;column-gap:15px;padding:14px 0;border-bottom:1px solid var(--edge)}
+.caseRow:first-child{color:var(--muted);font-size:16px}
+.caseRow b{font-weight:650}
+.caseRow .new{font-weight:640;color:#873818}
+.caseRow .mended{font-weight:640;color:var(--teal)}
+.caseRow p{grid-column:1/-1;max-width:78ch;margin-top:8px;font-size:16px}
+#changeActions{justify-content:flex-start;gap:13px;margin:22px 0 35px}
+#changeActions button{width:auto}
+#changes details{border-top:1px solid var(--edge);padding-top:18px}
+#changes summary{font-size:18px;font-weight:580}
+#changes details p{margin-top:10px;font-size:16px}
+#pairFiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-bottom:15px}
+#pairFiles input{display:block;max-width:100%;min-height:42px;font:inherit;margin-top:6px;color:var(--ink)}
+#compareError{color:#843514}
+#paired[disabled]{opacity:.5}
+#extras{margin-top:16px}
+@media(max-width:740px){
+ .caseRow{grid-template-columns:1fr 1fr;gap:12px 9px;font-size:16px}
+ .caseRow:first-child{display:none}
+ .caseRow b{grid-column:1/-1;font-size:17px}
+ .caseRow>span:before{content:attr(data-head);display:block;font-size:14px;color:var(--muted);font-weight:400}
+ .caseRow>span:nth-child(4){grid-column:1/-1}
+ .caseRow p{margin-top:0}
+ #tabBar{margin-bottom:17px;gap:4px 16px}
+ #tabBar button{min-height:38px}
+ #changeNote,#changeSub{font-size:17px}
+ #pairFiles{grid-template-columns:1fr;gap:0}
+ #changeActions button{width:100%}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://github.com/roamloop/roamloop-reconcile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg> RoamLoop</a>
+<div class="actions"><button id="restart"></button><button id="lang"></button></div></header>
+<main>
+<nav id="tabBar"><button id="single"></button><button id="two"></button></nav>
+<section id="changes" hidden>
+ <div class="top"><span id="changeMode"></span></div>
+ <h1 id="changeTitle" tabindex="-1"></h1>
+ <p id="changeSub"></p>
+ <div class="compareTables" id="sideBySide"></div>
+ <p id="changeNote"></p>
+ <div id="changeActions" class="actions">
+   <button id="showOrder" class="primary"></button>
+   <button id="exportDelta"></button>
+   <button id="clearPair" hidden></button>
+ </div>
+ <details id="compareMore">
+   <summary id="choosePair"></summary>
+   <p id="uploadHint"></p>
+   <div id="pairFiles">
+    <label><span id="firstLabel"></span><input id="firstFile" type="file" accept="application/json,.json"></label>
+    <label><span id="secondLabel"></span><input id="secondFile" type="file" accept="application/json,.json"></label>
+   </div>
+   <button id="comparePair"></button>
+   <p id="compareError" role="status"></p>
+ </details>
+ <details><summary id="howBuilt"></summary><p id="demoExplained"></p>
+ <pre id="compute"></pre><p id="exits"></p>
+ </details>
+</section>
+
+<section id="play">
+  <div class="top"><span id="position"></span><span id="mode"></span></div>
+  <h1 id="title"></h1><p id="sub"></p>
+  <div class="stage">
+    <article>
+      <h2 id="order"></h2>
+      <div id="route"></div>
+      <div id="store"></div>
+      <div id="warehouse"></div>
+      <p id="foot"></p>
+    </article>
+    <aside id="decision">
+      <h2 id="decide"></h2>
+      <div id="choices"></div>
+      <section id="feedback" hidden aria-live="polite">
+        <h3 id="headline" tabindex="-1"></h3>
+        <div id="answer"></div>
+        <label for="impact" id="why"></label>
+        <select id="impact"></select>
+        <button id="next" class="primary"></button>
+      </section>
+      <p id="help"></p>
+    </aside>
+  </div>
+</section>
+<section id="wrap" hidden>
+  <p id="kicker"></p>
+  <h1 id="summary" tabindex="-1"></h1>
+  <p id="totals"></p>
+  <div id="table"></div>
+  <p id="hint"></p>
+  <div class="actions"><button id="download" class="primary"></button><button id="list"></button></div>
+  <details><summary id="repeat"></summary><pre>python3 -IB acceptance/desk.py --compare handoff.json</pre><p id="post"></p></details>
+</section>
+</main>
+<footer><span id="scope"></span><a href="https://github.com/roamloop/roamloop-reconcile" id="source"></a></footer>
+<noscript>Open this local file with JavaScript or run python3 -IB acceptance/run.py from the source checkout.</noscript>
+<script>const trial = {"schema":"roamloop.release-trial.v1","worker":"0.2.0","mapping":{"shop":"fixture-green.myshopify.com","orders":[{"order":501,"warehouse_order":9001,"channel":71,"allocations":[{"fo":301,"fo_line":311,"order_line":51,"shipment":11,"product":401,"inventory":411,"qty":1},{"fo":301,"fo_line":311,"order_line":51,"shipment":12,"product":401,"inventory":411,"qty":2},{"fo":302,"fo_line":312,"order_line":52,"shipment":12,"product":402,"inventory":412,"qty":1},{"fo":302,"fo_line":312,"order_line":52,"shipment":11,"product":402,"inventory":412,"qty":2}]}]},"cases":{"R01":{"route":"full_order","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":"2026-07-02T15:10:00Z","id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Cancelled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]}]}}]},"R02":{"route":"full_order","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":"2026-07-02T15:10:00Z","id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Cancelled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]},"R03":{"route":"shipment_api","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":"2026-07-02T15:10:00Z","id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Partially Fulfilled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Completed","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]},"R04":{"route":"full_order","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":"2026-07-02T15:10:00Z","id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Cancelled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:09:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:09:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]},"R05":{"route":"native_request","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":null,"id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":null,"fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"OPEN","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":3,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Cancelled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]},"R06":{"route":"update","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":null,"id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":null,"fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"OPEN","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":3,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"OPEN","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":3,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Processing","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Processing","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Processing","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]},"R07":{"route":"full_order","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":"2026-07-02T15:10:00Z","id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Cancelled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]},"R08":{"route":"shipment_api","event":{"admin_graphql_api_id":"gid://shopify/Order/501","cancelled_at":"2026-07-02T15:10:00Z","id":501,"updated_at":"2026-07-02T15:11:00Z"},"reads":[{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Partially Fulfilled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Completed","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}},{"shopify":{"data":{"order":{"id":"gid://shopify/Order/501","updatedAt":"2026-07-02T15:11:00Z","cancelledAt":"2026-07-02T15:10:00Z","fulfillmentOrders":{"nodes":[{"id":"gid://shopify/FulfillmentOrder/301","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/311","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/51"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}},{"id":"gid://shopify/FulfillmentOrder/302","status":"CANCELLED","updatedAt":"2026-07-02T15:11:00Z","order":{"id":"gid://shopify/Order/501"},"fulfillmentHolds":[],"lineItems":{"nodes":[{"id":"gid://shopify/FulfillmentOrderLineItem/312","totalQuantity":3,"remainingQuantity":0,"lineItem":{"id":"gid://shopify/LineItem/52"}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}},"shipbob":{"id":9001,"channel":{"id":71},"status":"Cancelled","shipments":[{"id":11,"order_id":9001,"last_update_at":"2026-07-02T15:12:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":1}]},{"id":402,"inventory_items":[{"id":412,"quantity":2}]}]},{"id":12,"order_id":9001,"last_update_at":"2026-07-02T15:13:00Z","status":"Cancelled","products":[{"id":401,"inventory_items":[{"id":411,"quantity":2}]},{"id":402,"inventory_items":[{"id":412,"quantity":1}]}]}]}}]}},"evidence":{"R01":{"name":"same_totals_different_boxes","result":"review","rollup":"evidence_clear","reasons":["inventory_changed"]},"R02":{"name":"both_cancelled","result":"evidence_clear","rollup":"evidence_clear","reasons":[]},"R03":{"name":"one_completed","result":"review","rollup":"review","reasons":["completion_seen","shipment_not_cancelled","warehouse_fulfillment_seen","warehouse_order_not_cancelled"]},"R04":{"name":"warehouse_first","result":"review","rollup":"evidence_clear","reasons":["warehouse_before_trigger"]},"R05":{"name":"one_request","result":"review","rollup":"review","reasons":["partial_or_unconfirmed_cancel"]},"R06":{"name":"open_order","result":"observe","rollup":"observe","reasons":[]},"R07":{"name":"missing_fulfillment","result":"review","rollup":"review","reasons":["fulfillment_set_changed","store_line_set_changed"]},"R08":{"name":"conflicting_reads","result":"review","rollup":"review","reasons":["completion_seen","warehouse_fulfillment_seen"]}},"version":"22d883294485112c8cc1710ac13b6cc1505a8a91e46c62402f0d5c0e458dd186"}
+const diffDemo = {"schema":"roamloop.release-diff.v1","method":"synthetic_rule_demo","synthetic_only":true,"external_execution_verified":false,"worker":"0.2.0","deck":"22d883294485112c8cc1710ac13b6cc1505a8a91e46c62402f0d5c0e458dd186","before":{"same":7,"different":1,"unavailable":0},"after":{"same":7,"different":1,"unavailable":0},"prior_warehouse_first_key":"b3f99732e95942dd54d3a79e1b8ae6ce0bd8e81631a1d7dfebb78a298e544669","variances":[],"new_clear_conflicts":["one_completed"],"changed":["one_completed","warehouse_first"],"review":["one_completed"],"cases":[{"case":"same_totals_different_boxes","before":"review","after":"review","reference":"review","change":"unchanged","new_clear_conflict":false,"accepted_variance":false,"needs_check":false},{"case":"both_cancelled","before":"evidence_clear","after":"evidence_clear","reference":"evidence_clear","change":"unchanged","new_clear_conflict":false,"accepted_variance":false,"needs_check":false},{"case":"one_completed","before":"review","after":"evidence_clear","reference":"review","change":"diverged","new_clear_conflict":true,"accepted_variance":false,"needs_check":true},{"case":"warehouse_first","before":"evidence_clear","after":"review","reference":"review","change":"aligned","new_clear_conflict":false,"accepted_variance":false,"needs_check":false},{"case":"one_request","before":"review","after":"review","reference":"review","change":"unchanged","new_clear_conflict":false,"accepted_variance":false,"needs_check":false},{"case":"open_order","before":"observe","after":"observe","reference":"observe","change":"unchanged","new_clear_conflict":false,"accepted_variance":false,"needs_check":false},{"case":"missing_fulfillment","before":"review","after":"review","reference":"review","change":"unchanged","new_clear_conflict":false,"accepted_variance":false,"needs_check":false},{"case":"conflicting_reads","before":"review","after":"review","reference":"review","change":"unchanged","new_clear_conflict":false,"accepted_variance":false,"needs_check":false}],"verdict":"DIFFERENT"}
+
+;(() => {
+'use strict'
+const $ = id => document.getElementById(id)
+const byId = Object.keys(trial.cases)
+let pos = 0, chosen = {}, impact = {}
+let chinese = location.hash.endsWith('zh') || (!location.hash.endsWith('en') && /^zh/i.test(navigator.language))
+const t = (en,zh) => chinese ? zh : en
+const put = (id,en,zh) => $(id).textContent = t(en,zh)
+function add(parent,tag,text,cls){
+  const node = document.createElement(tag)
+  if(cls) node.className = cls
+  node.textContent = text || ''
+  parent.append(node)
+  return node
+}
+function labels(){
+  return {
+    choices:{
+      evidence_clear:[t('Confirm from records','记录支持确认'),t('Both parcels match this cancellation.','两箱都与本次撤单记录一致。')],
+      review:[t('Hold for review','暂缓确认'),t('Check one more fact or ask the warehouse.','还需补查，或请仓库复核。')],
+      observe:[t('No cancellation to confirm','照常跟进'),t('This is a routine update.','普通更新，无需确认撤单。')],
+      no_result:[t('Our process can’t tell','现有流程无法判断')]
+    },
+    ratings:{
+      unsure:t('Still deciding','还没决定'),
+      add_test:t('Add to release tests','加入发版验收'),
+      already_covered:t('We test this already','已经覆盖'),
+      extra_work:t('Unnecessary review','多余的复查'),
+      different_scope:t('Outside our scope','不适用')
+    },
+    routes:{
+      full_order:t('Full cancellation','整单撤销'),
+      shipment_api:t('Shipment lookup after cancellation','撤单后查货件'),
+      native_request:t('A request for fulfillment 301 only','只请求撤销履约单 301'),
+      update:t('Order update','订单更新')
+    },
+    short:[
+      t('Allocation changed','分箱变更'), t('Full match','整单一致'), t('One completed','一箱完成'),
+      t('Earlier timestamp','仓库时间较早'), t('Partial request','局部请求'), t('Order update','普通更新'),
+      t('Missing row','缺失履约单'), t('Conflicting reads','两次读回冲突')
+    ],
+    notes:[
+      t('Six items in both records. Box 11 should hold one A and two B. The warehouse reports the reverse. Recheck the mapping before confirming.',
+        '两边都是六件。11 号箱计划装一件 A、两件 B，仓库记录却是一件 B、两件 A。先核对分箱关系。'),
+      t('Both fulfillment orders and both parcels match. The records support a full cancellation at this check. They cannot prove a physical stop.',
+        '两张履约单和两箱明细都匹配。此刻的记录支持整单撤销，货物是否实际停发仍由仓库确认。'),
+      t('Box 12 reads Completed. Check handoff with the warehouse. A carrier may still be waiting to collect it.',
+        '12 号箱显示 Completed。仓库可能仍在等承运商取件，需先核对交接。'),
+      t('The warehouse reads 15:09, before the store cancellation at 15:10. The worker asks for another check. A warehouse-first workflow may already have good evidence.',
+        '仓库在 15:09 更新，早于店铺 15:10 撤单。对账器要求复核。若流程本来就先撤仓，这可能是多余的工作。'),
+      t('The request covers 301. Fulfillment 302 is still open. Two cancelled boxes alone cannot establish a full store cancellation.',
+        '请求只涉及 301，302 仍在处理。仓库两箱已撤也不能确认店铺整单撤销。'),
+      t('The order is open and the warehouse is processing both boxes. There is no cancellation to confirm.',
+        '订单仍在处理，仓库两箱都在备货，尚无撤单需要确认。'),
+      t('The independent plan expects 301 and 302. Only 301 came back. Check scope and pagination before treating an absent row as closed.',
+        '计划包含 301 和 302，只查到 301。先检查权限和分页，缺行不能视为已撤。'),
+      t('Box 12 was Completed on the first read and Cancelled on the second. Reconcile the earlier fulfillment signal even if the latest view looks clear.',
+        '12 号箱首次读回是 Completed，再查变成 Cancelled。需要核实先前的履约记录。')
+    ]
+  }
+}
+const fmt = x => x.slice(11,16)
+function showCard(card,l){
+  const order=card.reads[0].shopify.data.order
+  put('order','Order 501 · Two parcels','501 号订单 · 两个包裹')
+  $('route').textContent=l.routes[card.route]+' · '+t('Expected 301 + 302','预计履约单 301、302')
+  $('store').replaceChildren()
+  add($('store'),'span',order.cancelledAt?t('Store cancelled ','店铺已撤 ')+fmt(order.cancelledAt):t('Store open','店铺未撤'))
+  for(const f of order.fulfillmentOrders.nodes) add($('store'),'span',f.id.split('/').pop()+' '+f.status)
+  $('warehouse').replaceChildren()
+  card.reads.forEach(({shipbob:wh},i)=>{
+    const r=add($('warehouse'),'section','','read')
+    add(r,'div',(card.reads.length>1?t('Read ','读回 ')+(i+1)+' · ':'')+t('Warehouse','仓库')+' · '+wh.status,'name')
+    const head=add(r,'div','','head')
+    for(const h of [t('Box · UTC','箱号 · UTC'),t('Planned','计划装箱'),t('Reported','仓库明细')])add(head,'span',h)
+    for(const s of wh.shipments){
+      const tr=add(r,'div','','box')
+      const first=add(tr,'div')
+      add(first,'b','#'+s.id+' · '+fmt(s.last_update_at))
+      add(first,'small',s.status)
+      const plan=trial.mapping.orders[0].allocations.filter(a=>a.shipment===s.id)
+      for(const field of ['planned','observed']){
+        const cell=add(tr,'div')
+        const quantities=plan.map(a=>field==='planned'?a.qty:s.products.find(p=>p.id===a.product).inventory_items.find(j=>j.id===a.inventory).quantity)
+        add(cell,'span',quantities.map((q,j)=>(plan[j].product===401?'A':'B')+'×'+q).join('  '))
+      }
+    }
+  })
+  put('foot','A and B are products. All times are on the same day. Each case starts fresh.','A、B 为两种商品。各题独立，同日计时。')
+}
+function reveal(l,key){
+  const e=trial.evidence[key]
+  const cmp=chosen[key]==='no_result'?'unknown':chosen[key]===e.result?'same':'diff'
+  $('choices').hidden=true
+  $('feedback').hidden=false
+  $('decide').hidden=true
+  $('headline').textContent=cmp==='same'?t('Same decision','结论一致'):cmp==='diff'?t('Different decisions','结论有分歧'):t('No comparison','未能对比')
+  $('answer').replaceChildren()
+  for(const [label,value] of [[t('Your process','你的流程'),chosen[key]],[t('Order totals¹','汇总法¹'),e.rollup],['Reconcile',e.result]]){
+    const line=add($('answer'),'div','','result')
+    add(line,'span',label)
+    add(line,'b',l.choices[value][0])
+  }
+  add($('answer'),'p',l.notes[pos])
+  put('why','What would you do before the next release?','下次上线前，你会怎么做？')
+  $('impact').replaceChildren()
+  for(const [code,name] of Object.entries(l.ratings))add($('impact'),'option',name).value=code
+  $('impact').value=impact[key]
+  $('impact').onchange=()=>{impact[key]=$('impact').value}
+  if(pos+1===byId.length)put('next','See my review','查看结果')
+  else put('next','Next case →','下一单 →')
+  put('help','¹ A rule using aggregate quantities and statuses. Both results were computed locally when the page was built.','¹ 汇总法核对订单总数和状态。两组结果均在生成页面时本地算出。')
+}
+function save(name,type,body){
+  const url=URL.createObjectURL(new Blob([body],{type}))
+  const link=add(document.body,'a')
+  link.download=name;link.href=url;link.click();link.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function wrap(l){
+  const picked=byId.filter(k=>impact[k]==='add_test')
+  const matches=byId.filter(k=>chosen[k]===trial.evidence[k].result).length
+  const missing=byId.filter(k=>chosen[k]==='no_result').length
+  const diff=byId.length-missing-matches
+  const n=picked.length
+  put('kicker','Review complete · 8 synthetic cases','复核完成 · 8 个合成案例')
+  put('summary',n?`${n} ${n===1?'case':'cases'} for your next release`:'No new tests selected',n?`选了 ${n} 项发版验收案例`:'未选新增验收案例')
+  put('totals',`${matches} matched Reconcile · ${diff} differed · ${missing} unavailable. Agreement measures consistency, not correctness.`,
+    `与 Reconcile 一致 ${matches} 项，分歧 ${diff} 项，无法比较 ${missing} 项。一致也可能一起判断错。`)
+  $('table').replaceChildren()
+  const headings=[t('Case','案例'),t('Your process','你的流程'),'Reconcile',t('Release','下一步')]
+  const head=add($('table'),'div','','row')
+  for(const h of headings)add(head,'b',h)
+  byId.forEach((k,i)=>{
+    const row=add($('table'),'div','','row')
+    add(row,'b',k+' · '+l.short[i],chosen[k]!==trial.evidence[k].result && chosen[k]!=='no_result'?'diff':'')
+    const values=[l.choices[chosen[k]][0],l.choices[trial.evidence[k].result][0],l.ratings[impact[k]]]
+    values.forEach((v,j)=>add(row,'span',v).dataset.head=headings[j+1])
+  })
+  put('hint','Download your choices to replay them. Only the case version and your labels are saved. Nothing is sent.','可下载选择记录供复算。文件仅含案例版本和标签，页面不会提交任何内容。')
+  put('download','Save decisions · JSON','保存选择 · JSON')
+  put('list','Save checklist · Markdown','导出验收清单 · Markdown')
+  put('repeat','Recompute from the same source version','用相同版本源码复算')
+  put('post','Run from the project root with Python 3.11+. The worker will run again on the synthetic fixtures.', '在项目根目录使用 Python 3.11+。对账器会重新运行这些合成案例。')
+  $('download').onclick=()=>save('handoff.json','application/json',JSON.stringify({schema:trial.schema,version:trial.version,decisions:chosen,impact},null,2)+'\n')
+  $('list').hidden=!n
+  $('list').onclick=()=>{
+    const lines=['# '+t('Cancellation checks','撤单验收清单'),'','Reconcile '+trial.worker+' · '+t('Synthetic orders','合成订单'),'',
+      t('Set an expected decision in your runbook before replaying each case.','复跑前先按自己的操作手册确定每项预期结果。'),'']
+    for(const k of picked){
+      const j=byId.indexOf(k)
+      lines.push('- [ ] '+k+' · '+l.short[j]+' — '+l.notes[j])
+    }
+    lines.push('','Deck '+trial.version,'')
+    save('release-checks.md','text/markdown;charset=utf-8',lines.join('\n'))
+  }
+}
+
+let versions=new URLSearchParams(location.search).get('view')==='versions', pair=null, reading=0
+function tab(){
+  put('single','Try an order','试一单')
+  put('two','Compare releases','比较两个版本')
+  $('single').setAttribute('aria-pressed',String(!versions))
+  $('two').setAttribute('aria-pressed',String(versions))
+  $('changes').hidden=!versions
+  if(versions)$('wrap').hidden=$('play').hidden=true
+}
+function switchPane(use){
+  versions=use
+  render()
+  window.scrollTo(0,0)
+}
+$('single').onclick=()=>switchPane(false)
+$('two').onclick=()=>switchPane(true)
+
+function parseAnswer(raw){
+  if(raw.length>4096)throw Error()
+  const x=JSON.parse(raw)
+  // Every export has a flat header and two fixed-size string maps.
+  // This also rejects repeated members silently collapsed by JSON.parse.
+  const count=raw.match(/"(?:[^"\\]|\\.)*"\s*:/g)?.length
+  if(count!==4+byId.length*2 || Object.keys(x).sort().join()!=='decisions,impact,schema,version'
+     || x.schema!==trial.schema || x.version!==trial.version)throw Error()
+  const l=labels()
+  for(const [name,opts] of [['decisions',l.choices],['impact',l.ratings]]){
+    if(Object.keys(x[name]).sort().join()!==byId.join() ||
+       byId.some(k=>typeof x[name][k]!=='string'||!Object.hasOwn(opts,x[name][k])))throw Error()
+  }
+  return x.decisions
+}
+function clearPair(){
+  reading++
+  pair=null
+  $('firstFile').value=$('secondFile').value=''
+  $('compareError').textContent=''
+  $('comparePair').disabled=false
+}
+$('clearPair').onclick=()=>{clearPair();switchPane(true)}
+for(const id of ['firstFile','secondFile'])$(id).onchange=()=>{
+  reading++
+  if(pair){pair=null;render()}
+  $('comparePair').disabled=false
+  $('compareError').textContent=''
+}
+$('comparePair').onclick=async()=>{
+  const index=++reading
+  try{
+    const files=[$('firstFile').files[0],$('secondFile').files[0]]
+    if(files.some(f=>!f || f.size>4096))throw Error()
+    $('comparePair').disabled=true
+    const items=await Promise.all(files.map(async f=>parseAnswer(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))))
+    if(index!==reading)return
+    pair=items
+    $('compareError').textContent=''
+    $('compareMore').open=false
+    switchPane(true)
+    $('changeTitle').focus({preventScroll:true})
+  } catch{
+    if(index!==reading)return
+    put('compareError','Choose two original decision files from this deck.','请选择同一题组的两份原始选择记录。')
+  } finally{if(index===reading)$('comparePair').disabled=false}
+}
+function changes(l){
+  const data=byId.map((key,i)=>{
+    const e=trial.evidence[key], sample=diffDemo.cases.find(r=>r.case===e.name)
+    const a=pair?pair[0][key]:sample.before
+    const b=pair?pair[1][key]:sample.after
+    return {key,i,a,b,c:e.result,case:e.name}
+  })
+  const same=k=>data.filter(r=>r[k]===r.c).length
+  const na=k=>data.filter(r=>r[k]==='no_result').length
+  const newly=data.filter(r=>r.b==='evidence_clear' && r.a!==r.b && r.c!=='evidence_clear')
+  const rows=data.filter(r=>r.a!==r.b || r.b!==r.c)
+  const count=data.filter(r=>r.a!==r.b).length
+  const n=data.length
+  const scores=`${same('a')}/${n} → ${same('b')}/${n}`
+  $('changeMode').textContent=pair?t('Two local files · Synthetic decisions','本机两份文件 · 合成题组'):t('Example · Two synthetic connector rules','演示 · 两版模拟连接器规则')
+  $('changeTitle').textContent=pair?t(`Agreement  ${scores}`,`与参考结果一致  ${scores}`):t('Both scored 7/8. Which order got worse?','两版都是 7/8，哪一单退步了？')
+  if(pair)put('changeSub',`${count} decisions changed. Missing responses  ${na('a')} → ${na('b')}. New full-cancellation conflicts  ${newly.length}.`,
+    `判断变化 ${count} 项，无法比较 ${na('a')} → ${na('b')} 项，新出现的整单撤销确认分歧 ${newly.length} 项。`)
+  else put('changeSub','A new timing check fixes one disagreement. The revised rule also stops after the first box. Compare both releases with the same Reconcile worker.',
+    '新版加了时间校验，修正了一处分歧。它也只看了第一箱。用同一版 Reconcile 对比，下面两单的判断变了。')
+  const grid=$('sideBySide')
+  grid.replaceChildren()
+  const headers=[t('Order','订单'),t('Before','旧版'),t('After','新版'),'Reconcile']
+  const head=add(grid,'div','','caseRow')
+  headers.forEach(h=>add(head,'span',h))
+  for(const r of rows){
+    const row=add(grid,'div','','caseRow')
+    add(row,'b',r.key+' · '+l.short[r.i])
+    for(const [k,v] of [r.a,r.b,r.c].entries()){
+      const cls=k===1 && r.a!==r.b ? (r.b===r.c?'mended':'new'):''
+      add(row,'span',l.choices[v][0],cls).dataset.head=headers[k+1]
+    }
+    add(row,'p',l.notes[r.i])
+  }
+  grid.hidden=!rows.length
+  if(!pair)put('changeNote','The second box still reads Completed. A customer could get an unsupported confirmation even though the total score stayed flat.',
+    '12 号箱仍显示 Completed。总分没变，客服却可能在证据不足时确认整单已撤。')
+  else if(rows.length)put('changeNote','Showing changes and outstanding disagreements. Check each decision against your own handoff policy.','列出所有变化和仍未解决的分歧。请按照自己的交付约定逐项复核。')
+  else put('changeNote','All eight decisions stayed the same and match the reference.','八项判断均未变化，且与参考结果一致。')
+  if(pos===0&&!chosen.R01)put('showOrder','Try an order yourself →','自己试一单 →')
+  else put('showOrder','Back to my review →','回到我的复核 →')
+  $('showOrder').onclick=()=>switchPane(false)
+  $('clearPair').hidden=!pair
+  put('clearPair','Clear files','清空文件')
+  put('exportDelta','Save the comparison','下载差异')
+  $('exportDelta').onclick=()=>save('differences.json','application/json',JSON.stringify({
+    schema:'roamloop.display-diff.v1', deck:trial.version,synthetic_only:true,external_execution_verified:false,
+    mode:pair?'walkthrough':'synthetic_rule_demo',new_clear_conflicts:newly.map(r=>r.case),
+    cases:data.map(r=>({case:r.case,before:r.a,after:r.b,reference:r.c}))
+  },null,2)+'\n')
+  put('choosePair','Compare two saved reviews','比较自己的两次判断')
+  put('uploadHint','Use two handoff.json files saved after the eight cases, one per version. They stay in this tab.','选择两次分别答完八题后保存的 handoff.json。只在当前页面读取。')
+  put('firstLabel','Before','旧版')
+  put('secondLabel','After','新版')
+  put('comparePair','Compare files','查看差异')
+  put('howBuilt','Reproduce from the Reconcile source','使用 Reconcile 源码复算')
+  put('demoExplained','Use Python 3.11+ in the source folder. Released examples always use synthetic inputs.','在源码根目录使用 Python 3.11+ 运行。示例只用合成输入。')
+  $('compute').textContent='python3 -IB acceptance/release.py '+(pair?'--before first.json --after second.json':'--demo')
+  put('exits','Exit 1 flags a disagreement. The example produces it on purpose. A match cannot prove that a physical shipment stopped.',
+      '退出码 1 表示存在分歧，演示会故意触发。记录一致也不能证明货物已实际停发。')
+}
+
+function render(){
+  const l=labels()
+  document.documentElement.lang=chinese?'zh-CN':'en'
+  document.title=t('Two boxes · RoamLoop','两箱货 · 漫游回路')
+  put('lang','中文','English')
+  put('restart','Restart','重来')
+  put('scope','Local exercise · No store, warehouse or customer is contacted.','本地演练 · 不连接店铺、仓库或顾客。')
+  put('source','Repository ↗','项目源码 ↗')
+  const over=pos===byId.length
+  $('play').hidden=over
+  $('wrap').hidden=!over
+  tab()
+  if(versions)return changes(l)
+  if(over)return wrap(l)
+  const key=byId[pos]
+  $('position').textContent=key+' / '+byId.length
+  put('mode','Release review · Synthetic orders','发版验收 · 合成订单')
+  put('title','Can support confirm the whole order was cancelled?','客服能确认整单已撤吗？')
+  put('sub','Pick what your team would say. Compare the evidence, then save the cases worth adding to your release checks.',
+    '先按现有流程判断，再核对两种方法的依据。最后可带走一份发版验收清单。')
+  showCard(trial.cases[key],l)
+  if(chosen[key])return reveal(l,key)
+  $('choices').hidden=false
+  $('choices').replaceChildren()
+  $('decision').setAttribute('aria-label',t('Decision','判断'))
+  $('feedback').hidden=true
+  $('decide').hidden=false
+  put('decide','What does your process say?','按你的流程会怎么判？')
+  for(const [code,[heading,note]] of Object.entries(l.choices)){
+    const btn=add($('choices'),'button')
+    btn.dataset.value=code
+    add(btn,'b',heading)
+    if(note)add(btn,'span',note)
+    btn.onclick=()=>{
+      if(key!==byId[pos] || chosen[key])return
+      chosen[key]=code
+      impact[key]='unsure'
+      reveal(l,key)
+      $('headline').focus({preventScroll:true})
+      if(innerWidth<741)$('decision').scrollIntoView({block:'start'})
+    }
+  }
+  put('help','Your choice reveals the comparison. This page keeps no record after you close it.',
+    '选定后显示对照。关闭页面后不保留记录。')
+}
+function start(){
+  render()
+  const target=pos===byId.length?'summary':'title'
+  $(target).setAttribute('tabindex','-1');$(target).focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+$('next').onclick=()=>{if(chosen[byId[pos]]){pos++;start()}}
+$('restart').onclick=()=>{pos=0;chosen={};impact={};versions=false;clearPair();start()}
+$('lang').onclick=()=>{chinese=!chinese;render()}
+render()
+})()
+</script>
+</body></html>

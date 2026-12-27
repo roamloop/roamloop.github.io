@@ -1,0 +1,28 @@
+main {max-width:950px;margin:0 auto;overflow-wrap:anywhere}
+header,footer{max-width:950px;margin:auto} .slug{display:flex;align-items:center;gap:12px}
+main h1,html:lang(zh-CN) main h1{font-size:clamp(36px,5vw,60px);line-height:1.14;letter-spacing:-.04em;margin:20px 0 18px}
+main h2{font-size:clamp(24px,3vw,32px);margin-bottom:15px}
+section{border-top:none;padding:34px 0;border-bottom:1px solid var(--rule)}
+html:lang(zh-CN) main h1{font-size:clamp(25px,8.2vw,53px);line-height:1.25}
+section:last-child{border:0}section p{max-width:72ch;color:var(--muted);margin-top:14px}
+section a{text-decoration:underline} .eyebrow{letter-spacing:.04em}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin:30px 0 10px}
+.stat{padding:22px 26px;background:var(--light);border-top:3px solid var(--green)}
+.stat p{font-size:16px;margin-top:8px}.stat b{font-weight:640}
+.trend{display:block;font-size:clamp(33px,4vw,52px);line-height:1.22;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:5px}
+.trend span{font-size:.64em;color:var(--muted)} .trend em{color:var(--green);font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 5px;text-align:left;border-bottom:1px solid var(--rule)}
+th{font-weight:620}td:last-child{font-weight:650}.plus{color:#04604a}.minus{color:#993c1a}
+summary{cursor:pointer;font-size:17px;font-weight:630;color:var(--green)}
+details{margin-top:23px;padding:16px;background:var(--light)}.matrix{margin-top:14px;table-layout:fixed}
+.matrix td,.matrix th{padding:6px;font-size:16px}.matrix td:first-child,.matrix th:first-child{width:40%}
+.rep{display:block;padding:16px 20px;background:#17382f;color:var(--paper);white-space:pre-wrap;border-radius:8px;margin-top:14px;line-height:1.7}
+@media(max-width:640px){
+.scores{grid-template-columns:1fr;gap:14px}.stat{padding:15px}.stat p{font-size:15px}
+th,td,.matrix td,.matrix th{font-size:15px;padding:9px 4px}td code{font-size:14px}
+table{table-layout:fixed}th:first-child{width:32%} th:last-child{width:28%}
+details{padding:11px}.rep{padding:13px}section{padding:26px 0}
+.matrix td:first-child,.matrix th:first-child{width:45%}
+.trend{font-size:34px}header nav{gap:14px}
+}

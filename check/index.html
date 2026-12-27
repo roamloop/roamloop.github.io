@@ -1,20 +1,71 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
-<title>RoamLoop · 离线验收</title>
-<style>
-body{margin:7vh auto;max-width:48rem;padding:0 5vw;background:#f5f6f0;color:#162c27;font:17px/1.6 system-ui}
-small{letter-spacing:.12em;color:#276655}h1{font-size:clamp(28px,6vw,46px);letter-spacing:-.04em;margin:.4em 0}
-label,pre{display:block;background:white;border:1px solid #cfdad3;padding:1rem;margin:1rem 0;border-radius:.6rem}
-input{display:block;margin-top:.6rem;max-width:100%}button{background:#145c49;font:inherit;color:white;border:0;padding:.6rem 2rem;border-radius:.45rem;cursor:pointer}
-pre{white-space:pre-wrap;overflow-wrap:anywhere}pre[data-status=FAIL]{color:#932919}pre[data-status=PASS]{color:#145c49}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Replay two MCP responses or check the actual result of your own tool call. Works locally.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<title>Verify · RoamLoop</title>
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header><a class="brand" href="https://github.com/roamloop/roamloop"><img src="mark.svg" alt="" width="36" height="29">RoamLoop</a>
+<nav><a href="https://github.com/roamloop/roamloop/tree/main/studies/output" data-key="source">Source</a><button id="lang">简体中文</button></nav></header>
 <main>
-<small>ROAMLOOP / VERIFY</small><h1>工具交付了你要的结果吗？</h1>
-<p>载入用例与实际返回，在本机检查每个判据。缺失记录显示 UNKNOWN。可选包内 examples/case.v1.json 和 fail.json 试跑。</p>
-<label>01　用例文件<input type="file" id="suite" accept=".json"></label>
-<label>02　结果文件（用例内已含 results 时留空）<input type="file" id="results" accept=".json"></label>
-<button id="run">检查结果</button>
-<pre id="output" role="status">等待选择文件</pre>
-</main><script src="engine.js"></script><script src="ui.js"></script></html>
+<div class="line">
+  <div class="index">Verify</div>
+  <div class="choices" role="group" aria-label="Case">
+    <button data-case="memory" aria-pressed="true">Memory</button>
+    <button data-case="filesystem" aria-pressed="false">Filesystem</button>
+    <button data-case="own" data-key="own" aria-pressed="false">My files</button>
+  </div>
+</div>
+<h1 id="question">Did the tool return the first match?</h1>
+<p id="story"></p>
+<section id="examples">
+<div id="sample">
+  <div class="input">
+    <div class="over" data-key="input">Request</div>
+    <code id="payload"></code>
+    <div id="original"></div>
+  </div>
+  <div class="result">
+    <div id="toggle" class="choices">
+      <button id="left" aria-pressed="true"></button><button id="right" aria-pressed="false"></button>
+    </div>
+    <div class="pair">
+      <div><span data-key="expected">Expected</span><pre id="expected"></pre></div>
+      <div><span data-key="observed">Returned</span><pre id="observed"></pre></div>
+    </div>
+  </div>
+</div>
+<p id="why"></p>
+</section>
+<section id="import" hidden>
+  <div class="files">
+    <label><span data-key="suite">Test file</span><input type="file" accept=".json,application/json" id="suite"></label>
+    <label><span data-key="records">Tool results</span><input type="file" accept=".json,application/json" id="results"></label>
+  </div>
+  <div class="line"><button class="primary" id="run" data-key="check">Check results</button>
+    <button id="reset" data-key="reset">Clear</button></div>
+  <p class="note" data-key="privacy"></p>
+</section>
+<div id="feedback" aria-live="polite"></div>
+<section id="receipt" aria-live="polite">
+  <div class="line"><h2 data-key="verdict">Checks</h2><strong id="badge"></strong></div>
+  <div id="rows"></div>
+</section>
+<div class="bottom">
+  <button id="take" data-key="take">Download test</button>
+  <button id="takeResult" data-key="takeResult">Download result</button>
+  <button id="grade" hidden data-key="report">Save report</button>
+  <button class="primary" id="try" data-key="try">Try your own files</button>
+</div>
+<details><summary data-key="rerun">Reproduce from the repository</summary>
+<pre class="command" id="command"></pre><p id="explain"></p></details>
+</main>
+<footer><a href="https://github.com/roamloop/roamloop/blob/main/CONTRIBUTING.md" data-key="contribute">Share a synthetic test</a><span>Apache-2.0</span></footer>
+<noscript>This checker needs JavaScript. The command-line version runs on Node.js 22+.</noscript>
+<script src="engine.js"></script><script src="samples.js"></script><script src="ui.js"></script>
+</body></html>

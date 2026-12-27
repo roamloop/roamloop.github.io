@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify cancellation checks for ShipBob split shipments · RoamLoop</title><meta name="description" content="Check whether every parcel stopped before closing a support ticket. Compare your existing release process with eight synthetic cases or review two exports locally.">
+<link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../desk.css"><link rel="stylesheet" href="guide.css">
+</head>
+<body><header><a class="logo" href="../en.html"><img src="../mark.svg" width="39" height="32" alt="">RoamLoop</a><nav><a href="https://github.com/roamloop/roamloop-reconcile">GitHub ↗</a><a class="lang" lang="zh-CN" href="zh.html">中文</a></nav></header>
+<main><section class="hero"><div>
+<p class="eyebrow"><i></i> Shopify　/　ShipBob</p>
+<h1>The shop cancelled the order. Did both boxes stop?</h1>
+<p>One warehouse record still says Completed. Keep the ticket open and check that parcel with the warehouse. This status says nothing about delivery to the customer.</p>
+<div class="links"><a class="cta" id="try" href="../release-test/index.html#en">Try eight cases →</a><a id="analyze" href="../orders/index.html#en">Check two CSVs</a></div>
+</div><div class="summary"><h2>Synthetic example · two parcels</h2>
+<dl><div><dt>Shopify order</dt><dd>Cancelled</dd></div><div><dt>Parcel A</dt><dd>Cancelled</dd></div><div><dt>Parcel B</dt><dd class="attention">Completed</dd></div></dl>
+<p>Support reply<br><b>“The warehouse lists the first parcel as cancelled. We’re checking the second with the warehouse.”</b></p></div></section><section class="detail"><p class="eyebrow"><i></i>01　Support</p><div><h2>Check the fulfillment request</h2>
+<p>Start with <a href="https://support.shipbob.com/s/article/Shopify-Features-Capabilities">ShipBob’s Shopify connector</a>. It accepts or rejects a whole-order cancellation. Partial cancellation is unsupported. An update can appear only on the fulfillment order used for the request. Check the warehouse record for each expected shipment.</p>
+<p>For other routes, check <a href="https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/app-fulfillment">Shopify fulfillment services</a> and the integration owner. Escalate an urgent stop to the warehouse directly. Use <a href="https://developer.shipbob.com/2026-07/status-reference">ShipBob status codes</a> to distinguish a completed shipment from carrier delivery.</p></div></section><section class="detail"><p class="eyebrow"><i></i>02　Operations</p><div><h2>Match every parcel, including the quiet ones</h2>
+<p>On an approved device, start with one shop and one import channel. Use a <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders">Shopify order export</a> and a full-status <a href="https://support.shipbob.com/s/article/Orders-Report">ShipBob Orders Report</a>. Keep only the required fields. Confirm the join on a known pair. Keep customer details out.</p>
+<p>Count shipment IDs, not product rows. Compare Ship Date in UTC with Cancelled at including its offset. A missing parcel or an ambiguous timestamp needs a second source. A later timestamp alone cannot establish a loss.</p>
+<p><a href="../orders/index.html#en">Open the local CSV exercise</a> · <a href="https://github.com/roamloop/roamloop-reconcile/tree/main/scan">Fields and matching rules</a></p></div></section><section class="detail"><p class="eyebrow"><i></i>03　Implementation</p><div><h2>A new release can fix one case and break another</h2>
+<p>Two simulated connectors each matched seven of eight decisions. The newer version flagged a timing difference and overlooked a completed shipment. Compare the changed cases, then decide which your next release must pass.</p>
+<p><a id="delta" href="../release-test/index.html?view=versions#en">See both changes</a></p>
+<p>This page gives away two cases. To get an independent first pass, ask a colleague who has seen neither this page nor the walkthrough to run this in the <a href="https://github.com/roamloop/roamloop-reconcile">source directory</a> with Python 3.11+ and a new output directory.</p>
+<code>python3 -IB acceptance/run.py --prepare ../handoff-round</code>
+<p><a href="https://github.com/roamloop/roamloop-reconcile/tree/main/acceptance">Keep decisions local</a> · <a href="https://github.com/roamloop/roamloop-reconcile/issues/new?template=handoff.md">Suggest a synthetic case</a></p>
+<p>Public reports should use invented facts only. Keep all orders, exports and screenshots on your side.</p></div></section></main><footer><a href="../en.html">← RoamLoop</a><a href="../LICENSE">Apache-2.0</a></footer></body></html>

@@ -1,0 +1,3 @@
+[
+  {"id":"first-city","items":["ΒΟΛΟΣ"],"calls":[{"name":"search_nodes","effect":"read"}]}
+]

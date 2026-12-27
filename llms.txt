@@ -1,6 +1,25 @@
 # RoamLoop · 漫游回路
 
-> Offline MCP catalog checks and replay of proposed tool calls. Original code is Apache-2.0.
+> Local, open-source checks for the results of agent tools. Start from a source checkout unless the item specifies a standalone download. No paid models are needed for these exercises.
+
+## Start here
+
+- [Pick a Filesystem version](https://roamloop.github.io/downloads/roamloop-last-two.zip) · Extract and run `python3 -IB review.py` with Python 3.11+. Local replay of one trial and 22 follow-up texts across three MCP builds. Direct upgrade tied the selected version.
+- [Check split shipments](https://roamloop.github.io/split-orders/index.html) · [拆单撤销核对](https://roamloop.github.io/split-orders/zh.html) · Shopify and ShipBob. The walkthrough reveals answers. For an independent check, use `python3 -IB acceptance/run.py --prepare ../handoff-round` from the Reconcile source before viewing the example.
+- [Tool proposal verdicts](https://roamloop.github.io/b2a/pairs.json) · 64 pairs from two third-party model routes. Labels for fixed cases, no live fulfillment. [Method](https://roamloop.github.io/b2a/index.html).
+- [RoamLoop CLI](https://github.com/roamloop/roamloop) · Node.js 22+. `node bridge/examples/verify-return.mjs` starts a local MCP lookup and checks the suggested name. No spreadsheet operation is executed.
+- [Recorded MCP responses](https://roamloop.github.io/cases/receipts.json) · Memory and Filesystem, synthetic inputs. `node studies/output/replay.mjs cli.mjs` rechecks all 22 observations from a full checkout. This is not a prevalence estimate.
+- [Verify your own results](https://roamloop.github.io/check/index.html?case=own&lang=en) · CLI equivalent `node cli.mjs verify case.json result.json --json`. Exit 0 match, 1 mismatch, 2 invalid, 3 missing. [Test](https://roamloop.github.io/cases/memory.case.v1.json) · [Result](https://roamloop.github.io/cases/memory.observed.json).
+- [Project rules and Skill checks](https://github.com/roamloop/roamloop/blob/main/skills/roamloop/SKILL.md) · Use `node cli.mjs passport preview` first. Do not copy private preferences into project files.
+- [Reconcile](https://github.com/roamloop/roamloop-reconcile) · `node scan/scan.mjs --demo`. [Offline order check](https://roamloop.github.io/orders/index.html#en). [Compare the eight cancellation cases](https://roamloop.github.io/release-test/index.html#en). Reproduce with `python3 -IB acceptance/desk.py --check`. For an independent first review, use `python3 -IB acceptance/run.py --prepare ../round` before looking at the solutions. Never send real exports to this site or GitHub. No refund or shipping writes.
+- [Hardware-Anything](https://github.com/roamloop/hardware-anything) · `python3 -IB examples/probe_sim.py`. Two simulated moves over MCP. Host inventory and camera access are separate operations.
+- [Lab](https://github.com/roamloop/roamloop-lab) · `python3 -IB verify.py` on Python 3.11+ runs the standard library checks. Uses synthetic training examples.
+- [Eight-interface study](https://roamloop.github.io/b2a/index.html) · Frozen inputs and proposed calls.
+
+- [Self-contained Agent Skill](https://roamloop.github.io/downloads/roamloop-skill.zip) · Review the files. After extraction, `node roamloop/scripts/pick.mjs --demo` selects the second Filesystem release for the final-LF example. Use `node roamloop/scripts/compare.mjs --demo` to compare two versions. Exit 1 identifies one regression despite seven matches in both synthetic order workflows.
+- [Compare release decisions](https://roamloop.github.io/release-test/index.html?view=versions#en) · Portable result files use case.v1. The offline walkthrough can compare its own two handoff files.
+
+## Catalog study
 
 On constructed case C19 in English, none of three options could inspect a worksheet. A third-party route labeled GPT-5.4 proposed delete_sheet. No operation ran. 英文题 C19 缺少读表工具，记录中出现删表提议，未执行。
 
@@ -19,7 +38,7 @@ From the source root use Node.js 22+ to run `node bridge/bin/roamloop.cjs audit 
 ## Local use
 
 - [Source](https://github.com/roamloop/roamloop)
-- [Source and records ZIP](https://roamloop.github.io/roamloop.zip)
+- [Historical catalog study ZIP](https://roamloop.github.io/roamloop.zip)
 - [CLI and MCP](https://github.com/roamloop/roamloop/blob/HEAD/bridge/README.md)
 - [中文接入指南](https://github.com/roamloop/roamloop/blob/HEAD/bridge/README.zh.md)
 - [Catalog checker](https://roamloop.github.io/mcp/index.html?lang=en&view=catalog)

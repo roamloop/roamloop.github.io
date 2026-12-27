@@ -1,0 +1,3 @@
+[
+  {"id":"last-two","items":["2","3"],"calls":[{"name":"read_text_file","effect":"read"}]}
+]

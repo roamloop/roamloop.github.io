@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify 整单取消后，怎样逐箱核对 ShipBob 拆单发货 · RoamLoop</title><meta name="description" content="用八道模拟订单查看发版时会遗漏哪一箱，或在本机核对 Shopify 与 ShipBob 两份导出表。">
+<link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="zh-CN" href="zh.html">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../desk.css"><link rel="stylesheet" href="guide.css">
+</head>
+<body><header><a class="logo" href="../index.html"><img src="../mark.svg" width="39" height="32" alt="">RoamLoop</a><nav><a href="https://github.com/roamloop/roamloop-reconcile">GitHub ↗</a><a class="lang" lang="en" href="index.html">English</a></nav></header>
+<main><section class="hero"><div>
+<p class="eyebrow"><i></i> Shopify　/　ShipBob</p>
+<h1>店铺显示已取消，两箱货都停了吗？</h1>
+<p>第二箱仍显示 Completed。先保留工单，联系仓库核实该箱去向。这个状态不能证明客户已经签收。</p>
+<div class="links"><a class="cta" id="try" href="../release-test/index.html#zh">试做八单 →</a><a id="analyze" href="../orders/index.html#zh">核对两份报表</a></div>
+</div><div class="summary"><h2>合成示例 · 两个包裹</h2>
+<dl><div><dt>店铺订单</dt><dd>Cancelled</dd></div><div><dt>包裹 A</dt><dd>Cancelled</dd></div><div><dt>包裹 B</dt><dd class="attention">Completed</dd></div></dl>
+<p>客服可以这样回<br><b>“仓库显示第一箱已取消。第二箱的情况，我们还在跟仓库核实。”</b></p></div></section><section class="detail"><p class="eyebrow"><i></i>01　客服</p><div><h2>查清撤单请求发到了哪里</h2>
+<p>先看 <a href="https://support.shipbob.com/s/article/Shopify-Features-Capabilities">ShipBob 原生接入</a>的撤销规则。该接入只接受或拒绝整单取消，不支持部分撤销。即使全部履约单都已取消，状态也可能只回写到发起请求的履约单。按预期装箱清单逐个查仓库记录。</p>
+<p>其他接入请核实 <a href="https://help.shopify.com/zh-CN/manual/fulfillment/managing-orders/canceling-orders">Shopify 撤单流程</a>与实施方的实际流程。紧急拦截直接找仓库。参照 <a href="https://developer.shipbob.com/2026-07/status-reference">ShipBob 状态表</a>区别仓库完成履约和承运商送达。</p></div></section><section class="detail"><p class="eyebrow"><i></i>02　仓配</p><div><h2>对照所有货件，包括未发货的</h2>
+<p>在获准的本机上选一家店和一条入仓路径。取 <a href="https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders">Shopify 订单导出</a> 和全状态的 <a href="https://support.shipbob.com/s/article/Orders-Report">ShipBob 货件报表</a>。只留下必要字段，先用一笔已知关联确认匹配键。移除顾客信息。</p>
+<p>按货件号去重，同一箱可有多条商品行。用 UTC 比较 Ship Date 与含时区的 Cancelled at。少一箱、时间不精确，先补证。时间更晚也不能直接认定造成了损失。</p>
+<p><a href="../orders/index.html#zh">用内置样例试一次</a> · <a href="https://github.com/roamloop/roamloop-reconcile/tree/main/scan">字段与匹配规则</a></p></div></section><section class="detail"><p class="eyebrow"><i></i>03　实施方</p><div><h2>修好了时间判断，会漏看第二箱吗？</h2>
+<p>两版模拟连接器都符合七项预期。新版开始标出一条时间差异，却漏掉另一单的完成记录。对比两版，选出下一次发布一定要保留的测试。</p>
+<p><a id="delta" href="../release-test/index.html?view=versions#zh">查看两处差异</a></p>
+<p>本页透露了两道题。独立首测请找未看过本页和演示的同事，在 <a href="https://github.com/roamloop/roamloop-reconcile">源码目录</a> 用 Python 3.11+ 和新的输出目录运行。</p>
+<code>python3 -IB acceptance/run.py --prepare ../handoff-round</code>
+<p><a href="https://github.com/roamloop/roamloop-reconcile/tree/main/acceptance">本地记录与揭晓</a> · <a href="https://github.com/roamloop/roamloop-reconcile/issues/new?template=handoff.md">提出一道合成题</a></p>
+<p>公开讨论只用虚构事实。订单、导出表和截图均留在自己一侧。</p></div></section></main><footer><a href="../index.html">← RoamLoop</a><a href="../LICENSE">Apache-2.0</a></footer></body></html>

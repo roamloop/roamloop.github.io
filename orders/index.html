@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-PElXG7OW05/f1tOnJ6KuVTVCnH4smURdPyQy/4/+HfE=' 'sha256-g7aJkpkmeOOuDsssLsA7IrENs/czZVkn+8wYGPS1rBU=' 'sha256-wrKB9spPTnGjkxCKqe0WvkV+1FbmPzHm+xoQyWO4cjM='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTE0IDMyIDI0KSI+CiAgICA8cGF0aCBkPSJNMzIgMjRDMjcgMTYgMjMgMTEgMTcgMTFhMTMgMTMgMCAwIDAgMCAyNmM2IDAgMTAtNSAxNS0xM3M5LTEzIDE1LTEzYTEzIDEzIDAgMCAxIDAgMjZjLTYgMC0xMC01LTE1LTEzWiIgc3Ryb2tlPSIjMTczZTM1IiBzdHJva2Utd2lkdGg9IjcuNSIvPgogICAgPHBhdGggZD0iTTI0IDM1UTI4IDMyIDMyIDI0VDQwIDEzIiBzdHJva2U9IiNmMzljMzMiIHN0cm9rZS13aWR0aD0iNy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDxjaXJjbGUgY3g9IjQ3IiBjeT0iMjQiIHI9IjQiIGZpbGw9IiNmMzljMzMiLz4KICA8L2c+Cjwvc3ZnPgo=">
+<title>After cancellation · RoamLoop</title>
+<style>
+:root{--paper:#f7f7f2;--ink:#152e2a;--pine:#075b4e;--muted:#50645e;--line:#d1d9d1;--gold:#d46b27;--soft:#e6efe9;--card:#fffefb}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,"PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1148px;margin:auto;padding:0 38px}
+header{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:23px;border-bottom:1px solid var(--line);gap:14px}
+.brand{font-weight:710;letter-spacing:-.04em;font-size:23px;display:flex;align-items:center;gap:.38em}
+.brand svg{width:36px;height:32px}
+nav,aside,.row,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:flex-end}
+h1,h2,p,ul{margin:0}
+h1{max-width:950px;font-size:clamp(32px,4vw,54px);letter-spacing:-.048em;line-height:1.12;font-weight:660;text-wrap:balance;margin:30px 0 14px}
+:lang(zh-CN) h1{line-height:1.24;letter-spacing:-.035em}
+h2{font-size:24px;line-height:1.3;letter-spacing:-.024em;font-weight:640}
+p{max-width:75ch}
+small,.note,footer,.eyebrow{font-size:15px;color:var(--muted)}
+.lead{font-size:18px;color:var(--muted)}
+button,.button,select,summary,input{font:inherit}
+button,select,summary,.button{cursor:pointer;color:inherit}
+button,select,.button{font-size:16px;font-weight:560;background:var(--card);padding:9px 15px;border-radius:8px;border:1px solid #b9c9c1;min-height:44px;max-width:100%;line-height:1.35}
+button:hover,.button:hover{background:#f1f6f2;border-color:#699489}
+.primary{background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover{background:#064a40}
+button:disabled{cursor:default;opacity:.45}
+.link{font-size:15px;background:none;padding:6px;border-color:transparent;color:var(--pine)}
+:focus-visible{outline:3px solid #b6601c;outline-offset:3px}
+.tabs{margin:25px 0 20px;gap:5px}
+.tabs button{background:none;border-color:transparent;font-size:17px}
+.tabs [aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:#fff}
+#panel{margin-top:10px}
+form{border-block:1px solid var(--line);padding:20px 0;margin-bottom:18px}
+label{font-weight:620;display:block}
+input[type=file]{display:block;width:100%;font-size:16px;font-weight:450;margin:10px 0}
+input::file-selector-button{border:1px solid #adbbb4;background:#fffefb;padding:10px;font:inherit;border-radius:6px;color:var(--pine);cursor:pointer;margin-right:12px}
+input[type=checkbox]{accent-color:var(--pine);min-width:20px;height:20px;margin-top:4px}
+.opt{display:flex;align-items:flex-start;gap:10px;font-size:16px;font-weight:490;margin:13px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}
+.two>*{min-width:0}
+.field{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0}
+code{font-family:ui-monospace,monospace;font-size:.93em;overflow-wrap:anywhere}
+details{color:var(--muted);margin:14px 0;font-size:16px}
+details p{margin-top:10px}
+summary{color:var(--pine);font-weight:610}
+output{display:block}
+#message:not(:empty){padding:13px 16px;border-left:4px solid var(--gold);background:#fff0db;margin-bottom:16px}
+#status{font-weight:590;color:var(--pine);margin-bottom:10px;font-size:16px}
+#strip{padding-bottom:19px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+#filter{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+#filter button{font-weight:510;padding:7px 12px;font-size:15px}
+#filter b{font-size:17px;margin-left:8px}
+#filter [aria-pressed=true]{border:1px solid var(--pine);box-shadow:inset 0 0 0 1px var(--pine);background:var(--soft)}
+#work{display:grid;grid-template-columns:minmax(185px,26%) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+#queue{border-right:1px solid var(--line);background:#f1f3ed;padding:13px;display:flex;flex-direction:column;gap:8px}
+#queue select{width:100%}
+#queue .row{gap:6px;justify-content:space-between}
+#queue button:not(.link){font-size:20px;flex-grow:1;min-width:44px}
+#queue>p{padding:3px 3px 9px;font-size:15px}
+#panel{min-width:0}
+#detail{padding:22px 26px;overflow-wrap:anywhere}
+#detail p{font-size:16px}
+#trace{display:grid;gap:0;margin:14px 0 0}
+.trace{display:grid;grid-template-columns:minmax(118px,28%) minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid #e2e7df}
+.trace span{font-size:15px}
+.trace strong{display:block;color:var(--pine);font-size:17px}
+.trace.hot strong{color:#a7440f}
+#resolution{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px}
+#resolution label{font-size:16px}
+#resolution select{flex-grow:1;min-width:0;max-width:100%}
+#stats{background:var(--soft);border-radius:10px;padding:15px 18px;margin-top:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+#statlines{font-size:16px}
+footer{margin-top:23px;padding-bottom:50px}
+ul{padding-inline-start:22px}
+li{margin:6px 0}
+#form-help{padding-top:8px}
+#find{font-size:16px;width:100%;padding:9px;border:1px solid var(--line);border-radius:6px}
+@media(max-width:730px){
+  main,header,footer{padding-inline:18px}header{padding-block:12px}nav{gap:2px}
+  .brand{font-size:21px}.brand svg{width:30px}nav .eyebrow{display:none}
+  h1{margin-top:21px}.lead{font-size:17px}.tabs{margin:18px 0 15px;gap:4px}.tabs button{padding-inline:11px}
+  #work,.two{grid-template-columns:1fr}#queue{border-right:none;border-bottom:1px solid var(--line);gap:9px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px}
+  #queue>p{grid-column:1/-1;padding:0}#queue .row{flex-wrap:nowrap}#queue button{padding-inline:9px}
+  #find{grid-column:1/-1}#detail{padding:16px}#detail h2{font-size:21px}
+  .trace{grid-template-columns:1fr;gap:3px}.trace strong{display:inline}.trace span{margin-right:8px}
+  .two{gap:16px}#filter{gap:6px}#filter button{padding-inline:9px}#filter b{margin-left:5px}
+  #strip{gap:7px}#resolution{display:block}#resolution select{width:100%;margin-top:7px}.link{padding:4px}
+}
+@media(max-width:370px){.tabs button{font-size:16px}#queue{grid-template-columns:1fr}#detail{padding:13px}.brand{font-size:19px}}
+</style>
+<header>
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg> RoamLoop</div>
+  <nav><span class="eyebrow" data-t="task"></span><button id="lang" class="link"></button></nav>
+</header>
+<main>
+<h1 data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="tabs">
+  <button id="sample" data-t="sample" aria-pressed="true"></button>
+  <button id="your" data-t="your" aria-pressed="false"></button>
+  <button class="link" id="clear" data-t="clear" hidden></button>
+</div>
+<form id="files" hidden>
+  <p data-t="local"></p>
+  <div class="two">
+    <div><label for="shop">Shopify · <span data-t="orders"></span></label>
+    <input required id="shop" type="file" accept=".csv,text/csv"><p class="note"><code>Name / Id, Cancelled at</code></p></div>
+    <div><label for="warehouse">ShipBob · <span data-t="shipments"></span></label>
+    <input required id="warehouse" type="file" accept=".csv,text/csv"><p class="note"><code>Store Order ID, Shipment ID, Order Status, Ship Date</code></p></div>
+  </div>
+  <details><summary data-t="prep"></summary><div id="form-help"></div></details>
+  <div class="field"><label for="join" data-t="jlabel"></label>
+  <select id="join" required><option value="" data-t="choose"></option>
+    <option value="name" data-t="name"></option><option value="id" data-t="id"></option>
+    <option value="digits" data-t="digits"></option></select></div>
+  <label class="opt"><input id="mdy" type="checkbox"><span data-t="mdy"></span></label>
+  <label class="opt"><input id="one" required type="checkbox"><span data-t="one"></span></label>
+  <button class="primary" id="run" type="submit" data-t="run"></button>
+</form>
+<output id="message" aria-live="polite"></output>
+<section id="panel" hidden>
+  <div id="status" aria-live="polite"></div>
+  <div id="filter" role="group"></div>
+  <div id="work">
+    <aside id="queue">
+      <p id="pos"></p>
+      <input id="find" type="search" autocomplete="off" spellcheck="false" hidden>
+      <select id="pick"></select>
+      <div class="row"><button id="prev">←</button><button id="next">→</button></div>
+      <button class="link" id="reveal" hidden></button>
+    </aside>
+    <section id="detail">
+      <h2 id="why"></h2><p id="action" class="note"></p>
+      <div id="trace"></div>
+      <div id="resolution"><label for="verdict" data-t="verdict"></label>
+        <select id="verdict">
+          <option value="unreviewed" data-t="unreviewed"></option>
+          <option value="additional" data-t="additional"></option>
+          <option value="known" data-t="known"></option>
+          <option value="benign" data-t="benign"></option>
+          <option value="undecided" data-t="undecided"></option>
+        </select>
+      </div>
+    </section>
+  </div>
+  <div id="stats">
+    <div id="statlines"></div><button id="save" data-t="save"></button>
+  </div>
+  <details><summary data-t="baseline"></summary>
+    <div id="strip"></div><p data-t="caveat"></p>
+  </details>
+</section>
+<noscript>This local tool needs JavaScript.</noscript>
+</main>
+<footer>
+  <p data-t="foot"></p>
+</footer>
+<script>// Same code in a local HTML file and the Node CLI. No requests or storage.
+;(() => {
+  'use strict'
+  const maxBytes = 24 * 1024 * 1024
+  const maxRows = 60000
+  const shopFields = ['Name', 'Id', 'Cancelled at']
+  const warehouseFields = ['Store Order ID', 'Shipment ID', 'Order Status', 'Ship Date',
+    'Ingestion Channel Store', 'Sales Channel', 'ShipBob Master Order ID', 'Source', 'Ingestion Channel']
+  const buckets = ['later', 'uncertain', 'before', 'cancelled', 'unmatched']
+  const labels = ['unreviewed', 'additional', 'known', 'benign', 'undecided']
+  function need(ok, code, file = '', row = 0) {
+    if (!ok) throw Object.assign(new Error(code), {code, file, row})
+  }
+  function decode(bytes, file) {
+    need(bytes.byteLength <= maxBytes, 'limit', file)
+    try { return new TextDecoder('utf-8', {fatal:true}).decode(bytes) }
+    catch { need(false, 'encoding', file) }
+  }
+  const clean = s => s.trim().toLowerCase()
+  // CSV record numbers include the header, and count quoted newlines as part of a record.
+  // Discard non-input columns immediately. Reject ambiguous parses rather than shifting IDs.
+  function table(text, file, wanted, required) {
+    need(typeof text === 'string' && text.length <= maxBytes, 'limit', file)
+    need(!text.includes('\0'), 'encoding', file)
+    let fields, positions, n = 0, line = [], s = '', quoted = false, ended = false
+    const out = []
+    const field = () => {
+      need(line.length < 256 && s.length <= 131072, 'limit', file, n+1)
+      line.push(s)
+      s = ''
+      ended = false
+    }
+    const record = () => {
+      n++
+      need(n <= maxRows + 1, 'limit', file)
+      if (line.length === 1 && !line[0].trim()) { line = []; return }
+      if (!fields) {
+        fields = line.map(clean)
+        positions = new Map()
+        for (const f of wanted) {
+          const i = fields.indexOf(clean(f))
+          if (i < 0) continue
+          need(i === fields.lastIndexOf(clean(f)), 'duplicate_header', file, n)
+          positions.set(f, i)
+        }
+        need(required.every(f => positions.has(f)), 'headers', file)
+      } else {
+        need(line.length === fields.length, 'columns', file, n)
+        if (line.some(x=>x.trim())) {
+          const projected = {row:n}
+          for (const [f, i] of positions) {
+            need(line[i].length <= 512, 'limit', file, n)
+            const v = line[i].trim()
+            if (v && ['Name','Id','Store Order ID','Shipment ID','ShipBob Master Order ID','Ingestion Channel Store'].includes(f)) {
+              need(v === line[i], 'bad_key', file, n)
+            }
+            projected[f] = v
+          }
+          out.push(projected)
+        }
+      }
+      line = []
+    }
+    for (let i = text.charCodeAt(0) === 0xfeff ? 1 : 0; i < text.length; i++) {
+      const c = text[i]
+      if (quoted) {
+        if (c === '"') {
+          if (text[i+1] === '"') { i++; s += '"' }
+          else { quoted = false; ended = true }
+        } else s += c
+      } else if (c === ',') field()
+      else if (c === '\r' || c === '\n') {
+        if (c === '\r' && text[i+1] === '\n') i++
+        field()
+        record()
+      } else if (c === '"') {
+        need(!s && !ended, 'quotes', file, n+1)
+        quoted = true
+      } else {
+        need(!ended, 'quotes', file, n+1)
+        s += c
+      }
+      if (s.length > 131072) need(false, 'limit', file, n+1)
+    }
+    need(!quoted, 'quotes', file, n+1)
+    if (line.length || s || ended) { field(); record() }
+    need(fields && out.length, 'empty', file)
+    return out
+  }
+
+  // Return half-open intervals at the precision in the CSV. No Date.parse or local zone.
+  // A bare Shopify clock is indeterminate. ShipBob documents its CSV time as UTC.
+  function instant(raw, warehouse = false, mdy = false) {
+    let str = raw.trim()
+    if (mdy && warehouse && str.includes('/')) {
+      const u = /^(\d\d?)\/(\d\d?)\/(\d{4})(?: +(\d\d?):(\d\d)(?::(\d\d))? *(AM|PM)?)?$/i.exec(str)
+      if (!u) return
+      const [,month,day,year,hour,min,sec,meridian] = u
+      let hh = Number(hour)
+      if (meridian) {
+        if (hh < 1 || hh > 12) return
+        hh = hh % 12 + (meridian.toUpperCase() === 'PM' ? 12 : 0)
+      }
+      str = [year, month.padStart(2,'0'), day.padStart(2,'0')].join('-')
+      if (hour) str += ' ' + [String(hh).padStart(2,'0'),min,...(sec ? [sec] : [])].join(':')
+    }
+    const parts = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)? *(Z|UTC|[+-]\d{2}:?\d{2})?)?$/i.exec(str)
+    if (!parts) return
+    const [,y,m,d,h,min,s,frac,tz] = parts
+    if (!warehouse && !tz) return
+    const yy = +y, mm = +m, dd = +d
+    if (yy < 1970 || yy > 2199 || mm < 1 || mm > 12 || dd < 1 ||
+        dd > new Date(Date.UTC(yy,mm,0)).getUTCDate() || +h > 23 || +min > 59 || +s > 59) return
+    let offset = 0
+    if (tz && /^[+-]/.test(tz)) {
+      const oh = +tz.slice(1,3), om = +tz.slice(-2)
+      if (oh > 14 || om > 59 || oh === 14 && om || tz[0] === '-' && oh === 0 && om === 0) return
+      offset = (oh * 60 + om) * (tz[0] === '-' ? -1 : 1)
+    }
+    const ms = +((frac || '') + '000').slice(0,3)
+    const lo = Date.UTC(yy,mm-1,dd,+(h||0),+(min||0)-offset,+(s||0),ms)
+    const quantum = frac ? 10 ** (3 - Math.min(3,frac.length)) : s ? 1000 : h ? 60000 : 86400000
+    return [lo, lo + quantum]
+  }
+  function id(s, file, row) {
+    need(s && !/[\p{Cc}\p{Cf}]/u.test(s) &&
+      !/^[+-]?(?:\d+\.?\d*|\.\d+)[eE][+-]?\d+$/.test(s), 'bad_key', file, row)
+    return s
+  }
+  const unique = (m,k,v,file,row) => {
+    if (!k || !v) return
+    need(!m.has(k) || m.get(k) === v, 'collision',file,row)
+    m.set(k,v)
+  }
+  function store(text, key) {
+    const col = key === 'id' ? 'Id' : 'Name'
+    const rows = table(text, 'shopify', shopFields, [col, 'Cancelled at'])
+    const orders = new Map(), names = new Map(), ids = new Map()
+    let sparse = 0
+    for (const r of rows) {
+      const at = r['Cancelled at']
+      const name = r.Name || '', native = r.Id || ''
+      unique(names,name,native,'shopify',r.row)
+      unique(ids,native,name,'shopify',r.row)
+      if (!r[col] && !at) { sparse++; continue }
+      let ref = id(r[col],'shopify',r.row)
+      if (key === 'digits') {
+        need(/^#\d+$/.test(ref),'prefix','shopify',r.row)
+        ref = ref.slice(1)
+      }
+      if (!orders.has(ref)) orders.set(ref,{ref,row:r.row,at:'',display:r[col]})
+      const o = orders.get(ref)
+      if (at) {
+        need(!o.at || o.at === at,'collision','shopify',r.row)
+        o.at = at
+        o.row = r.row
+      }
+    }
+    // A fully matched numeric key may also be another order's name.
+    // Mark the chosen record at a collision. Multiple aliases of the same order are fine.
+    for (const [name,native] of names) {
+      const chosen = key==='id' ? native : key==='name' ? name : name.slice(1)
+      for (const alt of [name,native,...(/^#\d+$/.test(name)?[name.slice(1)]:[])]) {
+        if (alt !== chosen && orders.has(alt)) orders.get(alt).keyConflict = true
+      }
+    }
+    if (key === 'name') {
+      for (const name of orders.keys()) {
+        const alt=name.slice(1)
+        if (/^#\d+$/.test(name) && orders.has(alt)) orders.get(alt).keyConflict=true
+      }
+    }
+    return {orders,sparse,rows:rows.length}
+  }
+  function warehouse(text) {
+    const rows = table(text,'shipbob',warehouseFields,warehouseFields.slice(0,4))
+    const routes = new Set(), groups = new Map(), byID = new Map(), scopes = new Set(), sellers = new Map()
+    let ignored = 0
+    for (const r of rows) {
+      const k = r['Store Order ID']
+      for (const ch of [r['Sales Channel'],r.Source]) {
+        if (ch) need(clean(ch) === 'shopify','source','shipbob',r.row)
+      }
+      if ('Ingestion Channel' in r) routes.add(clean(r['Ingestion Channel']))
+      need(routes.size <= 1,'channel','shipbob',r.row)
+      if ('Ingestion Channel Store' in r) scopes.add(r['Ingestion Channel Store'])
+      need(scopes.size <= 1, 'mixed_store','shipbob',r.row)
+      const rawSid = r['Shipment ID']
+      if (rawSid) {
+        if (byID.has(rawSid)) need(byID.get(rawSid) === k,'collision','shipbob',r.row)
+        byID.set(rawSid,k)
+      }
+      const master = r['ShipBob Master Order ID']
+      if (master) {
+        id(master,'shipbob',r.row)
+        if (sellers.has(master)) need(sellers.get(master) === k,'collision','shipbob',r.row)
+        sellers.set(master,k)
+      }
+      if (!k) { ignored++; continue }
+      id(k,'shipbob',r.row)
+      const sid = id(r['Shipment ID'],'shipbob',r.row)
+      if (!groups.has(k)) groups.set(k,{parcels:new Map(),masters:new Set()})
+      const g = groups.get(k)
+      if (master) g.masters.add(master)
+      if (!g.parcels.has(sid)) {
+        g.parcels.set(sid,{row:r.row,sid,at:'',status:'',conflict:false})
+      }
+      const p = g.parcels.get(sid)
+      const status = clean(r['Order Status'])
+      const at = r['Ship Date']
+      if ((status && p.status && status !== p.status) || (at && p.at && p.at !== at)) p.conflict = true
+      if (status && at) p.completeRow = true
+      if (at && !p.at) { p.at = at; p.row = r.row }
+      p.status ||= status
+    }
+    return {groups,ignored,rows:rows.length}
+  }
+  function classify(p,cancel,mdy) {
+    if (p.conflict) return 'conflict'
+    const stopped = /^(canceled|cancelled)$/.test(p.status)
+    if (!p.at) return stopped ? 'cancelled' : 'no_clock'
+    if (!p.completeRow || !['shipped','completed','fulfilled','delivered'].includes(p.status)) return 'conflict'
+    const ship = instant(p.at,true,mdy)
+    if (!ship || !cancel) return 'bad_clock'
+    if (ship[0] >= cancel[1]) return 'later'
+    if (ship[1] <= cancel[0]) return 'before'
+    return 'overlap'
+  }
+  function analyze(shopText, warehouseText, options) {
+    const {key,mdy=false,oneStore} = options || {}
+    need(oneStore === true,'single')
+    need(['name','id','digits'].includes(key),'key')
+    need(typeof mdy === 'boolean','mdy')
+    const shop = store(shopText,key)
+    const wh = warehouse(warehouseText)
+    const cases = []
+    let matchedAll = 0
+    for (const o of shop.orders.values()) {
+      const g = wh.groups.get(o.ref)
+      if (g) matchedAll++
+      if (!o.at) continue
+      const cancel = instant(o.at)
+      const parcels = Array.from(g?.parcels.values() || [],p=>({
+        ...p,kind:classify(p,cancel,mdy)
+      }))
+      const multiple = (g?.masters.size || 0)>1
+      const bad = k=>!['later','cancelled','before'].includes(k)
+      const pending = parcels.some(p=>bad(p.kind)) || !cancel || multiple || !!o.keyConflict
+      let bucket = 'unmatched'
+      if (g) {
+        if (multiple || o.keyConflict) bucket = 'uncertain'
+        else if (parcels.some(p=>p.kind==='later')) bucket = 'later'
+        else if (pending) bucket = 'uncertain'
+        else if (parcels.some(p=>p.kind==='before')) bucket = 'before'
+        else bucket = 'cancelled'
+      }
+      cases.push({...o,parcels,bucket,multiple,pending})
+    }
+    const totals = {
+      shop_records:shop.rows,shop_orders:shop.orders.size,shop_blank_key_rows:shop.sparse,
+      warehouse_records:wh.rows,warehouse_keys:wh.groups.size,warehouse_blank_key_rows:wh.ignored,
+      matched_all:matchedAll,cancel_records:cases.length,
+      matched_cancelled:cases.filter(c=>c.parcels.length).length,
+      ambiguous_key:cases.filter(c=>c.keyConflict && c.parcels.length).length,
+      split:cases.filter(c=>c.parcels.length>1).length,
+      first_shipment_later:cases.filter(c=>c.bucket==='later' && c.parcels[0].kind==='later').length,
+      later_with_gaps:cases.filter(c=>c.bucket==='later' && c.pending).length
+    }
+    const classified = Object.fromEntries(buckets.map(k=>[k,0]))
+    for (const c of cases) classified[c.bucket]++
+    const usable = totals.cancel_records===0 ? 'no_cancellations' :
+      totals.matched_cancelled===0 ? 'no_matches' : 'observations'
+    return {cases,totals,classified,key,mdy,usable}
+  }
+  // Keep an allow-list here. Never serialize a merchant row, file name, free text or identifier.
+  function summary(data, reviews = new Map(), sample = false) {
+    const paired = {}
+    for (const bucket of buckets) paired[bucket] = Object.fromEntries(labels.map(k=>[k,0]))
+    for (const entry of data.cases) {
+      const label = reviews.get(entry.row) ?? 'unreviewed'
+      need(labels.includes(label),'label')
+      paired[entry.bucket][label]++
+    }
+    return {
+      schema:'roamloop.cancel-scan.v1',input:sample?'synthetic':'local_unverified',
+      status:data.usable,match_by:data.key,warehouse_slash_mdy:data.mdy,
+      counts:{...data.totals},groups:{...data.classified},review_by_group:paired
+    }
+  }
+  globalThis.CancelScan = Object.freeze({maxBytes,maxRows,buckets,labels,decode,instant,analyze,summary})
+})()
+</script>
+<script>// These rows exist to exercise the join. They are not merchant observations.
+globalThis.CancelExample = Object.freeze({
+  shop: [
+    'Name,Id,Cancelled at',
+    '#301,7801,2026-06-14 20:00:00 +0800',
+    '#301,,',
+    '#302,7802,2026-06-14 08:25:00 -0400',
+    '#303,7803,2026-06-14 13:20:00 +0000',
+    '#304,7804,2026-06-14 20:00:00 +0800',
+    '#305,7805,2026-06-14 12:10:00 +0000',
+    '#306,7806,2026-06-14 10:30:00 +0000',
+    '#307,7807,',
+    ''
+  ].join('\n'),
+  warehouse: [
+    'Shipment ID,Store Order ID,Order Status,Ship Date',
+    '810,#301,Cancelled,',
+    '811,#301,Shipped,2026-06-14 12:07:00',
+    '811,#301,Shipped,2026-06-14 12:07:00',
+    '812,#302,Shipped,2026-06-14 11:25:00',
+    '813,#303,Processing,',
+    '814,#304,Cancelled,',
+    '815,#305,Shipped,2026-06-14',
+    '816,#307,Shipped,2026-06-14 12:11:00',
+    ''
+  ].join('\n')
+})
+</script>
+<script>'use strict'
+;(() => {
+const $ = id=>document.getElementById(id)
+const D = globalThis.CancelScan, demo = globalThis.CancelExample
+let zh = location.hash === '#zh' || (location.hash !== '#en' && (document.documentElement.lang.startsWith('zh') || navigator.language.toLowerCase().startsWith('zh')))
+const l = (en,cn)=>zh?cn:en
+const copy = {
+  task:['Shopify × ShipBob','Shopify × ShipBob'],
+  title:['Was a shipment recorded after cancellation?','撤单后，第二箱还有发货记录吗？'],
+  lead:['Compare exported orders with every visible parcel. Confirm any gap with the warehouse.','对照两份导出表，按订单查看每一箱。日期有先后，是否造成损失还要查仓。'],
+  sample:['Try six examples','试用六笔样单'],your:['Check my CSVs','用自己的表查'],clear:['Clear data','清空文件'],
+  local:['Use this file offline on an approved device. Pick one shop, one import channel and all shipment statuses.','在获准使用的设备上离线打开。每次限一家商店、一个导入渠道，仓库导出要包含全部状态。'],
+  orders:['Orders','订单'],shipments:['Shipments','货件'],prep:['Which fields should I keep?','如何准备这两份表？'],
+  jlabel:['Store Order ID equals','仓库 Store Order ID 对应'],
+  choose:['Check one pair, then choose','先手工核一笔，再选字段'],
+  name:['Name exactly  (#301 → #301)','Name 原文（#301 → #301）'],
+  id:['Id exactly  (7801 → 7801)','Id 原文（7801 → 7801）'],
+  digits:['Name without #  (#301 → 301)','Name 去掉首个 #（#301 → 301）'],
+  mdy:['I checked that ShipBob slash dates are month/day/year (UTC).','我已确认仓库斜杠日期按月 / 日 / 年记录，使用 UTC。'],
+  one:['I confirmed the same shop, channel and key on both sides.','我已核对两边属于同一店铺、同一导入渠道，且选定的键能对应。'],
+  run:['Compare exports','开始核对'],
+  verdict:['Manual finding','人工复核'],
+  unreviewed:['Not checked yet','未复核'],
+  additional:['New action missed by our process','原流程漏过，需要处理'],
+  known:['Our process already caught this','原流程已发现'],
+  benign:['Checked, no action needed','已核实，无需处理'],
+  undecided:['Still waiting for evidence','证据不足，待跟进'],
+  save:['Save counts only','只下载汇总数'],
+  baseline:['What a first-match lookup misses','只查第一箱会漏掉什么？'],
+  caveat:['The first parcel in file order is a deliberately simple comparison. A grouped maximum can also find later timestamps on clean data. Confirm each new issue against your usual checks and warehouse records.','第一箱取文件中首个货件，换行顺序会改变这项对照。数据干净时，按单取最大发货时间也能找到晚发记录。只有与原流程和仓库证据逐单对照，才能确认新增问题。'],
+  foot:['Works locally. No upload or account. Review labels last until inputs change or you close the page. The JSON contains counts, which can still be commercially sensitive.','文件仅在本页处理。切换文件或关页会清空标记。导出的 JSON 只有统计信息，仍可能涉及经营隐私。'],
+  later:['Later date','更晚记录'],uncertain:['Check details','需核实'],before:['Earlier date','更早记录'],
+  cancelled:['Cancelled rows','所见均撤'],unmatched:['No match','未匹配'],all:['All','全部'],
+  no_clock:['No ship time','缺少发货时间'],overlap:['Times overlap','时间精度不足'],
+  bad_clock:['Check time format','核对时间格式'],conflict:['Conflicting fields','字段矛盾'],
+  file:['Check the selected file.','请检查选中的文件。'],limit:['Use UTF-8 CSV, up to 24 MiB and 60,000 data rows per file.','请用 UTF-8 CSV，每份最多 24 MiB、60,000 行数据。'],
+  encoding:['Save the original as UTF-8 CSV.','请将原表另存为 UTF-8 CSV。'],
+  duplicate_header:['Two columns have the same name. Keep one.','识别到重复列名。请核实后保留一列。'],
+  headers:['Check the column names shown above. Use comma-separated files.','请按上方字段核对列名，使用英文逗号分隔。'],
+  columns:['The number of fields differs from the header.','字段数量与表头不符。'],
+  quotes:['Check the CSV quotes.','请检查 CSV 引号是否成对。'],empty:['No data rows found.','没有找到数据行。'],
+  bad_key:['An ID is missing or damaged. Use unmodified text IDs.','编号缺失、首尾多空格或被改为科学记数法，请保留原始文本。'],
+  prefix:['Use this option only for Shopify names like #301.','此选项仅适用于形如 #301 的 Shopify 订单名。'],
+  collision:['An ID points to conflicting orders, shipments or cancellation times. Check the original exports.','同一编号指向冲突的订单、货件或撤单时间，请查原表。'],
+  source:['Filter Sales Channel and Source to Shopify.','请把 Sales Channel 与 Source 限定为 Shopify。'],
+  channel:['Filter to one ingestion channel.','请只保留一个导入渠道。'],
+  mixed_store:['Filter to one ingestion store.','请只保留同一家导入店铺。'],
+  chooseFile:['Select two CSV files and confirm the match key.','请选两份表并确认匹配方式。']
+}
+const t = key=>l(...(copy[key]||copy.file))
+const node=(tag,text,cls='')=>{const x=document.createElement(tag); x.textContent=text; x.className=cls; return x}
+const count = n=>n.toLocaleString(zh?'zh-CN':'en-US')
+let sample=true, revision=0, data, current, pos, filter, reveal=false, reviews=new Map(), error
+function language() {
+  document.documentElement.lang=zh?'zh-CN':'en'
+  document.title=t('title')+' · RoamLoop'
+  $('lang').textContent=zh?'English':'简体中文'
+  for (const x of document.querySelectorAll('[data-t]')) x.textContent=t(x.dataset.t)
+  $('pick').setAttribute('aria-label',l('Select order by record','按记录选择订单'))
+  $('prev').setAttribute('aria-label',l('Previous order','上一单'))
+  $('next').setAttribute('aria-label',l('Next order','下一单'))
+  $('filter').setAttribute('aria-label',l('Order groups','订单分组'))
+  $('find').placeholder=l('Shopify record number','输入 Shopify 记录序号')
+  $('find').setAttribute('aria-label',$('find').placeholder)
+  $('form-help').replaceChildren(...[
+    l('Use a local copy. Remove names of people, addresses, email, notes and phone numbers first. Keep the Shopify order Name and Id as text, plus Cancelled at with its UTC offset.','先在本地副本中移除姓名、地址、邮箱、备注和电话。保留订单 Name 和 Id 文本、含时区偏移的 Cancelled at。'),
+    l('Include every warehouse status. Keep the four fields above and, if present, Shipment ID’s parent ShipBob Master Order ID, Source, Ingestion Channel, Ingestion Channel Store and Sales Channel. A copied order may have no Store Order ID.','仓库要选全部状态，保留上述四列。有这些列时请一并保留：ShipBob Master Order ID、Source、Ingestion Channel、Ingestion Channel Store、Sales Channel。手工复制的订单可能缺 Store Order ID。'),
+    l('Shopify date filters can select by creation, so include older orders. Use UTC for ShipBob. For example, 2026-06-14 12:07:00. Slash dates require the checkbox below. Unknown formats stay unresolved.','Shopify 可能按下单日筛选，请覆盖更早的订单。ShipBob 时间用 UTC，例如 2026-06-14 12:07:00。斜杠日期需手工确认，无法判定的格式保留待核。'),
+    t('limit')
+  ].map(x=>node('p',x)))
+  if (data) show()
+  if (error) showError(error)
+}
+function showError(e) {
+  error=e
+  const origin=e.file==='shopify'?'Shopify':e.file==='shipbob'?'ShipBob':''
+  const row=e.row?l('record '+e.row,'记录 '+e.row):''
+  $('message').textContent=[origin,row,t(e.code)].filter(Boolean).join(' · ')
+}
+function wipe() {
+  revision++
+  data=null
+  current=[]
+  error=null
+  reveal=false
+  reviews.clear()
+  $('panel').hidden=true
+  for (const i of ['message','status','pick','why','trace','strip','statlines','filter','action']) $(i).replaceChildren()
+  $('find').value=''
+  $('run').disabled=false
+}
+function mode(demoMode) {
+  wipe()
+  sample=demoMode
+  $('sample').setAttribute('aria-pressed',String(sample))
+  $('your').setAttribute('aria-pressed',String(!sample))
+  $('files').reset()
+  $('files').hidden=sample
+  $('clear').hidden=sample
+  if(sample) {
+    data=D.analyze(demo.shop,demo.warehouse,{key:'name',oneStore:true})
+    start()
+  }
+}
+function start() {
+  filter=(sample?'all':D.buckets.find(k=>data.classified[k]))||'all'
+  pos=0
+  show()
+}
+function show() {
+  $('panel').hidden=false
+  const n=data.totals, a=count(n.cancel_records), b=count(n.matched_cancelled)
+  $('status').textContent=[sample?l('Synthetic examples','合成样例'):l('Local files','本地文件'),
+    l(b+' of '+a+' cancellations matched',a+' 笔撤单，匹配 '+b+' 笔'),
+    l(count(n.split)+' with multiple shipments',count(n.split)+' 笔有多个货件')].join(' · ')
+  $('filter').replaceChildren()
+  for(const k of [...D.buckets,'all']){
+    const btn=node('button',t(k))
+    const amount=k==='all'?n.cancel_records:data.classified[k]
+    btn.append(node('b',count(amount)))
+    btn.setAttribute('aria-pressed',String(filter===k))
+    btn.disabled=!amount
+    btn.onclick=()=>{ filter=k;pos=0;$('find').value='';show() }
+    $('filter').append(btn)
+  }
+  const selected=filter==='all'?data.cases:data.cases.filter(c=>c.bucket===filter)
+  const q=$('find').value.trim()
+  current=q?selected.filter(c=>String(c.row).startsWith(q)):selected
+  if(pos>=current.length)pos=0
+  $('work').hidden=!n.cancel_records
+  const warnings=[]
+  if (!n.cancel_records) warnings.push(l('No nonempty Cancelled at values. Check the export filter.','没有非空撤单时间，请检查导出范围。'))
+  if (data.usable==='no_matches') warnings.push(l('No keys matched. Check Name vs Id and the export window.','没有匹配的撤单。请检查 Name、Id 的选择和导出范围。'))
+  if (n.ambiguous_key) warnings.push(l(n.ambiguous_key+' matched keys could point to another order. Confirm the mapping outside this report.',n.ambiguous_key+' 个键也能匹配其他订单，请先独立核对编号。'))
+  if (n.warehouse_blank_key_rows) warnings.push(l(n.warehouse_blank_key_rows+' shipment rows have no store key. Check manually created replacements.',n.warehouse_blank_key_rows+' 行缺商店键，请另查人工补发。'))
+  if (n.shop_blank_key_rows) warnings.push(l(n.shop_blank_key_rows+' Shopify records lack the selected key. They may be extra item rows.',n.shop_blank_key_rows+' 行缺选定商店键，可能是商品续行。'))
+  $('message').textContent=warnings.join(' ')
+  $('find').hidden=selected.length<=12 && !q
+  $('strip').textContent=l('First shipment only '+n.first_shipment_later+' · All shipments '+data.classified.later+' · Later with gaps '+n.later_with_gaps,
+    '只查第一箱 '+n.first_shipment_later+' 笔 · 查全部货件 '+data.classified.later+' 笔 · 其中仍有缺口 '+n.later_with_gaps+' 笔')
+  detail()
+}
+function detail(){
+  $('prev').disabled=pos<=0
+  $('next').disabled=pos>=current.length-1
+  $('pick').disabled=!current.length
+  $('pick').replaceChildren()
+  $('pos').textContent=l('Order ','订单 ')+(current.length?pos+1:0)+' / '+count(current.length)
+  $('detail').hidden=!current.length
+  $('reveal').hidden=sample || !current.length
+  $('reveal').textContent=reveal?l('Hide IDs','隐藏编号'):l('Show IDs','显示编号')
+  const index=Math.floor(pos/100)*100
+  for(let i=index; i<Math.min(index+100,current.length);i++){
+    const record=current[i]
+    $('pick').add(new Option((reviews.has(record.row)?'✓ ':'')+ (sample||reveal?record.display:l('Record ','记录 ')+record.row),String(i)))
+  }
+  $('pick').value=String(pos)
+  stats()
+  if (!current.length) return
+  const c=current[pos]
+  const row=(n)=>l('record '+n,'记录 '+n)
+  const reasons={
+    later:[l('Later ship date','出现更晚的发货时间'),l('Compare the warehouse log and first carrier scan. Dates alone don’t prove a preventable loss.','核对仓库日志和承运商首扫。仅凭时间先后，无法断定损失或责任。')],
+    before:[l('Shipment recorded first','先记录发货，后撤单'),l('Review the return or interception process separately.','如需拦截或退件，请单独核实。')],
+    cancelled:[l('All visible rows say cancelled','可见货件均标为取消'),l('Missing or reissued parcels may be outside this export.','本次导出可能没有覆盖漏行或补发件。')],
+    unmatched:[l('No matching shipment','找不到对应货件'),l('Check import delay, channel, key and manually created replacements.','请检查导入延迟、渠道、编号与人工补发。')],
+    uncertain:[l('More evidence needed','还需补证'),c.keyConflict?l('The same key could identify another order. Verify Name and Id independently.','同一键也可能指向另一张订单，请分别核实 Name 和 Id。'):c.multiple?l('Several warehouse orders share this key. Confirm the mapping.','同一键对应多张仓库主单，请核实。'):l('Check the original times and statuses before deciding.','核对时间精度、时区和货件状态后再判断。')]
+  }
+  const [heading,hint]=reasons[c.bucket]
+  const cancel=D.instant(c.at)
+  let difference=''
+  if (c.bucket==='later') {
+    const spans=c.parcels.filter(p=>p.kind==='later').map(p=>D.instant(p.at,true,data.mdy))
+    const first=spans.sort((a,b)=>a[0]-b[0])[0]
+    if(cancel && first && cancel[1]-cancel[0]<=1000 && first[1]-first[0]<=1000){
+      const seconds=(first[0]-cancel[0])/1000
+      const unit=seconds%3600===0?[3600,' h',' 小时']:seconds%60===0?[60,' min',' 分钟']:[1,' s',' 秒']
+      if(Number.isInteger(seconds)) difference=' · +'+count(seconds/unit[0])+l(unit[1],unit[2])
+    }
+  }
+  $('why').textContent=heading+difference
+  $('action').textContent=hint
+  $('trace').replaceChildren()
+  const trace=(a,b,desc,hot=false)=>{
+    const div=node('div','',hot?'trace hot':'trace')
+    const left=node('div','')
+    left.append(node('span',a),node('strong',b))
+    div.append(left,node('div',desc))
+    $('trace').append(div)
+  }
+  const utc=(stamp)=>new Date(stamp[0]).toISOString().replace('T',' ').replace(/\.000Z$/,' UTC')
+  const shown=(v,time)=>!v?'':time?(time[1]-time[0]<=1000?utc(time):v+(data.mdy||!/[+-]\d{2}:?\d{2}$/.test(v)?' · UTC':'')):l('Check original','查原表')
+  trace('Shopify · '+(reveal?c.display+' · ':'')+row(c.row),l('Cancelled','商店撤单'),shown(c.at,cancel))
+  const ordered=c.parcels
+  const visible=ordered.length<=20?ordered:[...ordered].sort((a,b)=>Number(b.kind==='later')-Number(a.kind==='later')).slice(0,20)
+  for (const p of visible) {
+    const tag=sample||reveal?l('Box ','货件 ')+p.sid:'ShipBob'
+    const canonical=/^(shipped|fulfilled|completed|processing|delivered|cancelled|canceled|exception|on[- ]hold|partially fulfilled)$/.test(p.status)
+    const value=[canonical?p.status:'',shown(p.at,D.instant(p.at,true,data.mdy))].filter(Boolean).join(' · ')
+    trace(tag+' · '+row(p.row),p.kind==='cancelled'?l('Cancelled','已撤销'):t(p.kind),value||'—',p.kind==='later')
+  }
+  if(ordered.length>20)$('trace').append(node('p',l('Showing 20 of ','展示前 20 个货件，共 ')+ordered.length))
+  $('verdict').value=reviews.get(c.row)||'unreviewed'
+}
+function stats(){
+  const after=[...reviews.values()].filter(k=>k==='additional').length
+  $('statlines').textContent=l(reviews.size+' marked  ·  '+after+' reported as new actions', '已标记 '+reviews.size+' 笔 · 人工认定原流程漏过 '+after+' 笔')
+}
+$('verdict').onchange=()=>{
+  const r=current[pos].row
+  if($('verdict').value==='unreviewed') reviews.delete(r)
+  else reviews.set(r,$('verdict').value)
+  detail()
+}
+$('find').oninput=()=>{pos=0;show()}
+$('pick').onchange=()=>{pos=Number($('pick').value);detail()}
+$('prev').onclick=()=>{if(pos>0){pos--;detail()}}
+$('next').onclick=()=>{if(pos<current.length-1){pos++;detail()}}
+$('reveal').onclick=()=>{reveal=!reveal;detail()}
+$('sample').onclick=()=>{if(!sample)mode(true)}
+$('your').onclick=()=>{if(sample)mode(false)}
+$('clear').onclick=()=>mode(false)
+$('lang').onclick=()=>{zh=!zh;language()}
+$('files').onchange=wipe
+$('files').onsubmit=async e=>{
+  e.preventDefault()
+  wipe()
+  const rev=revision
+  const load=async(id,side)=>{
+    const f=$(id).files[0]
+    if(!f)throw {code:'chooseFile'}
+    if(f.size>D.maxBytes) throw {code:'limit',file:side}
+    return D.decode(new Uint8Array(await f.arrayBuffer()),side)
+  }
+  try{
+    $('run').disabled=true
+    const opts={key:$('join').value,mdy:$('mdy').checked,oneStore:$('one').checked}
+    const [s,w]=await Promise.all([load('shop','shopify'),load('warehouse','shipbob')])
+    if(rev!==revision)return
+    data=D.analyze(s,w,opts)
+    start()
+    $('status').scrollIntoView({block:'nearest'})
+  } catch(err){ if(rev===revision)showError(err) }
+  finally { if(rev===revision)$('run').disabled=false }
+}
+$('save').onclick=()=>{
+  if(!data)return
+  const report=D.summary(data,reviews,sample)
+  const a=node('a','')
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}))
+  a.href=url
+  a.download=sample?'example-counts.json':'cancellation-counts.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+language()
+mode(true)
+})()
+</script>
+</html>

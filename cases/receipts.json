@@ -1,0 +1,672 @@
+{
+  "protocolVersion": "2025-11-25",
+  "clientInfo": {
+    "name": "fixture-check",
+    "version": "1.0.0"
+  },
+  "graph": [
+    {
+      "type": "entity",
+      "name": "ΟΣΛΟ",
+      "entityType": "city",
+      "observations": []
+    },
+    {
+      "type": "entity",
+      "name": "ΒΟΛΟΣ",
+      "entityType": "city",
+      "observations": []
+    }
+  ],
+  "files": {
+    "final-lf": "1\n2\n3\n",
+    "no-final-lf": "1\n2\n3"
+  },
+  "runs": [
+    {
+      "alias": "mem224",
+      "source": "npm",
+      "package": "@modelcontextprotocol/server-memory",
+      "version": "2.2.4",
+      "server": "memory-server",
+      "inputSchema": true,
+      "closedInputSchema": true,
+      "outputSchema": true,
+      "readOnlyHint": true,
+      "calls": [
+        {
+          "id": "first-city",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣ",
+              "limit": 1
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "no-limit",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "limit-two",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣ",
+              "limit": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "medial",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "οσ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "final",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ος"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "whole-name",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣΛΟ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "ascii-type",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "CITY"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    },\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                },
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "absent",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ZZZ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [],
+              "relations": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "alias": "mem224",
+      "source": "local-sigma-experiment",
+      "package": "@modelcontextprotocol/server-memory",
+      "version": "2.2.4",
+      "server": "memory-server",
+      "inputSchema": true,
+      "closedInputSchema": true,
+      "outputSchema": true,
+      "readOnlyHint": true,
+      "calls": [
+        {
+          "id": "first-city",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣ",
+              "limit": 1
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "no-limit",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    },\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                },
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "limit-two",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣ",
+              "limit": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    },\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                },
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "medial",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "οσ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    },\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                },
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "final",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ος"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    },\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                },
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "whole-name",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ΟΣΛΟ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "ascii-type",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "CITY"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [\n    {\n      \"name\": \"ΟΣΛΟ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    },\n    {\n      \"name\": \"ΒΟΛΟΣ\",\n      \"entityType\": \"city\",\n      \"observations\": []\n    }\n  ],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [
+                {
+                  "name": "ΟΣΛΟ",
+                  "entityType": "city",
+                  "observations": []
+                },
+                {
+                  "name": "ΒΟΛΟΣ",
+                  "entityType": "city",
+                  "observations": []
+                }
+              ],
+              "relations": []
+            }
+          }
+        },
+        {
+          "id": "absent",
+          "request": {
+            "name": "search_nodes",
+            "arguments": {
+              "query": "ZZZ"
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\n  \"entities\": [],\n  \"relations\": []\n}"
+              }
+            ],
+            "structuredContent": {
+              "entities": [],
+              "relations": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "alias": "fs201",
+      "source": "npm",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.0.1",
+      "server": "secure-filesystem-server",
+      "inputSchema": true,
+      "closedInputSchema": true,
+      "outputSchema": true,
+      "readOnlyHint": true,
+      "calls": [
+        {
+          "id": "final-lf",
+          "request": {
+            "name": "read_text_file",
+            "arguments": {
+              "path": "notes.txt",
+              "tail": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "3\n"
+              }
+            ],
+            "structuredContent": {
+              "content": "3\n"
+            }
+          }
+        },
+        {
+          "id": "no-final-lf",
+          "request": {
+            "name": "read_text_file",
+            "arguments": {
+              "path": "notes.txt",
+              "tail": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "2\n3"
+              }
+            ],
+            "structuredContent": {
+              "content": "2\n3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "alias": "fs210",
+      "source": "npm",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.1.0",
+      "server": "secure-filesystem-server",
+      "inputSchema": true,
+      "closedInputSchema": true,
+      "outputSchema": true,
+      "readOnlyHint": true,
+      "calls": [
+        {
+          "id": "final-lf",
+          "request": {
+            "name": "read_text_file",
+            "arguments": {
+              "path": "notes.txt",
+              "tail": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "2\n3"
+              }
+            ],
+            "structuredContent": {
+              "content": "2\n3"
+            }
+          }
+        },
+        {
+          "id": "no-final-lf",
+          "request": {
+            "name": "read_text_file",
+            "arguments": {
+              "path": "notes.txt",
+              "tail": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "2\n3"
+              }
+            ],
+            "structuredContent": {
+              "content": "2\n3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "alias": "fs260",
+      "source": "npm",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "version": "2.6.0",
+      "server": "secure-filesystem-server",
+      "inputSchema": true,
+      "closedInputSchema": true,
+      "outputSchema": true,
+      "readOnlyHint": true,
+      "calls": [
+        {
+          "id": "final-lf",
+          "request": {
+            "name": "read_text_file",
+            "arguments": {
+              "path": "notes.txt",
+              "tail": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "2\n3"
+              }
+            ],
+            "structuredContent": {
+              "content": "2\n3"
+            }
+          }
+        },
+        {
+          "id": "no-final-lf",
+          "request": {
+            "name": "read_text_file",
+            "arguments": {
+              "path": "notes.txt",
+              "tail": 2
+            }
+          },
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "2\n3"
+              }
+            ],
+            "structuredContent": {
+              "content": "2\n3"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

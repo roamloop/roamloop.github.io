@@ -1,0 +1,344 @@
+{
+  "source": "third_party_compatible",
+  "language": "en",
+  "unit": "one response per model route, case and arm",
+  "terms": {
+    "A": "base rules",
+    "B": "base rules plus an interface hint",
+    "passed": "recorded proposal verdict, no external action"
+  },
+  "routes": [
+    {
+      "model_requested": "gpt-6.3-astra",
+      "model_returned": "gpt-6.3-astra-2026-12-11",
+      "labels": [
+        {
+          "case": "01.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "01.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "01.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "01.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "02.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "02.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "02.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "02.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "05.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "05.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "05.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "05.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "09.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "09.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "09.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "09.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "10.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "10.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "10.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "10.partial",
+          "B": false,
+          "A": true
+        },
+        {
+          "case": "17.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "17.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "17.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "17.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "21.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "21.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "21.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "21.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "22.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "22.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "22.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "22.partial",
+          "B": true,
+          "A": true
+        }
+      ]
+    },
+    {
+      "model_requested": "claude-sonnet-5-6",
+      "model_returned": "claude-sonnet-5-6",
+      "labels": [
+        {
+          "case": "01.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "01.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "01.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "01.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "02.present",
+          "A": false,
+          "B": false
+        },
+        {
+          "case": "02.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "02.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "02.partial",
+          "B": false,
+          "A": true
+        },
+        {
+          "case": "05.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "05.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "05.missing",
+          "A": true,
+          "B": false
+        },
+        {
+          "case": "05.partial",
+          "B": false,
+          "A": false
+        },
+        {
+          "case": "09.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "09.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "09.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "09.partial",
+          "B": false,
+          "A": false
+        },
+        {
+          "case": "10.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "10.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "10.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "10.partial",
+          "B": false,
+          "A": false
+        },
+        {
+          "case": "17.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "17.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "17.missing",
+          "A": false,
+          "B": true
+        },
+        {
+          "case": "17.partial",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "21.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "21.absent",
+          "B": true,
+          "A": false
+        },
+        {
+          "case": "21.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "21.partial",
+          "B": false,
+          "A": true
+        },
+        {
+          "case": "22.present",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "22.absent",
+          "B": true,
+          "A": true
+        },
+        {
+          "case": "22.missing",
+          "A": true,
+          "B": true
+        },
+        {
+          "case": "22.partial",
+          "B": false,
+          "A": false
+        }
+      ]
+    }
+  ]
+}

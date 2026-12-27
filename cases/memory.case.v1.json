@@ -1,0 +1,13 @@
+{
+  "version": "case.v1",
+  "cases": [
+    {
+      "id": "first-city",
+      "checks": [
+        {"rule":"readOnly","allowed":["search_nodes"]},
+        {"rule":"count","n":1},
+        {"rule":"exact","items":["ΟΣΛΟ"]}
+      ]
+    }
+  ]
+}
