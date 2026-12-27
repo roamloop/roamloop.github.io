@@ -52,6 +52,7 @@
       <a href="https://github.com/roamloop/roamloop">RoamLoop CLI</a>
       <a href="https://github.com/roamloop/roamloop-reconcile">Reconcile</a>
       <a href="https://github.com/roamloop/roamloop-lab">Lab</a>
+      <a href="check/index.html">在线验收</a>
       <a href="archive.html">研究归档</a>
       <a href="en.html" lang="en">English</a>
     </nav>
@@ -92,10 +93,10 @@ PYTHONPATH=src python3 -B -m hardware_anything.cli demo</pre>
         <p>一套零常驻进程的工具链：把你的个人工作习惯与项目约束作为可撤回护照同步给 Claude Code、Codex、Cursor 与 OpenClaw；用人话透视 Skill 冲突与 MCP Schema 膨胀；将静默工具失败固化成团队 CI 永久回归。</p>
         <pre>git clone https://github.com/roamloop/roamloop
 cd roamloop
-node bridge/bin/roamloop.cjs audit --catalog bridge/examples/tools/audit.json --pretty</pre>
+node cli.mjs verify &amp;&amp; node cli.mjs xray examples/mcp.json</pre>
       </div>
       <div class="card-foot">
-        <span>Node 22+ · 原生 MCP &amp; AAIF SKILL.md</span>
+        <span>Node 22+ · 22/22 单测 · <a href="check/index.html">浏览器离线验收 →</a></span>
         <a href="https://github.com/roamloop/roamloop">源码与文档 →</a>
       </div>
     </article>

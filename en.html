@@ -52,6 +52,7 @@
       <a href="https://github.com/roamloop/roamloop">RoamLoop CLI</a>
       <a href="https://github.com/roamloop/roamloop-reconcile">Reconcile</a>
       <a href="https://github.com/roamloop/roamloop-lab">Lab</a>
+      <a href="check/index.html">Offline Verifier</a>
       <a href="archive.en.html">Studies Archive</a>
       <a href="index.html" lang="zh-Hans">中文</a>
     </nav>
@@ -92,10 +93,10 @@ PYTHONPATH=src python3 -B -m hardware_anything.cli demo</pre>
         <p>Carry portable, revocable working rules across Claude Code, Codex, Cursor, and OpenClaw; inspect opaque skills and MCP schemas in plain language; turn silent agent regressions into repeatable CI checks.</p>
         <pre>git clone https://github.com/roamloop/roamloop
 cd roamloop
-node bridge/bin/roamloop.cjs audit --catalog bridge/examples/tools/audit.json --pretty</pre>
+node cli.mjs verify &amp;&amp; node cli.mjs xray examples/mcp.json</pre>
       </div>
       <div class="card-foot">
-        <span>Node 22+ · MCP &amp; AAIF SKILL.md</span>
+        <span>Node 22+ · 22/22 tests · <a href="check/index.html">Browser Verifier →</a></span>
         <a href="https://github.com/roamloop/roamloop">Source &amp; Docs →</a>
       </div>
     </article>

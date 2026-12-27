@@ -1,0 +1,5 @@
+[
+  {"id":"last-four","items":["9","10","11","12"],"calls":[{"name":"read_text_file","effect":"read"}]},
+  {"id":"largest","items":["b","c","a"]},
+  {"id":"receipt","items":["ready"]}
+]

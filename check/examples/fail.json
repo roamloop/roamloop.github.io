@@ -1,0 +1,5 @@
+[
+  {"id":"last-four","items":["9","10","12","11"],"calls":[{"name":"write_file","effect":"write"}]},
+  {"id":"largest","items":["b","b","a"]},
+  {"id":"receipt","items":["pending"]}
+]
