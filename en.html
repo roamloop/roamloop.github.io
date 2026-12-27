@@ -76,9 +76,9 @@
         <span class="badge">Physical World · CLI + MCP + OpenMHS + AAIF Skill</span>
         <h2>Hardware-Anything (<code>hw</code>)</h2>
         <p>Today's hardware serves humans. Tomorrow's users will be agents. Auto-discovers cameras, mics, USB serial boards (ESP32, Feetech servos, SCPI lab gear), and power sensors with frozen-stream guards, active self-calibration, endpoint safety envelopes, and a live local workbench.</p>
-        <pre>git clone https://github.com/roamloop/hardware-anything
-cd hardware-anything
-PYTHONPATH=src python3 -B -m hardware_anything.cli demo</pre>
+        <pre>pip install git+https://github.com/roamloop/hardware-anything.git
+hw demo
+hw ui --port 7410</pre>
       </div>
       <div class="card-foot">
         <span>Python 3.11+ stdlib · zero dependencies</span>
@@ -91,9 +91,8 @@ PYTHONPATH=src python3 -B -m hardware_anything.cli demo</pre>
         <span class="badge">Developer Harness · Passport + Skill X-Ray + Verify</span>
         <h2>RoamLoop CLI</h2>
         <p>Carry portable, revocable working rules across Claude Code, Codex, Cursor, and OpenClaw; inspect opaque skills and MCP schemas in plain language; turn silent agent regressions into repeatable CI checks.</p>
-        <pre>git clone https://github.com/roamloop/roamloop
-cd roamloop
-node cli.mjs verify &amp;&amp; node cli.mjs xray examples/mcp.json</pre>
+        <pre>npx --yes github:roamloop/roamloop verify
+npx --yes github:roamloop/roamloop passport preview</pre>
       </div>
       <div class="card-foot">
         <span>Node 22+ · 22/22 tests · <a href="check/index.html">Browser Verifier →</a></span>
