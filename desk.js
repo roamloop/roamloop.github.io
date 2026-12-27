@@ -31,8 +31,7 @@
   }
   for (const btn of options)btn.onclick=()=>switchTo(btn.dataset.side)
   switchTo('before')
-  byId('copy').onclick=async()=>{
-    const command=byId('cmd')
+  const copyTo = (command, status) => async()=>{
     let done=false
     if (location.protocol==='https:' && navigator.clipboard) {
       try {await navigator.clipboard.writeText(command.textContent);done=true} catch {}
@@ -46,7 +45,10 @@
       try {done=doc.execCommand('copy')} catch {}
       if(done) sel.removeAllRanges()
     }
-    byId('copied').textContent = done?(zh?'命令已复制。':'Command copied.'):
+    status.textContent = done?(zh?'命令已复制。':'Command copied.'):
       (zh?'已选中命令，请用系统复制。':'Command selected. Copy it with your keyboard.')
   }
+  byId('copy').onclick = copyTo(byId('cmd'), byId('copied'))
+  const demoCopy = byId('rig-copy')
+  if (demoCopy) demoCopy.onclick = copyTo(byId('rig-cmd'), byId('rig-status'))
 })()

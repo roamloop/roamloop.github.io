@@ -44,7 +44,7 @@
 <div class="row">
 <div class="num">02</div>
 <div><h3><a href="release-test/index.html?view=versions#en">Both scored 7/8. Which order got worse?</a></h3>
-<p>Shopify says cancelled. The second parcel has left ShipBob. Try eight synthetic cases.  <a id="guide" href="split-orders/index.html">When to close the ticket</a> · <a id="orders" href="orders/index.html#en">Check two CSVs locally</a></p></div>
+<p>Shopify says cancelled. ShipBob marks the second parcel Completed. Can support close the ticket? Try eight synthetic cases. <a id="guide" href="split-orders/index.html">When to close the ticket</a> · <a id="orders" href="orders/index.html#en">Check two CSVs locally</a></p></div>
 <a id="release" class="line-link" href="release-test/index.html#en">Try the first order →</a></div>
 <div class="row">
 <div class="num">03</div>
@@ -68,7 +68,14 @@
 <section id="more"><h2>More from RoamLoop</h2>
 <dl>
 <dt><a href="https://github.com/roamloop/roamloop/tree/main/skills/roamloop">Passport ↗</a></dt><dd>Preview project rules for Claude Code, Codex and Cursor before syncing. Keep personal instructions out of the repository.</dd>
-<dt><a href="https://github.com/roamloop/hardware-anything">Hardware-Anything ↗</a></dt><dd>Before recording a LeRobot demonstration, check which camera is the wrist view. Replay an offline camera mapping.</dd>
+<dt id="hardware"><a href="https://github.com/roamloop/hardware-anything">Hardware-Anything ↗</a></dt><dd>Use MCP to read a Modbus TCP meter or subscribe to an MQTT sensor. Query an SCPI instrument from the CLI.
+<details id="switch-run">
+<summary>Five moves completed. Did the switch click?</summary>
+<p>Try the same virtual switch twice with uvx and Python 3.11+. No device scan.</p>
+<div class="run"><code id="rig-cmd">uvx hardware-anything==0.4.0 openenv-demo --seed 7
+uvx hardware-anything==0.4.0 openenv-demo --seed 2594</code><button type="button" id="rig-copy">Copy both</button></div>
+<p id="rig-status" role="status"></p><p>Check <code>target_triggered</code>. In the first run the motor travels 21.4 mm, but slip leaves the load at 2.14 mm. In the second, the load travels 13.1 mm and trips the switch.</p>
+</details></dd>
 <dt><a href="https://github.com/roamloop/roamloop-reconcile">Reconcile ↗</a></dt><dd>Read-only checks for split orders across a store and a warehouse.</dd>
 <dt><a href="https://github.com/roamloop/roamloop-lab">Lab ↗</a></dt><dd>Run 32 synthetic tickets. Find the 15 where a correct action can still overpay.</dd>
 <dt><a href="b2a/index.html">B2A Bench8</a></dt><dd>32 cases, two routes. One more hint gave two gains and four losses. Inspect every pair.</dd>

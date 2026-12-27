@@ -44,7 +44,7 @@
 <div class="row">
 <div class="num">02</div>
 <div><h3><a href="release-test/index.html?view=versions#zh">两版都是 7/8，哪一单退步了？</a></h3>
-<p>Shopify 显示整单取消，ShipBob 的第二箱却已出库。用八道合成题检查拆单撤销。 <a id="guide" href="split-orders/zh.html">客服何时能结单</a> · <a id="orders" href="orders/index.html#zh">在本机核对两份 CSV</a></p></div>
+<p>Shopify 显示整单已取消，ShipBob 的第二箱仍标为 Completed。客服能结单吗？用八个合成案例试试。 <a id="guide" href="split-orders/zh.html">客服何时能结单</a> · <a id="orders" href="orders/index.html#zh">在本机核对两份 CSV</a></p></div>
 <a id="release" class="line-link" href="release-test/index.html#zh">先看第一单 →</a></div>
 <div class="row">
 <div class="num">03</div>
@@ -68,7 +68,14 @@
 <section id="more"><h2>其他开源项目</h2>
 <dl>
 <dt><a href="https://github.com/roamloop/roamloop/tree/main/skills/roamloop">Passport ↗</a></dt><dd>同步 Claude Code、Codex 和 Cursor 的项目规则前先预览，个人指令留在本地。</dd>
-<dt><a href="https://github.com/roamloop/hardware-anything">Hardware-Anything ↗</a></dt><dd>录制 LeRobot 演示前，先核对哪一路是腕部相机。可离线复跑摄像头顺序测试。</dd>
+<dt id="hardware"><a href="https://github.com/roamloop/hardware-anything">Hardware-Anything ↗</a></dt><dd>用 MCP 读 Modbus TCP 寄存器、订阅单个 MQTT 主题，或在命令行查询 SCPI 仪表。
+<details id="switch-run">
+<summary>五次都执行成功，按键为什么没动？</summary>
+<p>在同一个虚拟开关上跑两次。需要 uvx 和 Python 3.11+，不扫描设备。</p>
+<div class="run"><code id="rig-cmd">uvx hardware-anything==0.4.0 openenv-demo --seed 7
+uvx hardware-anything==0.4.0 openenv-demo --seed 2594</code><button type="button" id="rig-copy">复制两条命令</button></div>
+<p id="rig-status" role="status"></p><p>看 <code>target_triggered</code>。第一次电机走了 21.4 毫米，打滑使负载只动了 2.14 毫米。第二次没打滑，负载走到 13.1 毫米，按键触发。</p>
+</details></dd>
 <dt><a href="https://github.com/roamloop/roamloop-reconcile">Reconcile ↗</a></dt><dd>在商店与仓库之间只读核对拆单状态。</dd>
 <dt><a href="https://github.com/roamloop/roamloop-lab">Lab ↗</a></dt><dd>跑 32 个合成工单，找出动作选对但可能多退钱的 15 个。</dd>
 <dt><a href="b2a/zh.html">B2A Bench8</a></dt><dd>32 道题，两条模型线路。多给一句提示，两次改对、四次改错。逐题查看。</dd>

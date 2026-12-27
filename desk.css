@@ -122,3 +122,12 @@ footer .logo{font-size:20px}
 .old:target{padding:16px 0;font-weight:650}
 
 #guide,#orders,#tailStudy{display:inline-block;text-decoration:underline;text-underline-offset:.2em}
+
+#hardware{scroll-margin-top:20px}
+#hardware+dd{min-width:0}
+#switch-run summary{cursor:pointer;padding:8px 0;color:var(--green);font-weight:580}
+#switch-run summary:focus-visible{outline-offset:3px}
+#switch-run .run{margin:12px 0;gap:12px;flex-wrap:wrap}
+#switch-run .run code{min-width:0;white-space:pre-wrap;line-height:1.8}
+#switch-run p code{font-size:16px;color:var(--ink)}
+#rig-status:not(:empty){color:var(--green);margin-bottom:6px}
