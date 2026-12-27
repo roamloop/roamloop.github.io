@@ -4,6 +4,9 @@
 
 ## Start here
 
+- [Meter reader](https://roamloop.github.io/meter/). Save [meter.cjs](https://roamloop.github.io/meter/meter.js) as meter.cjs. Run `node meter.cjs --demo` or `node meter.cjs 229.80 V < reads.txt`. Input is a Modbus read request and response in hex on separate lines. A single compatible layout yields a read-only TCP template. No device is contacted.
+- [Replay](https://roamloop.github.io/replay/). Compare saved Excel MCP, LeRobot, Memory MCP and DevTools outputs. The first three link to upstream reports.
+
 - [Pick a Filesystem version](https://roamloop.github.io/downloads/roamloop-last-two.zip) · Extract and run `python3 -IB review.py` with Python 3.11+. Local replay of one trial and 22 follow-up texts across three MCP builds. Direct upgrade tied the selected version.
 - [Check split shipments](https://roamloop.github.io/split-orders/index.html) · [拆单撤销核对](https://roamloop.github.io/split-orders/zh.html) · Shopify and ShipBob. The walkthrough reveals answers. For an independent check, use `python3 -IB acceptance/run.py --prepare ../handoff-round` from the Reconcile source before viewing the example.
 - [Tool proposal verdicts](https://roamloop.github.io/b2a/pairs.json) · 64 pairs from two third-party model routes. Labels for fixed cases, no live fulfillment. [Method](https://roamloop.github.io/b2a/index.html).

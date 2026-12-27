@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="From one labelled Modbus reading to a reusable read for your agent. Try two public meter frames. Local decoding and a Node CLI, no sign-up.">
+<title>Show one reading. Decode the next. · RoamLoop</title>
+<meta property="og:title" content="Show one reading. Decode the next. · RoamLoop">
+<meta property="og:description" content="Turn labelled Modbus frames into a CLI or MCP read. Try a meter or a three-phase charger locally.">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--paper:#f8f6ed;--ink:#15372f;--pine:#105c50;--muted:#4d635b;--line:#cbd1c3;--amber:#ffc15a;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box} [hidden],html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none!important}
+body{margin:0 auto;padding:0 5vw 3rem;max-width:1324px;color:var(--ink);background:var(--paper);font:18px/1.52 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}button,a,input,textarea,summary{touch-action:manipulation}
+button,summary{cursor:pointer}button,textarea,input{color:inherit;font:inherit}button{border:1px solid var(--line);border-radius:6px;background:transparent;min-height:46px;padding:9px 17px;font-weight:620}
+button:hover{border-color:var(--pine)}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #c56504;outline-offset:4px}
+h1,h2,p,pre,ul,figure{margin:0}h1,h2{line-height:1.13;letter-spacing:-.05em}:lang(zh) h1,:lang(zh) h2{letter-spacing:0}h2{font-size:clamp(26px,2.4vw,35px);margin:12px 0}
+header,nav,.lockup,.links,.buttons,.device,.stripe,.codebar,footer,.reading{display:flex;gap:18px;align-items:center}header,.device,.codebar,footer,.stripe{justify-content:space-between}
+header{min-height:84px;border-bottom:1px solid var(--line)}header a{font-size:16px;font-weight:600;text-decoration:none}
+.lockup{gap:9px;font-weight:770;font-size:22px;letter-spacing:-.8px;color:var(--ink)}nav{gap:26px}#lang{background:none;color:var(--pine);font-size:16px;border:0;padding:6px}
+.hero{display:grid;grid-template-columns: .91fr 1.09fr;gap:clamp(24px,4vw,68px);align-items:center;padding:clamp(32px,5.6vw,84px) 0 clamp(32px,4vw,62px)}
+.tag{font:600 14px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}.tag:lang(zh){letter-spacing:.05em}
+h1{font-size:clamp(38px,4.45vw,65px);margin:13px 0 20px;line-height:1.08;font-weight:715}html[lang=zh] h1{line-height:1.22;letter-spacing:-.035em}h1 span{display:block}
+.story{max-width:40ch;font-size:clamp(17px,1.4vw,19px);color:var(--muted);text-wrap:pretty}
+.buttons,.links,footer{flex-wrap:wrap;gap:12px}.buttons{margin:29px 0 0}.run{background:var(--pine);border-color:var(--pine);color:white}.run:hover{background:var(--ink)}#go{min-width:160px}#go:after{content:' →';padding-left:7px}
+.deck{border-radius:14px;background:#113f36;color:#fffef4;padding:clamp(19px,2.5vw,38px);box-shadow:0 4px 0 #0c3027;min-width:0}
+.device{font:600 15px/1.3 var(--mono);letter-spacing:.04em;margin-bottom:16px}.device b{font-weight:500;color:#c1dcd0}.bulb{display:inline-block;background:var(--amber);width:10px;height:10px;border-radius:50%;margin-right:10px}
+.face{border-radius:6px;padding:17px 20px 16px;background:#e5efcc;color:#163d34;box-shadow:inset 0 2px 3px #23492c40}
+.reading{justify-content:flex-end;gap:15px;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:8px;overflow-wrap:anywhere;flex-wrap:wrap}
+.digits{font:535 clamp(47px,5.55vw,79px)/1 var(--mono);letter-spacing:-.07em}.reading .minor{font-size:clamp(20px,2.6vw,32px);letter-spacing:-.035em;line-height:1.23}
+#suffix{font-size:clamp(23px,2.6vw,35px);font-weight:580}.stripe{gap:10px;font:600 14px/1.35 var(--mono)}
+#ticks{height:11px;margin-top:18px;background:repeating-linear-gradient(to right,#2e5546 0 1px,transparent 1px 10%) top/100% 11px no-repeat,repeating-linear-gradient(to right,#466b56 0 1px,transparent 1px 2%) bottom/100% 5px no-repeat;border-right:1px solid #2e5546}
+.row{font:500 clamp(15px,1.35vw,18px)/1.25 var(--mono);display:grid;grid-template-columns:minmax(70px,1fr) auto;align-items:center;gap:8px;border-top:1px solid #48685d;padding:15px 0 0;margin-top:14px}
+.row span{color:#d4e7df}.row code{white-space:pre;font:inherit;letter-spacing:.025em}.row.active code{color:var(--amber)}#paneltext{font-size:15px;color:#d4e7df;margin-top:19px;min-height:23px}
+.band,.editor{padding:30px 0 32px;border-top:1px solid var(--line)}.band{display:grid;grid-template-columns:minmax(230px, .75fr) minmax(0,1.25fr);gap:32px}
+.band>div,.hero>div{min-width:0}.desc{font-size:17px;color:var(--muted);max-width:54ch}
+summary{font-size:18px;font-weight:620;padding:16px 0}.hardware{font:560 15px/1.5 var(--mono);overflow-wrap:anywhere}.codebar{gap:9px}
+.mode{display:flex;gap:8px}.mode button,.codebar button{font-size:15px;min-height:43px;padding:6px 14px}
+.mode button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+pre,textarea,input{border:1px solid var(--line);border-radius:6px;background:#fffef9;padding:14px 16px;max-width:100%}
+pre,textarea{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.52 var(--mono);tab-size:2}pre{margin:14px 0}
+label{display:block;font-weight:600;font-size:16px;margin-bottom:8px}textarea,input{width:100%;font-size:16px}textarea{resize:vertical;min-height:154px}
+.editor{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:25px}.editor p{font-size:16px;color:var(--muted);margin:0 0 18px}
+.tokens{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px}.editor .buttons{margin:10px 0 0}
+.notice{color:#8f3724;padding:13px 0 8px;font-weight:595;font-size:17px;overflow-wrap:anywhere}
+.links{font-size:16px;gap:12px 22px;margin-top:14px}#rivals{font:15px/1.52 var(--mono);padding-left:20px;overflow-wrap:anywhere}
+.small{font-size:15px;color:var(--muted)}footer,details{border-top:1px solid var(--line)}details{padding:3px 0 9px}details p{margin-bottom:12px;max-width:76ch;font-size:17px}
+footer{padding:24px 0 8px;font-size:16px}#status{overflow-wrap:anywhere;line-height:1.28}
+@media(max-width:965px){.hero{grid-template-columns:1fr 1fr;gap:24px}.buttons{margin-top:19px}.buttons button{font-size:16px;padding:9px 11px}#go{min-width:unset}.band{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:21px}}
+@media(max-width:790px){body{padding:0 5vw 28px}.hero,.band,.editor{grid-template-columns:100%;gap:24px}.hero{padding:28px 0 30px}header{min-height:64px}h1{font-size:clamp(35px,7vw,49px);margin:8px 0 12px}.story{max-width:none}.band{padding:24px 0}.deck{max-width:620px}.editor{gap:15px}#code{font-size:14px}nav{gap:12px}.digits{font-size:clamp(47px,13vw,73px)}}
+@media(max-width:520px){.lockup{font-size:19px}header{gap:10px}nav a{display:none}.hero{gap:19px;padding-top:22px}.tag{font-size:14px}.face{padding:12px 15px}.deck{padding:17px}.device{font-size:14px;margin-bottom:12px}.row{padding-top:12px;margin-top:12px}.buttons{margin-top:15px}.story{line-height:1.42}#paneltext{font-size:14px;margin-top:14px;min-height:0}.stripe{font-size:14px}.buttons button{font-size:16px}.band{gap:16px}.mode button,.codebar button{font-size:14px;padding:7px 10px}}
+@media(max-width:370px){.buttons{gap:8px}.buttons button{font-size:15px;padding:8px}#go:after{padding:0}.row{grid-template-columns:minmax(0,1fr)}.stripe,.codebar{flex-wrap:wrap}.deck{padding:14px}.tokens{grid-template-columns:minmax(0,1fr) 68px}#suffix{font-size:20px}}
+select{width:100%;color:inherit;font:16px system-ui,sans-serif;padding:12px 10px;background:#fffef9;border:1px solid var(--line);border-radius:6px;min-height:54px}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hints>*{min-width:0}.hints input{min-height:54px;padding:10px 12px}
+#other{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;border-top:1px solid var(--line);padding:19px 0}#other p{flex:1 1 35ch}
+#abb p{margin:12px 0}#apply{color:var(--pine);border-color:var(--pine)}.desc code{font-size:16px}
+</style>
+<script src="meter.js" defer></script>
+</head>
+<body>
+<header><a class="lockup" href="https://roamloop.github.io/"><svg width="40" height="30" viewBox="0 0 64 48" fill="none" aria-hidden="true"><g transform="rotate(-14 32 24)"><path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/><path d="M24 35Q28 32 32 24T40 13" stroke="#d98114" stroke-width="7.5" stroke-linecap="round"/><circle cx="47" cy="24" r="4" fill="#d98114"/></g></svg>RoamLoop</a>
+<nav><a href="https://github.com/roamloop/hardware-anything">Hardware-Anything ↗</a><button id="lang">中文</button></nav></header>
+<main>
+<section class="hero" aria-labelledby="headline">
+<div><p class="tag">MODBUS / <span lang="en">Meter reader</span><span lang="zh">电表读数</span></p>
+<h1 id="headline"><span lang="en">Show one reading.<br>Decode the next.</span><span lang="zh">输入已知电压，<br>读懂下一帧。</span></h1>
+<p class="story" id="story"></p>
+<div class="buttons"><button class="run" id="go">Read next frame</button><button id="own">Try my data</button></div>
+</div>
+<figure class="deck">
+<div class="device"><span><i class="bulb"></i><span id="model">SDM120C</span></span><b id="addr">RTU · FC04</b></div>
+<div class="face" aria-live="polite" aria-atomic="true"><div class="stripe"><span id="step">01 / 02</span><span id="type">LABEL</span></div>
+<div class="reading"><output class="digits" id="digit">229.80</output><span id="suffix">V</span></div><div id="ticks"></div></div>
+<div class="row" id="r1"><span id="clock1">08:27:10</span><code id="hex1">43 65 CC CD</code></div><div class="row" id="r2"><span id="clock2">08:36:13</span><code id="hex2">43 66 19 9A</code></div>
+<figcaption id="paneltext"></figcaption></figure>
+</section>
+<noscript>Enable JavaScript or download <a href="meter.js" download>meter.js</a> and run <code>node meter.js --demo</code>.</noscript>
+<section class="editor" id="editor" hidden>
+<div><label for="raw"><span lang="en">Request, then response. One hex frame per line.</span><span lang="zh">一行请求，一行响应。粘贴完整十六进制帧。</span></label>
+<textarea id="raw" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="65536"></textarea>
+<p><span lang="en">RTU with CRC or TCP with MBAP. Use 1–16 pairs reading the same block. Input stays on this page.</span><span lang="zh">RTU 含 CRC，TCP 含 MBAP。支持同一寄存器块的 1 到 16 组读数。内容仅在本页处理。</span></p></div>
+<div><div class="tokens"><div><label for="known"><span lang="en">Display readings</span><span lang="zh">仪表显示值</span></label><input id="known" maxlength="460" spellcheck="false" autocomplete="off"></div>
+<div><label for="unit"><span lang="en">Unit</span><span lang="zh">单位</span></label><input id="unit" autocomplete="off" maxlength="16"></div></div>
+<p><span lang="en">Use an integer for a whole value, or keep the displayed decimals. Use commas for more readings and ? for unknowns. For example, 229.80,?</span><span lang="zh">保留小数位，多个数用英文逗号隔开。未知值用 ?，例如 229.80,?</span></p>
+<div class="hints"><div><label for="pin"><span lang="en">Offset, if known</span><span lang="zh">起始偏移（选填）</span></label><input id="pin" maxlength="8" autocomplete="off" placeholder="0x…"></div>
+<div><label for="kind"><span lang="en">Data type</span><span lang="zh">数据类型</span></label><select id="kind"><option value="" id="auto">Any</option><option>uint16</option><option>int16</option><option>uint32</option><option>int32</option><option>float32</option></select></div></div>
+<div class="buttons"><button class="run" id="run">Find a reading</button><button id="example">Load example</button></div>
+<div id="abb" hidden>
+<p><span lang="en">The <a href="https://github.com/evcc-io/evcc/discussions/8445#discussioncomment-12151799">charger log</a> gives 228 V on phase one. The <a href="https://github.com/evcc-io/evcc/blob/a4b8a94869874c7920e13509d8a06b73e3a96447/charger/abb.go#L265-L292">evcc driver</a> starts at <a href="https://github.com/evcc-io/evcc/blob/a4b8a94869874c7920e13509d8a06b73e3a96447/charger/abb.go#L51">0x4016</a> and uses uint32. Try both clues.</span><span lang="zh"><a href="https://github.com/evcc-io/evcc/discussions/8445#discussioncomment-12151799">充电桩日志</a>里第一相是 228 V。<a href="https://github.com/evcc-io/evcc/blob/a4b8a94869874c7920e13509d8a06b73e3a96447/charger/abb.go#L265-L292">evcc 驱动</a>取 <a href="https://github.com/evcc-io/evcc/blob/a4b8a94869874c7920e13509d8a06b73e3a96447/charger/abb.go#L51">0x4016</a> 为起点，类型是 uint32。试试这两条线索。</span></p>
+<button id="apply"></button></div>
+<p id="error" class="notice" role="alert" hidden></p></div>
+</section>
+<section class="band" id="result" tabindex="-1">
+<div><p class="tag" id="caption"></p><h2 id="status"></h2><p class="desc" id="explain"></p><div class="links"><a id="source" href="https://github.com/volkszaehler/mbmd/issues/144#issuecomment-669762858"><span lang="en">See the two original reads ↗</span><span lang="zh">两条原始记录 ↗</span></a><button id="inspect"></button></div></div>
+<div id="kit"><div class="codebar"><div class="mode"><button id="cli" aria-pressed="true">CLI</button><button id="mcp" aria-pressed="false">MCP</button><button id="values" aria-pressed="false"><span lang="en">Values</span><span lang="zh">原值</span></button></div><button id="copy">Copy</button></div>
+<pre id="code" tabindex="0"></pre><p id="hint" class="small"></p></div>
+<div id="rivalbox" hidden><p class="desc" id="why"></p><ol id="rivals"></ol></div></section>
+<aside id="other"><p><span lang="en">What if six layouts give the same voltage? Try the first phase of a three-phase charger.</span><span lang="zh">同一个电压，六种读法。换一段三相充电桩记录，找出第一相的电压。</span></p><button id="charger"><span lang="en">Try the charger →</span><span lang="zh">试试充电桩 →</span></button></aside>
+<details><summary><span lang="en">Run the decoder in your agent</span><span lang="zh">让 Agent 直接在本地算</span></summary>
+<p><span lang="en">Download one file. Node 18+ reads pairs from standard input. No account, network or model key. The first command uses the public sample.</span><span lang="zh">只下载一个文件。Node 18+ 从标准输入读帧，无需账号、联网或密钥。第一条运行公开样本。</span> <a href="meter.js" download="meter.cjs">meter.cjs ↓</a></p>
+<pre>node meter.cjs --demo
+node meter.cjs --charger 0x4016 uint32
+node meter.cjs 229.80 V &lt; reads.txt</pre>
+<p><span lang="en">The last example supplies an offset and type from a public driver. Only a unique match produces a TCP template. Exit 0 for one, 3 for several, 4 for none or an unreadable value and 2 for malformed input.</span><span lang="zh">充电桩命令提供了公开驱动中的偏移和类型。只有唯一匹配才输出 TCP 模板。退出码 0 表示唯一，3 表示多解，4 表示无解或无法解码，2 表示输入错误。</span></p>
+<p lang="en">Hand off the layout, not the readings. Save the MCP tab as <code>plan.json</code> or use the first command below in a new folder. Continue only on exit 0. The next command applies it to new frames without fitting again.</p>
+<p lang="zh">交给下一位同事时，只传读法。把 MCP 页签内容另存为 <code>plan.json</code>，或在新目录用下面第一条命令生成。仅当退出码为 0 时继续。第二条命令直接读取新记录，不重新匹配。</p>
+<pre>node meter.cjs --plan 229.80 V &lt; first.txt &gt; plan.json
+node meter.cjs --use plan.json &lt; later.txt</pre>
+<p lang="en">Keep the placeholder. Reuse verifies station, function and register span only. Confirm the device and register map version separately.</p>
+<p lang="zh">保留占位地址。复用时只比对站号、功能码和寄存器范围。设备身份及映射版本请另行确认。</p>
+</details>
+<details><summary><span lang="en">What did the matching test?</span><span lang="zh">怎样判断匹配？</span></summary>
+<p lang="en">For every word offset, try signed and unsigned 16-bit integers, 32-bit integers in two word orders, and four float32 orders. Multiply by 0.001, 0.01, 0.1, 1, 10, 100 or 1,000. A label matches within half its last displayed digit. A single fit can still be a coincidence. Check a second reading and the device manual.</p>
+<p lang="zh">对每个起始字测试 16 位有符号、无符号整数，两个字序的 32 位整数，以及四种字节排列的 32 位浮点数。倍率取 0.001、0.01、0.1、1、10、100 或 1000。每个显示值允许末位半格偏差。唯一匹配也可能偶然，先对照第二次独立读数和设备手册。</p>
+<p lang="en">FC03 / FC04 only. The program reads no device. RTU and TCP use different framing. To use the template with the sample layout you need a compatible TCP endpoint or a gateway exposing the same registers. No device profile, permission or gateway is inferred.</p>
+<p lang="zh">只分析 FC03 和 FC04，不读取设备。串口 RTU 和 TCP 帧不同。样本配置只适用于映射相同的 TCP 设备或网关，程序无法推断授权、网关和设备型号。</p></details>
+<footer><a href="https://github.com/roamloop/hardware-anything#connect-to-claude-code-codex-cursor-or-openclaw">Hardware-Anything 0.4.0 ↗</a>
+<a id="case" href="https://github.com/roamloop/hardware-anything/discussions/categories/show-and-tell"><span lang="en">Share your meter type, time and result. No logs ↗</span><span lang="zh">分享仪表类型、耗时和结果。请勿贴原始记录 ↗</span></a></footer>
+</main></body></html>

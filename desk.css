@@ -131,3 +131,8 @@ footer .logo{font-size:20px}
 #switch-run .run code{min-width:0;white-space:pre-wrap;line-height:1.8}
 #switch-run p code{font-size:16px;color:var(--ink)}
 #rig-status:not(:empty){color:var(--green);margin-bottom:6px}
+
+.to-meter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;color:#f7f7f1;background:#103e36;padding:15px 21px;border-radius:7px;margin-top:20px;font-size:17px;line-height:1.45}
+.to-meter b{color:#ffcc76;font:600 16px/1.5 ui-monospace,monospace;margin-right:9px}
+.to-meter strong{font-weight:610;white-space:nowrap}
+@media(max-width:570px){.to-meter{padding:14px 16px}.to-meter b{display:block}}

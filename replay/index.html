@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; frame-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="description" content="One pipe delimiter. 1234 becomes 234. Compare saved tool responses with your own output in the browser, or replay 19 tests locally with Node.">
+<meta name="referrer" content="no-referrer">
+<title>Where did the 1 go? · RoamLoop</title>
+<link rel="stylesheet" href="reader.css">
+<script src="engine.js" defer></script>
+<script src="observations.js" defer></script>
+<script src="reader.js" defer></script>
+<script src="local.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="brand">
+ <svg width="33" height="33" viewBox="0 0 36 36" role="img" aria-label="RoamLoop"><path d="M2 20L16 6H26A7 7 0 0 1 26 20H10A6 6 0 0 0 10 32H20L34 18" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+ <strong>RoamLoop</strong><span id="edition">Replay</span></div>
+ <button type="button" id="language" lang="zh-CN">中文</button>
+</header>
+<main>
+ <nav id="tabs" aria-label="Suites"></nav>
+ <article>
+ <div id="meta"></div>
+ <h1 id="title"></h1>
+ <p id="story"></p>
+ <section id="stage" aria-label="Replay">
+ <div class="toolbar">
+ <label><span id="labelrun"></span><select id="which"></select></label>
+ <label><span id="labelcase"></span><select id="row"></select></label>
+ </div>
+ <div id="input"></div>
+ <div class="compare" aria-live="polite">
+   <div><div class="label" id="expected"></div><div class="val" id="want"></div></div>
+   <div id="out"><div class="label" id="actual"></div><div class="val" id="got"></div></div>
+ </div>
+ <div id="verdict" role="status"></div>
+ <details id="raw"><summary id="expand"></summary><pre id="record"></pre></details>
+ </section>
+ <p id="why"></p>
+ <footer>
+   <div><button class="primary" type="button" id="import"></button>
+   <input id="file" type="file" accept="application/json,.json" hidden>
+   <button type="button" id="download"></button><button type="button" id="example"></button></div>
+   <p id="feedback" role="alert"></p>
+   <p id="hint"></p>
+   <code id="cmd"></code>
+   <div class="links"><a href="replay-kit.zip" id="kit" download>Download the CLI kit</a>
+<a href="cases.json" id="cases" download>All tests and results</a>
+<a id="readme" rel="noreferrer" href="https://github.com/haris-musa/excel-mcp-server/issues/408"></a></div>
+<p id="transfer"></p>
+<a id="discuss" rel="noreferrer" href="https://github.com/roamloop/roamloop/issues/new?template=replay.md">Open the public case template</a>
+ </footer>
+ </article>
+</main>
+<noscript>Download <a href="replay-kit.zip">the ZIP</a>, extract it and run node replay.mjs verify from the replay-kit directory.</noscript>
+</body>
+</html>
