@@ -1,0 +1,20 @@
+{
+  "slug": "choice",
+  "project": "A10",
+  "version": "1.0.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "evidence/comparison.json",
+    "input": "explicit",
+    "required": [
+      "columns",
+      "rows"
+    ],
+    "expected": 2
+  },
+  "limit": [
+    "完整工具也能导入 MCP、OpenAPI、CLI 目录，按权限和离线要求筛选。此处只回放两页 PDF，不能代表其他版式。",
+    "The full tool filters imported MCP, OpenAPI and CLI catalogs by permissions and offline requirements. This replay covers only two PDFs."
+  ]
+}

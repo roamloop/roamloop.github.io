@@ -1,0 +1,26 @@
+{
+  "slug": "receipts",
+  "project": "A04",
+  "version": "0.1.0-rc.1",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "evidence/calc.json",
+    "input": 520,
+    "baseline": [
+      480,
+      400,
+      380
+    ],
+    "cap": 500,
+    "frozen": 480,
+    "expected": [
+      500,
+      480
+    ]
+  },
+  "limit": [
+    "这里只重演第 9 行的两条规则，每次试填独立计算。原项目用 LibreOfficeDev 重算过合成工作簿。",
+    "This page replays two rules on row 9, one independent claim at a time. The original test recalculated synthetic workbooks with LibreOfficeDev."
+  ]
+}

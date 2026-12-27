@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>交付算簿</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="brand.js"></script>
+    <script defer src="samples.js"></script>
+    <script defer src="ledger.js"></script>
+    <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+  <body><div id="collection-rail" role="navigation" aria-label="实验目录" lang="zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../C01/index.html">比较补贴 →</a><a class="collection-jump" href="../../expense.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../C01/index.html">比较补贴 →</a><a class="collection-jump" href="../../expense.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../C01/en.html">Compare offers →</a><a class="collection-jump" href="../../expense.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+    <a class="skip" href="#main">直接试算</a>
+    <header class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="42" height="42" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#124a43" />
+          <path d="M10 10h19M10 17h12M10 24h5" stroke="white" stroke-width="3" />
+          <path d="m19 26 4 4 9-11" fill="none" stroke="#b0ed9d" stroke-width="3.5" />
+        </svg>
+        <div><b id="name">交付算簿</b><span id="english">Delivery Ledger</span></div>
+      </div>
+      <div class="actions">
+        <button id="importOpen" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16V4m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
+          >导入<span>账单</span>
+        </button>
+        <button id="export">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v12m-5-5 5 5 5-5M4 17v3h16v-3" /></svg
+          >导出<span>账本</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div id="error" role="alert" hidden></div>
+      <div class="intro">
+        <div>
+          <h1>办成一件事，花了多少？</h1>
+          <p id="source"></p>
+        </div>
+        <div class="actions">
+          <label id="currLabel" hidden
+            >币种
+            <select id="currency"></select></label
+          ><button id="reset" class="subtle">重置示例</button>
+        </div>
+      </div>
+      <section class="hero" aria-label="交付成本试算">
+        <div class="figure">
+          <div class="overline">每份合格交付的成本</div>
+          <div class="headline" aria-live="polite" id="headline"></div>
+          <div id="formula"></div>
+          <div id="breakdown"></div>
+        </div>
+        <div class="control">
+          <div class="controlTitle">
+            <label for="hourly">你的时间值多少？</label><span id="unit"></span>
+          </div>
+          <div class="rate">
+            <input id="hourly" inputmode="decimal" autocomplete="off" placeholder="未知" /><span
+              >每小时</span
+            >
+          </div>
+          <input
+            id="rate"
+            aria-label="调整人工时薪"
+            type="range"
+            min="0"
+            max="300"
+            step="5"
+            value="90"
+          />
+          <p id="labor"></p>
+          <div id="linkBudget">
+            <button class="line" id="jump">
+              看看哪种方案更省 <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div id="warning" hidden></div>
+      <div class="stats" id="stats"></div>
+      <details id="options">
+        <summary>调整验收标准、等待时间与设备费率</summary>
+        <div class="formGrid">
+          <label
+            >交付标准<select id="quality">
+              <option value="pass">验收通过</option>
+              <option value="review">通过且复核合格</option>
+            </select></label
+          >
+          <label>最多等多少秒<input id="wait" inputmode="numeric" placeholder="不限" /></label>
+          <label>每小时设备费<input id="machine" inputmode="decimal" placeholder="未知" /></label>
+          <label
+            >账单调用费总额<input id="statement" inputmode="decimal" placeholder="待核对"
+          /></label>
+          <label id="assumption" hidden
+            >缺失时假设每次人工分钟<input id="assumed" inputmode="decimal" placeholder="未知"
+          /></label>
+        </div>
+        <p>
+          等待按同一任务从首个尝试到首次合格的累计耗时计算。设备费率可按功率与电价折算，需另有运行时间记录。账单总额只核对已入账的调用费。
+        </p>
+      </details>
+      <nav aria-label="查看明细">
+        <button class="tab" data-tab="timeline" aria-pressed="true">每次尝试</button>
+        <button class="tab" data-tab="audit" aria-pressed="false">账单核对</button>
+        <button class="tab" data-tab="plan" aria-pressed="false">预算回放</button>
+      </nav>
+      <section id="timeline">
+        <div class="panelhead">
+          <h2>追一笔交付</h2>
+          <label
+            >查看<select id="filter">
+              <option value="all">所有任务</option>
+              <option value="extra">有重试</option>
+              <option value="lost">未交付</option>
+            </select></label
+          >
+        </div>
+        <div id="attempts"></div>
+        <button id="more" hidden>再看 30 个任务</button>
+      </section>
+      <section id="audit" hidden>
+        <h2>对账与缺口</h2>
+        <div id="match"></div>
+      </section>
+      <section id="plan" hidden>
+        <div class="panelhead">
+          <h2>相同任务，三种做法</h2>
+          <button id="chooseQueue">换一份队列</button>
+        </div>
+        <p id="queueLabel"></p>
+        <div class="budgetControls">
+          <label>调用预算<input id="budget" inputmode="decimal" autocomplete="off" /></label>
+          <input
+            id="budgetSlide"
+            aria-label="调整调用预算"
+            type="range"
+            min="0"
+            max="25"
+            step="0.5"
+          />
+        </div>
+        <div class="budgetControls">
+          <label>人工时薪<input id="planRate" inputmode="decimal" placeholder="未知" /></label
+          ><input
+            id="planSlide"
+            aria-label="回放中的人工时薪"
+            type="range"
+            min="0"
+            max="300"
+            step="5"
+          />
+        </div>
+        <div id="plans" aria-live="polite"></div>
+        <details>
+          <summary>回放怎么做？下载队列模板</summary>
+          <p>
+            按任务首次出现的顺序排队，用每条记录预先给定的调用费上限决定能否开始。只有实际失败后才升级。余额不足立即停，超出承诺上限也停。人工计入总成本，预算只约束调用费。历史记录是情景试算，无法保证下次结果。
+          </p>
+          <p>
+            每个任务需有 cheap 和 strong
+            两行，各含上限、验收、调用费和时长。整批须同币种。仅比较同一标准下全部交付且无中断的方案。
+          </p>
+          <button id="queueTemplate">下载 CSV 队列</button>
+        </details>
+      </section>
+      <footer>
+        <span>文件只在此页计算，关闭即清空。导出后可再次导入。</span
+        ><button class="subtle" id="clear">清空数据</button>
+      </footer>
+    </main>
+    <dialog id="importDialog" aria-labelledby="dialogTitle">
+      <form method="dialog">
+        <div class="panelhead">
+          <h2 id="dialogTitle">导入账本</h2>
+          <button aria-label="关闭" class="close" value="cancel">×</button>
+        </div>
+      </form>
+      <p id="help"></p>
+      <input
+        id="files"
+        type="file"
+        multiple
+        accept=".json,.jsonl,.csv,.txt"
+        aria-label="选择数据文件"
+      />
+      <p id="selected"></p>
+      <details>
+        <summary>也可以直接粘贴内容</summary>
+        <textarea
+          id="paste"
+          spellcheck="false"
+          aria-label="粘贴账本"
+          placeholder="run_id,task_id,accepted,currency,amount"
+        ></textarea>
+      </details>
+      <div id="importError" hidden role="alert"></div>
+      <div class="actions">
+        <button id="load" class="primary">导入并复算</button
+        ><button id="template">下载 CSV 模板</button>
+      </div>
+      <p class="aux">
+        成功后替换本页数据，失败时保留原账本。导出文件含你填写的编号和金额，请自行保管。
+      </p>
+    </dialog>
+    <noscript>需要启用本地 JavaScript 才能试算。</noscript>
+  </body>
+</html>

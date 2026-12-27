@@ -1,0 +1,70 @@
+
+:root{
+  color-scheme:light;
+  --bg:#faf7ee;--paper:#fffef9;--ink:#143e34;--faint:#425c54;--line:#d0d9cd;
+  --soft:#eef4eb;--green:#105c50;--mint:#def0e4;--active:#def0e4;
+  --red:#9b3522;--blush:#fff0e9;--focus:#ab5710
+}
+body{font-size:17px}
+header .brand{letter-spacing:-.02em;line-height:1.25}
+.brand svg,#copy,#clear{flex-shrink:0}
+#decision{text-wrap:balance}
+#rule{max-width:70ch}
+#formula,.entry strong{min-width:0;overflow-wrap:anywhere}
+.sheet{flex:1;white-space:nowrap}
+.sheet select{
+  -webkit-appearance:none;appearance:none;flex:1;min-width:0;width:auto;max-width:235px;
+  min-height:44px;padding:8px 28px 8px 9px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--green) 51%),linear-gradient(135deg,var(--green) 50%,transparent 51%);
+  background-position:calc(100% - 15px) 52%,calc(100% - 9px) 52%;
+  background-size:6px 6px;background-repeat:no-repeat
+}
+@media(forced-colors:active){.sheet select{appearance:auto;background-image:none}}
+.column-key{display:block;color:var(--ink);font-size:14px;font-weight:650}
+th{padding-inline:2px}
+.samples{display:flex;gap:0 24px;flex-wrap:wrap}
+.samples a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}
+.help p{max-width:78ch}
+#copy,#clear,.modes button,.try button{font-size:16px}
+#copy{max-width:45%;line-height:1.3}
+.try .line{font-size:16px}
+#calculation{font-size:17px}
+#result #calculation.matched{color:var(--green)}
+@media(max-width:740px){
+  .modes button{padding-inline:12px}
+  .tools{gap:10px;margin:16px 0}
+  .tools .primary{width:100%}
+  .modes{width:100%;display:grid;grid-template-columns:1fr 1.08fr .83fr}
+  .modes button{padding-inline:2px}
+  .local{display:none}
+  .sheet{gap:6px}
+  #copy{padding-inline:4px}
+  .toolbar{gap:6px}
+  #scope{flex-basis:100%}
+  .bottom{gap:0}
+  #json{padding-left:0}
+}
+@media(max-width:440px){
+  .wrap{padding-inline:12px}
+  .brand{font-size:19px}
+  .toolbar{padding-inline:10px}
+  .sheet-label{display:none}
+  .modes button{font-size:16px;line-height:1.25}
+  .status{gap:4px 10px}
+  .try .primary{padding-inline:8px}
+  #location{font-size:16px}
+  .column-key{font-size:14px;letter-spacing:-.025em}
+  #formula{font-size:15px}
+  .formula{align-items:baseline}
+}
+@media(max-width:355px){
+  .toolbar{flex-wrap:wrap;gap:4px}
+  .sheet{flex-basis:100%}
+  #copy{max-width:100%}
+  .modes{grid-template-columns:1fr 1fr 1fr}
+  .modes button{height:100%}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .brand svg{display:none}
+  .try .line{flex-wrap:wrap}
+  .try input{min-width:95px}
+}

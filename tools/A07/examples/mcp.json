@@ -1,0 +1,246 @@
+{
+  "tools": [
+    {
+      "description": "查询供应商报价。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "vendor_quote",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "count",
+          "days"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "比较报价，返回单件标价最低的一家和单价分。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "unit_quote",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "days"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "只看最快送达的商家，返回天数。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "rush_quote",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "搜索状态符合的取件记录。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "parcel_filter",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "待取",
+              "作废",
+              "已取"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "按任一历史版次匹配状态，返回去重的取件码清单。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "parcel_find",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "待取",
+              "作废",
+              "已取"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "只统计最终状态对应的取件码数量。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "parcel_tally",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "待取",
+              "作废",
+              "已取"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "查询会议时间。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "meeting_clock",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "B1"
+            ]
+          },
+          "utc_offset": {
+            "type": "integer",
+            "minimum": -12,
+            "maximum": 14
+          }
+        },
+        "required": [
+          "slot",
+          "utc_offset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "输出指定时差的会议结束时间，精确到分钟。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "meeting_end",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "B1"
+            ]
+          },
+          "utc_offset": {
+            "type": "integer",
+            "minimum": -12,
+            "maximum": 14
+          }
+        },
+        "required": [
+          "slot",
+          "utc_offset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "返回会议时长，单位分钟。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "meeting_length",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "A1",
+              "B1"
+            ]
+          }
+        },
+        "required": [
+          "slot"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

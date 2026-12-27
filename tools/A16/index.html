@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>回执时间线 · Human API 模拟器</title>
+<link rel="stylesheet" href="base.css">
+<script defer src="engine.js"></script>
+<script defer src="base.js"></script>
+<link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head><body><div id="collection-rail" role="navigation" aria-label="实验目录" lang="zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#people" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../B05/index.html">复核首用 →</a><a class="collection-jump" href="../../callback.html#proof">实验依据</a><a class="collection-home" href="../../index.html#people">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#people" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../B05/index.html">复核首用 →</a><a class="collection-jump" href="../../callback.html#proof">实验依据</a><a class="collection-home" href="../../index.html#people">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#people" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../B05/en.html">Review first use →</a><a class="collection-jump" href="../../callback.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#people">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template><header>
+  <div class="wrap head">
+    <strong><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#105c50"/><path d="M7 10h11a6 6 0 1 1 0 12H9m5-5-5 5 5 5" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="10" r="4" fill="#ffbf68" stroke="#105c50" stroke-width="1.5"/></svg>回执时间线</strong>
+    <span>Human API 本地模拟</span>
+    <button id="open" class="bare">导入回放</button>
+    <button id="export">保存回放</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>请启用 JavaScript 后重开此文件，或运行 python3 app.py demo。</noscript>
+  <section class="intro">
+    <div><h1>迟交后，工作流怎么继续？</h1>
+    <p>推进虚拟时钟，看哪些回答会带入下一轮。全程模拟，无真人参与。</p></div>
+    <button id="edit">换个任务</button>
+  </section>
+  <div id="alert" role="alert" hidden></div>
+  <section class="console" aria-label="控制模拟时间">
+    <div class="row trackhead">
+      <h2 id="scene">分歧与迟交</h2>
+      <span id="digits"></span>
+    </div>
+    <div class="ruler">
+      <div id="pins" aria-hidden="true"></div>
+      <input type="range" id="clock" step="1" min="0" aria-label="虚拟时间，单位分钟">
+      <div class="ends" aria-hidden="true"><span>0</span><span id="due"></span><span id="end"></span></div>
+    </div>
+    <p id="quick"></p>
+    <div class="row controls">
+      <button id="go" class="primary">快进到迟交</button>
+      <button id="play">播放</button>
+      <button id="rewind">回到开头</button>
+      <button id="cancel" class="bare danger">取消任务</button>
+    </div>
+  </section>
+  <div class="split">
+    <section class="panel" aria-labelledby="events-title">
+      <div class="row title"><h2 id="events-title">回执记录</h2><span id="totals"></span></div>
+      <div id="log"></div>
+      <details id="technical">
+        <summary>查看原始事件</summary>
+        <pre id="raw"></pre>
+      </details>
+    </section>
+    <section class="panel side" aria-labelledby="task-title">
+      <div class="row title"><h2 id="task-title">有效回答</h2><strong id="count"></strong></div>
+      <p id="prompt"></p>
+      <div id="votes"></div>
+      <div id="decision" role="status"><h3 id="state"></h3><p id="why"></p></div>
+      <button id="new" hidden>生成下一轮</button>
+      <details>
+        <summary>名额与模拟预算</summary>
+        <p id="budget"></p>
+        <button id="b05">保存有效会话</button>
+      </details>
+    </section>
+  </div>
+  <div class="foot"><p id="saveState"></p><button id="clear" class="bare">清除本地数据</button></div>
+  <p id="notice" class="notice" role="status"></p>
+</main>
+<dialog id="setup" aria-labelledby="setupTitle">
+  <form id="settings" novalidate>
+    <div class="row"><h2 id="setupTitle">新建模拟任务</h2><button type="button" id="close" class="bare">关闭</button></div>
+    <p>只用虚构内容。要保留当前进度，请先保存回放。</p>
+    <label>首用任务<input name="requirement" maxlength="80" required></label>
+    <div class="two">
+      <label>入口 A<input name="a" maxlength="80" required></label>
+      <label>入口 B<input name="b" maxlength="80" required></label>
+    </div>
+    <label>故障脚本<select name="scenario" id="scenario">
+      <option value="split">意见相反、重发与迟交</option>
+      <option value="silent">无人应答</option>
+      <option value="partial">只收到首份</option>
+      <option value="reordered">倒序交付后重试</option>
+      <option value="complete">全部按时交付</option>
+      <option value="custom">粘贴自定事件</option>
+    </select></label>
+    <div id="advanced" hidden>
+      <label>按到达分钟排序的 JSON 数组<textarea name="events" id="events" rows="6" spellcheck="false"></textarea></label>
+      <button type="button" id="sample">填入两条样例</button>
+    </div>
+    <div class="two">
+      <label>名额（1–12）<input type="number" name="slots" min="1" max="12"></label>
+      <label>截止分钟<input type="number" name="deadline" min="4" max="120"></label>
+      <label>每份模拟点数<input type="number" name="points" min="0" max="10000"></label>
+      <label>随机种子<input type="number" name="seed" min="0" max="99999"></label>
+    </div>
+    <p id="quote"></p>
+    <p id="formError" role="alert" hidden></p>
+    <button type="submit" class="primary">开始这一轮</button>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="ask">
+  <h2 id="ask">清除此页的模拟进度？</h2>
+  <p id="warning">会恢复默认任务。你已下载的 JSON 文件不会受影响。</p>
+  <div class="row"><button id="keep" autofocus>保留当前进度</button><button id="yes" class="danger">确认清除</button></div>
+</dialog>
+</body></html>

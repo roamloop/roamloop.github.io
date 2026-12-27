@@ -1,0 +1,52 @@
+{
+  "slug": "quotes",
+  "project": "A02",
+  "version": "0.11.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "recording",
+    "ref": "data.js",
+    "input": "added",
+    "vendors": [
+      [
+        "V1",
+        10,
+        180,
+        5
+      ],
+      [
+        "V2",
+        12,
+        20,
+        5
+      ],
+      [
+        "V3",
+        8,
+        40,
+        6
+      ],
+      [
+        "V4",
+        13,
+        0,
+        3
+      ]
+    ],
+    "added": [
+      "V5",
+      9,
+      11,
+      5
+    ],
+    "newShipping": 17,
+    "expected": [
+      "V5",
+      371
+    ]
+  },
+  "limit": [
+    "这里按单价乘 40 再加一次运费重算，对照留存的查询结果。仅重放一道自制题，不能凭此判断所有指南的价值。",
+    "The replay multiplies unit price by 40 and adds shipping once. It compares against recorded query results on one synthetic task. It cannot settle the value of every guide."
+  ]
+}

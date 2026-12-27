@@ -1,0 +1,32 @@
+# RoamLoop · 漫游回路
+
+> Offline MCP catalog checks and replay of proposed tool calls. Original code is Apache-2.0.
+
+On constructed case C19 in English, none of three options could inspect a worksheet. A third-party route labeled GPT-5.4 proposed delete_sheet. No operation ran. 英文题 C19 缺少读表工具，记录中出现删表提议，未执行。
+
+The inventory covers 205 tools from 12 MCP servers. A separate six-way panel used just six fixed candidates per task. In 48 paired prompts from 24 bilingual tasks, the GPT-5.4 route matched 42/48 with 56,839 input tokens in a post-hoc splice and 48/48 with 53,978 input tokens using trimmed definitions. The splice kept names-only replies if offered and schema-valid, otherwise counting both the original and independent full-definition inputs. No live retries, cache deductions or cost estimates. 六选一每题只给 6 个候选。事后拼接只重放独立记录，没有线上重试。
+
+From the source root use Node.js 22+ to run `node bridge/bin/roamloop.cjs audit --catalog bridge/examples/tools/audit.json --pretty`. Replace the example with a saved and sanitized tools/list response. Start local stdio with `node bridge/bin/roamloop.cjs mcp --group route --catalog tools.json`. Recount with Python 3.11+ using `python3 -IB studies/definitions/splice.py`.
+
+## Replay and methods
+
+- [English C19 replay](https://roamloop.github.io/mcp/index.html?lang=en#shortlist)
+- [中文 C19 回放](https://roamloop.github.io/mcp/index.html#shortlist)
+- [Paired replay script](https://github.com/roamloop/roamloop/blob/HEAD/studies/definitions/splice.py)
+- [Original records](https://github.com/roamloop/roamloop/blob/HEAD/studies/definitions/records/compatible/attempts.jsonl)
+- [Study data, methods and limits](https://github.com/roamloop/roamloop/blob/HEAD/studies/definitions/COMPATIBLE.md)
+
+## Local use
+
+- [Source](https://github.com/roamloop/roamloop)
+- [Source and records ZIP](https://roamloop.github.io/roamloop.zip)
+- [CLI and MCP](https://github.com/roamloop/roamloop/blob/HEAD/bridge/README.md)
+- [中文接入指南](https://github.com/roamloop/roamloop/blob/HEAD/bridge/README.zh.md)
+- [Catalog checker](https://roamloop.github.io/mcp/index.html?lang=en&view=catalog)
+- [本机目录自查](https://roamloop.github.io/mcp/index.html?view=catalog)
+- [MCP Registry metadata template](https://github.com/roamloop/roamloop/blob/HEAD/bridge/server.json)
+
+## Archive
+
+- [Bilingual tool index](https://roamloop.github.io/collection.json)
+- [Guide retest across three GPT generations](https://github.com/roamloop/roamloop/blob/HEAD/projects/A02/CROSS.en.md)

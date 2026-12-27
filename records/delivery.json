@@ -1,0 +1,21 @@
+{
+  "slug": "delivery",
+  "project": "A07",
+  "version": "1",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "recording",
+    "ref": "data.js",
+    "input": "schema",
+    "trial": "YYPYPPYNYYYYYYYYYYYYYYYYPPPYPPYYNPNYPPYYNYYYPPNYPPPPPPYYPYYYPYYY",
+    "schema": "YYYYYYNNYYYYYYYYYYYYYYYYYYYYNYYYNYYYYNYYYYYYYYYYYYYYYYYYYYNYYYYY",
+    "expected": [
+      58,
+      58
+    ]
+  },
+  "limit": [
+    "同题复测，输入长度和写法一起变了。这里回放本地 Qwen3 4B 的记录，没有再调用模型。八道应拒绝的题另计。",
+    "Both input length and wording changed on the same tasks. This page replays local Qwen3 4B records. It makes no new model calls. Eight refusal tasks are excluded."
+  ]
+}

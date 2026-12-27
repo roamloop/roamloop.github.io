@@ -1,0 +1,37 @@
+{
+  "slug": "calibrate",
+  "project": "B04",
+  "version": "1.0.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "simulation",
+    "ref": "results/bench.json",
+    "input": "second_view",
+    "values": {
+      "one_frame": [
+        14,
+        10,
+        4
+      ],
+      "second_view": [
+        14,
+        10,
+        4
+      ],
+      "fixture": [
+        14,
+        0,
+        14
+      ]
+    },
+    "expected": [
+      14,
+      10,
+      4
+    ]
+  },
+  "limit": [
+    "二维仿真，未接实体设备。最后一组假设支架准确复位。",
+    "This is a 2D simulation. The fixture condition assumes exact alignment."
+  ]
+}

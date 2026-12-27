@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>谁买了这次试用</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="policy.js"></script>
+<script defer src="evidence/batch.js"></script>
+<script defer src="import.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script><script defer src="../../download.js"></script></head>
+<body id="top"><div id="collection-rail" role="navigation" aria-label="实验目录" lang="zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A13/index.html">试跑 PDF →</a><a class="collection-jump" href="../../sponsor.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A13/index.html">试跑 PDF →</a><a class="collection-jump" href="../../sponsor.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A13/en.html">Try a PDF →</a><a class="collection-jump" href="../../sponsor.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header>
+  <div class="wrap row">
+    <h1><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 8l24-5 5 23-24 5z" fill="#ffb758" stroke="currentColor" stroke-width="2"/><path d="M6 9h26v23l-4-3-4 3-5-3-5 3-4-3-4 3Z" fill="#fffef9" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/><path d="M11 15h15m-15 5h8m3 0h4" stroke="currentColor" stroke-width="2.5"/></svg>谁买了这次试用</h1>
+    <nav aria-label="跳转"><a href="#ledger">四种买法</a><a href="#edit">改参数</a><a href="#method">怎么算</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<noscript>请在浏览器中允许本地脚本，或在目录中运行 node compare.cjs。</noscript>
+<section class="hero">
+ <div class="lead">
+   <p class="eyebrow" id="stamp">自制 PDF · 实际读页 · 模拟订单</p>
+   <h2 id="headline">乙补贴了一页。<br>多交对了几单？</h2>
+   <p id="story" role="status"></p>
+   <div class="actions"><button id="switch" type="button" class="primary" aria-pressed="true">关掉赞助</button><button id="flip" type="button">换成直接折扣</button></div>
+   <a class="shortcut" href="#order">查一笔订单 ↓</a>
+ </div>
+ <div class="tray">
+   <div class="ticket">
+     <div class="row ticketTop"><span id="basis">同一批，逐单重放</span><span id="n"></span></div>
+     <div class="equation" id="equation"></div>
+     <div id="stamps" role="group" aria-label="选订单看两页结果"></div>
+     <div class="key"><span><i class="gained">＋</i> 改对</span><span><i class="lost">−</i> 改错</span><span><i class="same">=</i> 没变</span><span><i class="left">×</i> 退出</span></div>
+   </div>
+ </div>
+</section>
+<section class="store group">
+ <div class="rank">
+   <h2>原价下怎么选</h2>
+   <p>标价加上预期损失，由低到高。补贴不计入这里。</p>
+   <div id="organic"></div>
+   <details><summary>核对排序指纹</summary><p id="finger"></p><p>每项依次是商户、原价、风险百分数的五倍、比较值的五百倍。切换补贴时可以逐位核对。</p></details>
+ </div>
+ <div class="offer" id="offer">
+   <div class="row"><b id="badge">乙出资</b><span id="balance"></span></div>
+   <h2 id="offerTitle"></h2><p id="terms"></p>
+   <div id="offerResult"></div>
+ </div>
+</section>
+<section id="ledger" class="group">
+ <div class="row title"><h2>四种买法</h2><div role="group" aria-label="样本划分" class="toggle"><button aria-pressed="true" id="paired">同单重放</button><button aria-pressed="false" id="blocked">固定分组</button></div></div>
+ <p id="modeHint"></p>
+ <div id="table"></div>
+ <p id="takeaway"></p>
+ <details><summary>看每一方的得失</summary><div id="margins"></div></details>
+</section>
+<section class="group" id="order">
+ <div class="row title"><h2>查一笔订单</h2><div class="pick"><button type="button" id="prev" aria-label="上一笔">←</button><select id="job" aria-label="订单"></select><button type="button" id="next" aria-label="下一笔">→</button></div></div>
+ <div id="receipt" aria-live="polite"></div>
+ <div id="proof"></div>
+</section>
+<section class="group" id="edit">
+ <div class="row title"><h2>换一套价格再算</h2><button type="button" id="reset">恢复默认</button></div>
+ <div class="presets" role="group" aria-label="载入假设"><button id="match">同样花 19 点</button><button id="flat">多试了，也没多交对</button><button id="reverse">试用后反而少交一单</button></div>
+ <form id="controls" novalidate>
+  <div id="options"></div>
+  <div class="actions"><button type="submit" class="primary">重算这批订单</button><button id="save" type="button">保存账单 JSON</button><button type="button" id="csv">保存明细 CSV</button></div>
+  <p id="notice" role="status"></p>
+ </form>
+ <details id="own"><summary>换成我的试用结果</summary>
+   <p>下载样表，把四列结果填成 1 或 0。只放匿名订单编号。读取和计算都在本页完成。</p>
+   <div class="actions"><a href="test-batch.csv" data-content="aWQsZ3JvdXAsYXJtLGJ1ZGdldCx3aWxsaW5nbmVzcyxleGl0LHRyaWFsX0IsQSxCLEMKSjAxLEcxLG5vbmUsMTEsMSwwLDEsMCwxLDEKSjAyLEcxLHBhaWQsOSwwLDAsMCwxLDAsMQpKMDMsRzEsZGlzY291bnQsMTQsMCwwLDEsMCwxLDAKSjA0LEcxLHNwb25zb3JlZCwxMCwxLDAsMSwxLDAsMAo=" download="test-batch.csv">下载四单样表</a><label class="file">读入 CSV<input id="upload" type="file" accept=".csv,text/csv"></label><button id="original" type="button">换回 PDF 样本</button></div>
+   <p>一组四行，依次填编号、组号、比较组、预算、愿否自费、退出、乙试页是否正确、甲乙丙各自留出页是否正确。组内四种条件各占一行，先分好组再评分。最多 80 行。</p>
+   <p id="loaded" role="status"></p>
+ </details>
+</section>
+<section class="group" id="method">
+ <h2>怎么算</h2>
+ <details><summary>哪些读页结果可以复跑？</summary>
+  <p>每份 PDF 两页，先用已知顺序的第一页验样，只以第二页判交付。两页各有 12 个编号，次序、重复次数全要对。甲用 Poppler 按行读，乙按栏，丙用 pypdf。图片页三者都没做 OCR。</p>
+  <p><a href="samples/manifest.json">20 份底稿和分组</a> · <a href="evidence/batch.json">120 份读页结果</a> · <a href="evidence/receipts.json">默认账单回执</a> · <a href="guide.html">本地复跑</a></p>
+ </details>
+ <details><summary>先试一页以后，选谁？</summary><p>先按预算过滤，比较标价加风险乘以失败损失，平手按甲、乙、丙。试对时把乙的估计风险调到原先的五分之一，试错时跳过乙。估计值会影响选择，第二页的实际得分独立核对。会员信用、续约与未来消费均未计入。</p><p>买得起试用和乙的整单才会考虑试用。自费组还需该买家愿付一点。赞助组每试一次扣一点，直接折扣组在买乙时扣一点。每种情形从相同额度出发，发完即停。试完可以换商家。</p></details>
+ <details><summary>点数、实付和净值有什么区别？</summary><p>点数和订单是模拟的。实付列按买家交出的点数算。买家净值等于成功价值减实付与失败损失。商家净值用整单标价减履约成本和折扣，加收到的试用费再扣试用成本。乙用自己的服务额度补贴试用，记一次服务成本。</p><p>第一屏始终按同一批逐单比较。合格数没有增加时，不计算每多交对一单花了几点。没有收集真实付款记录。</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="#top" id="back">回到开头 ↑</a><span>读序试验 · 账单 1.0</span></footer>
+</body>
+</html>

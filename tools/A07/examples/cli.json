@@ -1,0 +1,170 @@
+{
+  "commands": [
+    {
+      "description": "CSV 去重。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "csv_unique",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "enum": [
+              "colors",
+              "books"
+            ]
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "每个编号仅保留第一条记录，输出 CSV。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "csv_first",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "enum": [
+              "colors",
+              "books"
+            ]
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "按组汇总原表全部金额分，输出 CSV。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0
+      },
+      "name": "csv_rollup",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "enum": [
+              "colors",
+              "books"
+            ]
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "读取 PDF 编号。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0,
+        "input_kind": "pdf"
+      },
+      "name": "read_index",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "columns",
+              "pairs",
+              "single",
+              "scan"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "提取 PDF 编号，按行先左后右，不支持扫描件。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0,
+        "input_kind": "pdf"
+      },
+      "name": "read_pairs",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "columns",
+              "pairs",
+              "single",
+              "scan"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "description": "对 PDF 内文字编号按字典序排序，不做 OCR。",
+      "x-capability": {
+        "version": "1.0.0",
+        "offline": true,
+        "read_only": true,
+        "cost": 0,
+        "input_kind": "pdf"
+      },
+      "name": "read_sorted",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "columns",
+              "pairs",
+              "single",
+              "scan"
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

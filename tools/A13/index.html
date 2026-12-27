@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The style hash permits only the empty body {} rule WebKit adds during capture. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'sha256-YjaKGiklmzC6wjXA513HAMmzus8VE61XCOT+SmwNZWA='; connect-src 'none'; img-src data: blob:; worker-src blob:; font-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PDF 批量前试跑</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="../../pdf/viewer.js"></script>
+<script defer src="vendor/order.js"></script>
+<script defer src="trial.js"></script>
+<script defer src="samples.js"></script>
+<script defer src="app.js"></script>
+<link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="实验目录" lang="zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../C01/index.html">谁来付试用费 →</a><a class="collection-jump" href="../../sample.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../C01/index.html">谁来付试用费 →</a><a class="collection-jump" href="../../sample.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../C01/en.html">Who pays? →</a><a class="collection-jump" href="../../sample.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#143e34" d="M0 0h28v32H0z"/><path fill="#e1eee8" stroke="#143e34" stroke-width="2" d="M9 6h28v31H9z"/><path fill="none" stroke="#143e34" stroke-width="3" d="M15 14h16M15 20h16M15 26h8"/></svg><strong id="brand"></strong></div>
+<nav><button class="plain" id="reopen">打开报告或设置</button><button class="plain" id="reset">清空</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>这批 PDF，值得先试吗？</h1>
+<p>比较三种编号提取顺序，算清试跑和换方法的开销。文件只在本机读取。</p></div>
+<div class="actions">
+<select aria-label="选择自制示例" id="sample">
+<option value="steady">自制示例 · 单栏和双栏</option>
+<option value="changed">反例 · 最后一页变序</option>
+<option value="mixed">反例 · 混入扫描页</option>
+<option value="many">示例 · 双栏乱序</option>
+<option value="" disabled>自选 PDF</option>
+</select>
+<button id="load">选择本机 PDF</button><input hidden type="file" id="pdf" multiple accept=".pdf,application/pdf">
+<input hidden type="file" id="resume" accept=".json,application/json">
+<button class="plain" id="settingsBtn" aria-controls="settings">报价与验收条件</button>
+</div>
+<div class="notice" id="error" tabindex="-1" role="alert" hidden></div>
+<div class="busy" id="busy" role="status"><span id="progress">正在读取本地示例…</span><button id="cancel">取消</button></div>
+<div id="empty" hidden>请选择本地 PDF 或自制示例。多份 PDF 按选择列表顺序连续编号。</div>
+<details id="settings" hidden>
+<summary>收起报价与验收条件</summary>
+<div class="fields">
+<label class="two">编号规则<input id="pattern" type="text" maxlength="160" spellcheck="false"></label>
+<label>达标页占比下限（%）<input type="number" id="floor" min="1" max="100" required></label>
+<label>最长预计等待（秒）<input type="number" id="deadline" step=".001" min=".001" max="86400" required></label>
+</div>
+<label>标准答案，每页一行，用空格分隔编号。缺答案的页用一个减号占位。
+<textarea id="answers" rows="3" spellcheck="false" placeholder="ZX10001 ZX10002&#10;ZX20001 ZX20002"></textarea></label>
+<div class="fields">
+<label class="two">无答案的页只检查编号个数（可空）<input id="count" type="number" min="1" max="500" placeholder="例如 12，无法验证顺序"></label>
+<label class="two">同模板组名，空格分隔（可空）<input id="groups" type="text" placeholder="例如 A B B C D"></label>
+</div>
+<p class="hint" id="fileMap"></p>
+<p>换规则后需重新读取。没有答案或数量条件时仅预览。重复使用已查看的样本属于复跑。</p>
+<div class="checkline"><input type="checkbox" id="quoted"><label for="quoted">使用模拟价格（人民币分，按每次处理一页计）</label></div>
+<div class="fields" id="quotes"></div>
+<div class="fields">
+<label>重试预留（%）<input id="retry" type="number" min="0" max="100" required></label>
+<label class="priced">改用其他方法（分）<input id="fee" type="number" min="0" max="100000000" required></label>
+<label class="priced">整批预算（元）<input id="budget" type="number" min="0" max="1000000" step=".01" required></label>
+<label class="priced">免费额度用于<select id="beneficiary"><option value="native">原顺序</option><option value="rows">按行</option><option value="columns">按栏</option></select></label>
+<label class="priced">免费次数<input id="credit" type="number" min="0" max="99999" required></label>
+<label class="priced two">免费截止日（本地时间，含当天）<input id="expires" type="date"></label>
+</div>
+<button id="apply" class="primary">应用并重算</button>
+</details>
+<section id="workspace" hidden>
+<div class="spread">
+<div class="sheet">
+<div class="title"><h2 id="source">样本</h2><span id="badge"></span></div>
+<p id="contract"></p>
+<div id="map"></div>
+<p id="warn"></p>
+<div id="decision" role="status"></div>
+<button id="run" class="primary"></button>
+
+</div>
+<div class="bill">
+<div class="title"><h2>整批估算</h2><span id="basis"></span></div>
+<div class="range"><label for="amount">计划总页数</label><input id="amount" type="number" min="1" max="5000" required aria-describedby="volumeNote"></div>
+<input aria-label="拖动总页数" type="range" min="1" max="300" id="slider" value="100">
+<p class="hint" id="volumeNote"></p>
+<div id="plans"></div>
+<p id="cross"></p>
+<details><summary>看计算过程</summary><div id="math"></div></details>
+</div>
+</div>
+<section id="evidence" hidden>
+<div class="title"><h2>逐页对照</h2><select aria-label="查看已试页" id="inspect"></select></div>
+<div id="proof"></div>
+<div id="comparison"></div>
+<details><summary>展开本页完整编号</summary><div id="sequences"></div></details>
+</section>
+<section id="receipt" hidden>
+<h2 id="result" tabindex="-1"></h2>
+<p id="held"></p>
+<div id="scores"></div>
+<p id="actual"></p>
+<div class="actions">
+<button id="export" class="primary">下载核对报告</button>
+<button id="delivery">下载整批编号</button>
+<button id="recipe">下载复用设置</button>
+</div>
+<p id="cmdHint"></p>
+<details><summary>另有源码包时，怎样从命令行复跑</summary><p>打开源码目录，在终端运行下方命令。网页版本可直接读取设置。</p><code id="cmd"></code></details>
+<p class="hint">报告与编号文件含本地结果，请妥善保存。清空会移除本页数据，下载文件需另行删除。</p>
+</section>
+</section>
+<noscript>请在现代浏览器中启用 JavaScript 再打开。</noscript>
+</main>
+</body></html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; img-src data: blob:; worker-src blob:; font-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>PDF 编号顺序核对</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../pdf/viewer.js"></script>
+    <script defer src="vendor/examples.js"></script>
+    <script defer src="vendor/toolResults.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="app.js"></script>
+  <link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+  <body><div id="collection-rail" role="navigation" aria-label="实验目录" lang="zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A13/index.html">先试几页 →</a><a class="collection-jump" href="../../columns.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A13/index.html">先试几页 →</a><a class="collection-jump" href="../../columns.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A13/en.html">Pilot a batch →</a><a class="collection-jump" href="../../columns.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#105949" />
+            <path
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              d="M9 10h6M9 17h6M21 19h6M21 26h6"
+            />
+            <circle cx="24" cy="10" r="3" fill="#FBC98E" /></svg
+          >PDF 编号顺序核对
+        </div>
+        <span class="privacy">本机处理</span>
+        <div class="flex">
+          <button id="clear" class="quiet">清空</button>
+          <select id="sample" aria-label="查看示例">
+            <option value="">换个示例</option>
+            <option value="columns">双栏清单</option>
+            <option value="pairs">逐行配对</option>
+            <option value="offset">偏左分栏</option>
+            <option value="cjk">中文编号</option>
+            <option value="duplicate">重复编号</option>
+            <option value="scan">纯图片页</option>
+          </select>
+          <button id="open" class="primary">
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M12 16V3M6 9l6-6 6 6M3 14v6h18v-6" /></svg
+            >选择 PDF
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <div class="intro">
+          <h1>这两栏，应该怎么读？</h1>
+          <p>试试按行和按栏。也可以拖入 PDF，依次点选编号，保存读法供下一批复用。</p>
+        </div>
+        <button id="quick" class="quiet link" hidden></button>
+        <button id="goBatch" class="quiet link">批量处理 ↓</button>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <div id="loading" role="status">正在本机打开示例…</div>
+      <div id="empty" hidden>
+        <h2>拖入一份带文字的 PDF</h2>
+        <p>单个文件不超过 32 MiB，最多 200 页。仅处理可信文件。</p>
+        <button id="choose" class="primary">选择 PDF</button>
+      </div>
+      <div id="workspace" hidden>
+        <section class="paper" aria-label="PDF 原页">
+          <div class="bar">
+            <strong id="file"></strong>
+            <div class="flex tight">
+              <button id="back" aria-label="上一页">‹</button><span id="page"></span
+              ><button id="next" aria-label="下一页">›</button>
+            </div>
+            <div class="flex tight">
+              <button id="minus" aria-label="缩小原页">−</button
+              ><button id="scale" aria-label="恢复适合宽度">100%</button
+              ><button id="plus" aria-label="放大原页">＋</button>
+            </div>
+          </div>
+          <div class="well">
+            <div id="sheet">
+              <canvas id="canvas" aria-label="原始 PDF 页面"></canvas><svg id="line" aria-hidden="true"></svg>
+              <div id="marks"></div>
+            </div>
+          </div>
+          <div class="foot flex"><span id="legend"></span><button id="mark">按顺序点选</button></div>
+        </section>
+        <section class="result" aria-label="阅读顺序核对">
+          <div class="flex spread">
+            <h2>核对顺序</h2>
+            <button id="rule" class="quiet link">设置编号规则</button>
+          </div>
+          <div class="flex spread goal">
+            <span id="goal"></span><button id="edit" class="link quiet">编辑答案</button>
+          </div>
+          <div class="flex modes" role="group" aria-label="选择读取方法">
+            <button id="native" aria-pressed="true">原始提取</button>
+            <button id="rows" aria-pressed="false">按行 →</button>
+            <button id="columns" aria-pressed="false">按栏 ↓</button>
+          </div>
+          <section id="insight" aria-live="polite" tabindex="-1">
+            <strong id="verdict"></strong><span id="reason"></span>
+            <div class="flex">
+              <button id="locate" class="quiet link">定位首错</button
+              ><button id="recommend" class="quiet link"></button>
+            </div>
+          </section>
+          <div id="marking" hidden>
+            <strong id="marked"></strong>
+            <p>按目标顺序点原页的编号。同一位置可再次点选。</p>
+            <div class="flex">
+              <button id="undo">撤销</button><button id="abort">放弃</button
+              ><button id="finish" class="primary">核对答案</button>
+            </div>
+          </div>
+          <div id="scroll" tabindex="0" aria-label="提取顺序与参考答案，表内可滚动">
+            <table>
+              <thead>
+                <tr>
+                  <th>位置</th>
+                  <th>实际读到</th>
+                  <th id="wantTitle">需要读到</th>
+                </tr>
+              </thead>
+              <tbody id="list"></tbody>
+            </table>
+          </div>
+          <details id="stats">
+            <summary>查看遗漏、重复和方法对比</summary>
+            <div id="detail"></div>
+          </details>
+          <details id="tools">
+            <summary>对比更多 PDF 工具</summary>
+            <p id="toolSource"></p>
+            <div id="toolList"></div>
+            <p>
+              用自己的文件试跑时，先导出 JSON，安装可选依赖，再把 PDF 副本和 comparison.json
+              放到项目目录。将副本命名为 input.pdf。
+            </p>
+            <pre>python3 main.py compare input.pdf --from-ui comparison.json --engines --out tools.json</pre>
+            <button id="importTools">导入 tools.json</button>
+            <p id="importHint" role="status"></p>
+          </details>
+          <div class="flex exports">
+            <button id="save" class="primary">保存配方</button><button id="csv">导出 CSV</button
+            ><button id="json">导出 JSON</button>
+          </div>
+          <p class="note" id="scope"></p>
+        </section>
+      </div>
+      <section id="batch" tabindex="-1">
+        <div class="flex spread">
+          <h2>用配方处理下一批</h2>
+          <button id="load">导入配方</button>
+        </div>
+        <p id="batchHint">先核对一页并保存配方，或导入已有的 recipe.json。</p>
+        <div class="flex">
+          <button id="folder" class="primary">选择文件夹</button><button id="many">选择多份 PDF</button
+          ><button id="stop" hidden>取消批处理</button>
+        </div>
+        <p id="progress" role="status"></p>
+        <ol id="events"></ol>
+        <div class="flex" id="batchResults" hidden>
+          <button id="batchCSV">下载批量 CSV</button><button id="batchJSON">下载批量 JSON</button>
+        </div>
+        <details>
+          <summary>在终端复用这份配方</summary>
+          <p>
+            安装 Poppler，将下载的 recipe.json 和一份待试文件 input.pdf 放在项目目录。先试一份，再选同类文件夹。每次选择新的输出目录。
+          </p>
+          <pre>
+python3 main.py apply recipe.json input.pdf --out check-one
+python3 main.py apply recipe.json "待处理" --out "结果"</pre
+          >
+          <p>浏览器用 PDF.js，终端用 Poppler，分词和坐标可能不同。请在目标环境复核首份结果。</p>
+        </details>
+      </section>
+      <footer>
+        PDF 编号顺序核对 1.0.1 · 适合带文字层的横排编号。仅在本机处理，请自行保管下载文件。
+      </footer>
+    </main>
+    <dialog id="ruleDialog" aria-labelledby="ruleHeading">
+      <h2 id="ruleHeading">哪些内容是编号？</h2>
+      <p id="hints"></p>
+      <label for="example">输入一个实际编号，自动生成规则</label>
+      <div class="flex">
+        <input id="example" placeholder="例如 AB-1023" maxlength="128" /><button id="build">生成规则</button>
+      </div>
+      <label for="pattern">编号正则</label><input id="pattern" spellcheck="false" maxlength="160" />
+      <p class="note">只在单个词内匹配。可用字符组、重复次数或 | 分隔多个规则。改变规则会清除本页答案。</p>
+      <label for="split">分栏线的位置，按页面宽度百分比填写</label>
+      <input
+        id="split"
+        type="number"
+        min="0.01"
+        max="99.99"
+        step="any"
+        placeholder="留空，自动寻找编号之间最宽的空隙"
+      />
+      <p id="ruleError" class="bad" role="alert"></p>
+      <div class="flex">
+        <button id="applyRule" class="primary">重新提取</button><button id="reset">恢复规则</button
+        ><button data-close>取消</button>
+      </div>
+    </dialog>
+    <dialog id="editor" aria-labelledby="editHeading">
+      <h2 id="editHeading">标出需要的顺序</h2>
+      <p>按照原始清单核对，每行一个编号，保留重复项。也可以直接在原页逐个点选。</p>
+      <textarea
+        id="answer"
+        rows="9"
+        spellcheck="false"
+        aria-label="每行一个编号"
+        maxlength="64500"
+      ></textarea>
+      <p id="editError" class="bad" role="alert"></p>
+      <div class="flex">
+        <button id="compare" class="primary">核对答案</button><button id="forget">清除答案</button
+        ><button data-close>取消</button>
+      </div>
+    </dialog>
+    <input type="file" id="toolFile" accept=".json,application/json" hidden />
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden />
+    <input type="file" id="recipe" accept=".json,application/json" hidden />
+    <input type="file" id="dir" webkitdirectory multiple hidden />
+    <input type="file" id="pdfs" accept=".pdf,application/pdf" multiple hidden />
+    <div id="drag" hidden>松开以在本机读取 PDF</div>
+  </body>
+</html>

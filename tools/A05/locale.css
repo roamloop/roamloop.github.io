@@ -1,0 +1,84 @@
+
+:root {
+  --ink:#143e34;
+  --muted:#425c54;
+  --line:#d0d9cd;
+  --green:#105c50;
+  --paper:#faf7ee;
+}
+.brand b {letter-spacing:-.02em}
+header .actions button span {margin-left:0}
+header .actions button, .tab {white-space:nowrap}
+.intro, .controlTitle, .intro .actions, .task summary, .item, footer {flex-wrap:wrap}
+.intro .actions {margin-left:auto}
+#currLabel {display:flex; align-items:center; gap:9px}
+.hero {background:#0d443a}
+.headline:not(:has(small)) {font-size:clamp(32px,4vw,54px);letter-spacing:-.035em}
+.headline small {display:inline-block}
+#hourly {width:100px}
+#hourly::placeholder {font-size:16px}
+.rate span, #unit {flex-shrink:0}
+.stats div {padding-right:12px}
+.stats b, .metrics b, .step b, .task summary .amount {max-width:100%}
+.stats small {display:block}
+.formGrid {align-items:end}
+.formGrid label {font-size:16px;font-weight:550}
+.formGrid input, .formGrid select {font-weight:400}
+#match dl {column-gap:10px}
+.task summary strong {flex:1 1 30%}
+.task summary .tag {flex-shrink:0}
+.panelhead label {display:flex;align-items:center}
+#timeline .panelhead, #plan .panelhead {flex-wrap:wrap}
+#plan .task summary {justify-content:flex-start}
+dialog {background:var(--paper);max-height:90vh}
+dialog p {font-size:17px}
+dialog .aux {font-size:15px}
+.chooseFiles {
+  display:block;position:relative;text-align:center;
+  padding:12px;border:1px dashed var(--green);border-radius:9px;
+  font-size:16px;font-weight:600;color:var(--green);background:white;
+}
+.chooseFiles input {padding:0;position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.chooseFiles:focus-within {outline:3px solid #c46020;outline-offset:3px}
+#selected:empty {display:none}
+#selected {font-size:16px}
+@media (max-width:1050px) {
+  .formGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats div {padding:0 12px}
+}
+@media (max-width:720px) {
+  .intro {gap:8px}
+  .intro p {font-size:17px}
+  #reset {display:inline-flex}
+  .controlTitle {gap:4px}
+  #labor, .overline {font-size:17px}
+  .stats div:nth-child(even) {padding-right:0}
+  .stats span, .metrics span {line-height:1.35}
+  .task summary {display:grid;grid-template-columns:minmax(0,1fr) auto auto}
+  #attempts .task summary strong {grid-column:1 / -1}
+  #attempts .task summary .tag {justify-self:start}
+  #plans .task summary {display:flex}
+  .formGrid {row-gap:8px}
+  #match dl {grid-template-columns:1fr}
+  #match dl div {padding:10px 0}
+  .budgetControls label {display:flex;align-items:center;justify-content:space-between}
+  footer {gap:4px}
+}
+@media (max-width:500px) {
+  .formGrid {grid-template-columns:1fr}
+  header .actions svg {display:none}
+  nav {gap:3px}
+  .tab {padding:10px 1px}
+  dialog .actions button {width:100%}
+  dialog p {margin:10px 0}
+}
+@media (max-width:365px) {
+  header .brand svg {width:28px;height:28px}
+  header .brand {gap:5px}
+  .stats span {font-size:15px}
+}
+@media (max-width:335px) {
+  header, nav {flex-wrap:wrap}
+  #hourly {min-width:110px}
+  .rate {flex-wrap:wrap}
+}

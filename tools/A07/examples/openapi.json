@@ -1,0 +1,288 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Office fixtures",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/ticket_check": {
+      "get": {
+        "description": "获取工单信息。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "ticket_check",
+        "parameters": [
+          {
+            "name": "ticket",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "K17",
+                "K18"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/ticket_close": {
+      "post": {
+        "description": "关闭工单，生成变更回执。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": false,
+          "cost": 0
+        },
+        "operationId": "ticket_close",
+        "parameters": [
+          {
+            "name": "ticket",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "K17",
+                "K18"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/ticket_preview": {
+      "get": {
+        "description": "预览关闭后的状态，不作变更。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "ticket_preview",
+        "parameters": [
+          {
+            "name": "ticket",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "K17",
+                "K18"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/stock_list": {
+      "get": {
+        "description": "查商品库存。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "stock_list",
+        "parameters": [
+          {
+            "name": "item",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "S1",
+                "S2"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/stock_get": {
+      "get": {
+        "description": "查询商品当前可用量，需要联网。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": false,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "stock_get",
+        "parameters": [
+          {
+            "name": "item",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "S1",
+                "S2"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/stock_gap": {
+      "get": {
+        "description": "比较商品的当前与上次记录，返回差额，需要联网。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": false,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "stock_gap",
+        "parameters": [
+          {
+            "name": "item",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "S1",
+                "S2"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/claim_amount": {
+      "get": {
+        "description": "查费用合计。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "claim_amount",
+        "parameters": [
+          {
+            "name": "batch",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "P7",
+                "P8"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/bill_amount": {
+      "get": {
+        "description": "汇总票据原始金额分，含无票项。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "bill_amount",
+        "parameters": [
+          {
+            "name": "batch",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "P7",
+                "P8"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    },
+    "/claim_excess": {
+      "get": {
+        "description": "计算原始金额中不予核准的部分，单位分。",
+        "x-capability": {
+          "version": "1.0.0",
+          "offline": true,
+          "read_only": true,
+          "cost": 0
+        },
+        "operationId": "claim_excess",
+        "parameters": [
+          {
+            "name": "batch",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "P7",
+                "P8"
+              ]
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV receipt"
+          }
+        }
+      }
+    }
+  }
+}

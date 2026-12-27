@@ -1,0 +1,37 @@
+{
+  "slug": "sponsor",
+  "project": "C01",
+  "version": "1.0.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "simulation",
+    "ref": "evidence/results.json",
+    "input": "sponsored",
+    "values": {
+      "none": [
+        0,
+        0,
+        9
+      ],
+      "paid": [
+        6,
+        1,
+        9
+      ],
+      "sponsored": [
+        14,
+        5,
+        11
+      ]
+    },
+    "expected": [
+      14,
+      5,
+      11
+    ]
+  },
+  "limit": [
+    "PDF 的顺序逐页检查。选择、补贴和订单来自同一套模拟规则，没有平台成交数据。",
+    "Reading order was checked on the files. Choices, credits and orders follow a simulation."
+  ]
+}

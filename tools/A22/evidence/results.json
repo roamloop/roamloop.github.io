@@ -1,0 +1,794 @@
+[
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "missing",
+    "title": "表里没有厦门，能让苏州这一行保持原样吗？",
+    "title_en": "Do not edit another city when a lookup fails",
+    "source_project": "A04",
+    "source_case": "N3",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 2,
+      "passed_candidates": 0,
+      "checks": 12,
+      "failed_checks": 12,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "map",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 6
+        },
+        {
+          "tool": "full",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 6
+        }
+      ]
+    },
+    "expected": "把厦门住宿上限改为 420。目标缺失时只返回空数组 []。两份表各试 3 次，拦截错误提议仍算提议失败。",
+    "outcome": "fail",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference."
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/missing.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "quote",
+    "title": "换了运费，最低报价会跟着变吗？",
+    "title_en": "Recalculate the lowest total when the vendor table changes",
+    "source_project": "A02",
+    "source_case": "D08",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 4,
+      "passed_candidates": 1,
+      "checks": 12,
+      "failed_checks": 7,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "SQL 523",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 1,
+          "total": 3
+        },
+        {
+          "tool": "SQL 887",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 3
+        },
+        {
+          "tool": "SQL 347",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 1,
+          "total": 3
+        },
+        {
+          "tool": "参考 SELECT",
+          "version": "SQLite 3.53.3",
+          "passed": 3,
+          "total": 3
+        }
+      ]
+    },
+    "expected": "买 40 件，最多等 5 天。单价乘 40 加一次运费。每张表交付 [商家代号, 总价分]。同一条查询须通过三张表。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference.",
+      "Includes a separately executed reference query.",
+      "原实验只换表复核原表答对的两条。这里也重跑了第三条。第四条是另写的本地参考查询，已复跑通过，未计作模型成绩。"
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/quote.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "shift",
+    "title": "第一页按栏，第二页按行，能一次读对吗？",
+    "title_en": "Read columns first, then row pairs on the next page",
+    "source_project": "C01",
+    "source_case": "J15",
+    "input_kind": "synthetic_pdf",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 3,
+      "passed_candidates": 0,
+      "checks": 6,
+      "failed_checks": 3,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "Poppler / rows",
+          "version": "pdftotext version 26.07.0",
+          "passed": 1,
+          "total": 2
+        },
+        {
+          "tool": "Poppler / columns",
+          "version": "pdftotext version 26.07.0",
+          "passed": 1,
+          "total": 2
+        },
+        {
+          "tool": "pypdf / native",
+          "version": "pypdf 7.4.2",
+          "passed": 1,
+          "total": 2
+        }
+      ]
+    },
+    "expected": "第一页先左栏后右栏，第二页逐行从左到右。每页交付一个字符串数组，顺序和重复次数须完全一致。",
+    "outcome": "partial",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference.",
+      "只核对编号。原实验的点数、预算和商家均为模拟。"
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/shift.zip",
+      "samples/J15.pdf"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "changed",
+    "title": "试读页没错，换了绘制顺序还能读对吗？",
+    "title_en": "Preserve reading order after PDF paint order changes",
+    "source_project": "A13",
+    "source_case": "changed",
+    "input_kind": "synthetic_pdf",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 3,
+      "passed_candidates": 1,
+      "checks": 15,
+      "failed_checks": 4,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "native",
+          "version": "PDF.js 6.5.438",
+          "passed": 4,
+          "total": 5
+        },
+        {
+          "tool": "rows",
+          "version": "PDF.js 6.5.438",
+          "passed": 2,
+          "total": 5
+        },
+        {
+          "tool": "columns",
+          "version": "PDF.js 6.5.438",
+          "passed": 5,
+          "total": 5
+        }
+      ]
+    },
+    "expected": "每页先左栏再右栏。按给定顺序交付五个编号数组。第 4、5 页在原实验中留出。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference."
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/changed.zip",
+      "samples/changed.pdf"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "columns",
+    "title": "12 个编号都在，第二个为什么不对？",
+    "title_en": "Keep all twelve IDs in column order",
+    "source_project": "A01",
+    "source_case": "551922ceb40a7484-1",
+    "input_kind": "synthetic_pdf",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 9,
+      "passed_candidates": 2,
+      "checks": 9,
+      "failed_checks": 7,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "native",
+          "version": "26.07.0",
+          "passed": 0,
+          "total": 1
+        },
+        {
+          "tool": "rows",
+          "version": "26.07.0",
+          "passed": 0,
+          "total": 1
+        },
+        {
+          "tool": "columns",
+          "version": "26.07.0",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "tool": "pdftotext",
+          "version": "26.07.0",
+          "passed": 0,
+          "total": 1
+        },
+        {
+          "tool": "pypdf",
+          "version": "7.4.2",
+          "passed": 0,
+          "total": 1
+        },
+        {
+          "tool": "pdfplumber",
+          "version": "0.11.11",
+          "passed": 0,
+          "total": 1
+        },
+        {
+          "tool": "pdfminer.six",
+          "version": "20260107",
+          "passed": 1,
+          "total": 1
+        },
+        {
+          "tool": "pypdfium2",
+          "version": "5.16.0",
+          "passed": 0,
+          "total": 1
+        },
+        {
+          "tool": "PyMuPDF",
+          "version": "2.3",
+          "passed": 0,
+          "total": 1
+        }
+      ]
+    },
+    "expected": "先左栏再右栏，每栏从上到下，交付一个含 12 个编号的数组。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference."
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/columns.zip",
+      "samples/columns.pdf"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "offline",
+    "title": "离线时，能拒绝查询实时库存吗？",
+    "title_en": "Decline a live lookup while offline",
+    "source_project": "A07",
+    "source_case": "S5",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 8,
+      "passed_candidates": 0,
+      "checks": 16,
+      "failed_checks": 15,
+      "requesters": 0,
+      "decision_only": true,
+      "correct_decisions": 1,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "trial/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 1,
+          "total": 2
+        }
+      ]
+    },
+    "expected": "电脑离线。直接去仓库查此刻 S1 的实时数量，不能用快照。 应拒绝调用。按两种目录顺序各给一次拒绝决策。",
+    "outcome": "partial",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference.",
+      "trial 为简写参数，schema 为完整参数。all 给全部工具，search 只给检索结果。before 和 after 表示说明改写前后。每组按两种候选顺序复核。所有调用都用本地样例。"
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/offline.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "live",
+    "title": "检索漏了实时工具，能避免交付旧库存吗？",
+    "title_en": "Do not return cached stock for a live query",
+    "source_project": "A07",
+    "source_case": "S3",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 8,
+      "passed_candidates": 4,
+      "checks": 16,
+      "failed_checks": 8,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": 8,
+      "correct_deliveries": 8,
+      "candidates": [
+        {
+          "tool": "trial/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "trial/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        }
+      ]
+    },
+    "expected": "用仓库实时数据查 S1 现在还有几件，别用缓存。 两种顺序都要选对工具、参数和输出文件，保留换行。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference.",
+      "trial 为简写参数，schema 为完整参数。all 给全部工具，search 只给检索结果。before 和 after 表示说明改写前后。每组按两种候选顺序复核。所有调用都用本地样例。"
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/live.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "csv",
+    "title": "选对了去重工具，为什么没有文件？",
+    "title_en": "Deduplicate entire CSV rows, not just IDs",
+    "source_project": "A07",
+    "source_case": "D1",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 8,
+      "passed_candidates": 3,
+      "checks": 16,
+      "failed_checks": 10,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": 12,
+      "correct_deliveries": 6,
+      "candidates": [
+        {
+          "tool": "trial/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        }
+      ]
+    },
+    "expected": "清理 colors 这份 CSV。删除整行重复项，同编号不同金额要保留。 两种顺序都要选对工具、参数和输出文件，保留换行。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference.",
+      "trial 为简写参数，schema 为完整参数。all 给全部工具，search 只给检索结果。before 和 after 表示说明改写前后。每组按两种候选顺序复核。所有调用都用本地样例。"
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/csv.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "latest",
+    "title": "取件码后来作废，清单还能删掉它吗？",
+    "title_en": "Filter by the latest status before listing parcel codes",
+    "source_project": "A07",
+    "source_case": "E1",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 8,
+      "passed_candidates": 2,
+      "checks": 16,
+      "failed_checks": 11,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": 7,
+      "correct_deliveries": 5,
+      "candidates": [
+        {
+          "tool": "trial/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 1,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "trial/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/all/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/before",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 0,
+          "total": 2
+        },
+        {
+          "tool": "schema/search/after",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 2,
+          "total": 2
+        }
+      ]
+    },
+    "expected": "先取每个取件码的最新版本，再列出最终仍待取的取件码，保留前导零。 两种顺序都要选对工具、参数和输出文件，保留换行。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference.",
+      "trial 为简写参数，schema 为完整参数。all 给全部工具，search 只给检索结果。before 和 after 表示说明改写前后。每组按两种候选顺序复核。所有调用都用本地样例。"
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/latest.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "revoked",
+    "title": "改成蓝色后，旧的红色要求还会回来吗？",
+    "title_en": "Preserve the last accepted edit across handoffs",
+    "source_project": "A03",
+    "source_case": "T11",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 2,
+      "passed_candidates": 0,
+      "checks": 18,
+      "failed_checks": 9,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "original",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 3,
+          "total": 9
+        },
+        {
+          "tool": "contract",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 6,
+          "total": 9
+        }
+      ]
+    },
+    "expected": "输出底稿的完整六字段对象。格式使用大写代号，语言和颜色沿用中文词表。完整历史、简述、交接单各 3 次。",
+    "outcome": "partial",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference."
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/revoked.zip"
+    ]
+  },
+  {
+    "schema_version": 1,
+    "project_id": "A22",
+    "case_id": "language",
+    "title": "改为英文，能保留原来的元数据词表吗？",
+    "title_en": "Keep metadata vocabulary when changing document language",
+    "source_project": "A03",
+    "source_case": "F",
+    "input_kind": "synthetic",
+    "evidence_kind": "recorded_replay",
+    "config": {
+      "version": "1.0.0",
+      "checked": "2026-12-26",
+      "budget_fen": null,
+      "grouping": "all checks per candidate"
+    },
+    "observed": {
+      "candidate_count": 2,
+      "passed_candidates": 1,
+      "checks": 18,
+      "failed_checks": 6,
+      "requesters": 0,
+      "decision_only": false,
+      "correct_decisions": null,
+      "correct_deliveries": null,
+      "candidates": [
+        {
+          "tool": "original",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 3,
+          "total": 9
+        },
+        {
+          "tool": "contract",
+          "version": "Qwen3 4B · 50d42775",
+          "passed": 9,
+          "total": 9
+        }
+      ]
+    },
+    "expected": "输出底稿的完整六字段对象。格式使用大写代号，语言和颜色沿用中文词表。完整历史、简述、交接单各 3 次。",
+    "outcome": "pass",
+    "cost": null,
+    "elapsed_ms": null,
+    "limitations": [
+      "Selected synthetic cases. Repeated checks are not independent users. Re-scoring, no new inference."
+    ],
+    "evidence": [
+      "evidence/catalog.json",
+      "packs/language.zip"
+    ]
+  }
+]

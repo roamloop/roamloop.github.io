@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "name": {
+    "zh": "漫游回路",
+    "en": "RoamLoop"
+  },
+  "origin": "https://roamloop.github.io",
+  "organization": "roamloop",
+  "project_license": "Apache-2.0",
+  "checked": "2026-12-26",
+  "version": "1.3.0",
+  "tools": [
+    {
+      "id": "A07",
+      "family": "tools",
+      "version": "1",
+      "name": [
+        "工具选对，文件交对了吗？",
+        "Check the delivered file"
+      ],
+      "slug": "delivery",
+      "zh": "tools/A07/index.html",
+      "en": "tools/A07/index.html?lang=en"
+    },
+    {
+      "id": "A04",
+      "family": "work",
+      "version": "0.1.0-rc.1",
+      "name": [
+        "核对报销表",
+        "Check a spreadsheet"
+      ],
+      "slug": "receipts",
+      "zh": "tools/A04/index.html",
+      "en": "tools/A04/en.html"
+    },
+    {
+      "id": "A02",
+      "family": "work",
+      "version": "0.11.0",
+      "name": [
+        "模型升级后，指南还有用吗？",
+        "Does the guide still help after an upgrade?"
+      ],
+      "slug": "quotes",
+      "zh": "tools/A02/index.html",
+      "en": "tools/A02/en.html"
+    },
+    {
+      "id": "A03",
+      "family": "work",
+      "version": "0.9.1",
+      "name": [
+        "接手长对话",
+        "Pick up a conversation"
+      ],
+      "slug": "handoff",
+      "zh": "tools/A03/index.html",
+      "en": "tools/A03/en.html"
+    },
+    {
+      "id": "B01",
+      "family": "body",
+      "version": "1.0",
+      "name": [
+        "给电机换个纸筒",
+        "Fit a paper spool"
+      ],
+      "slug": "spool",
+      "zh": "tools/B01/index.html",
+      "en": "tools/B01/en.html"
+    },
+    {
+      "id": "A01",
+      "family": "tools",
+      "version": "1.0.1",
+      "name": [
+        "核对 PDF 编号顺序",
+        "Check PDF reading order"
+      ],
+      "slug": "columns",
+      "zh": "tools/A01/index.html",
+      "en": "tools/A01/en.html"
+    },
+    {
+      "id": "A10",
+      "family": "tools",
+      "version": "1.0.0",
+      "name": [
+        "按需求选工具",
+        "Match tools to a task"
+      ],
+      "slug": "choice",
+      "zh": "tools/A10/index.html",
+      "en": "tools/A10/en.html"
+    },
+    {
+      "id": "A05",
+      "family": "tools",
+      "version": "0.9.0",
+      "name": [
+        "算一份交付的成本",
+        "Price one delivery"
+      ],
+      "slug": "expense",
+      "zh": "tools/A05/index.html",
+      "en": "tools/A05/en.html"
+    },
+    {
+      "id": "A13",
+      "family": "tools",
+      "version": "1.0.0",
+      "name": [
+        "先试几页",
+        "Try a few pages"
+      ],
+      "slug": "sample",
+      "zh": "tools/A13/index.html",
+      "en": "tools/A13/en.html"
+    },
+    {
+      "id": "C01",
+      "family": "tools",
+      "version": "1.0.0",
+      "name": [
+        "谁买了这次试用？",
+        "Who paid for the trial?"
+      ],
+      "slug": "sponsor",
+      "zh": "tools/C01/index.html",
+      "en": "tools/C01/en.html"
+    },
+    {
+      "id": "B04",
+      "family": "body",
+      "version": "1.0.0",
+      "name": [
+        "重装后找回针位",
+        "Recalibrate the pointer"
+      ],
+      "slug": "calibrate",
+      "zh": "tools/B04/index.html",
+      "en": "tools/B04/en.html"
+    },
+    {
+      "id": "A16",
+      "family": "people",
+      "version": "0.9.0",
+      "name": [
+        "回执时间线",
+        "The reply timeline"
+      ],
+      "slug": "callback",
+      "zh": "tools/A16/index.html",
+      "en": "tools/A16/en.html"
+    },
+    {
+      "id": "A22",
+      "family": "people",
+      "version": "1.0.0",
+      "name": [
+        "还有哪些题没做成？",
+        "Open test cases"
+      ],
+      "slug": "gaps",
+      "zh": "tools/A22/index.html",
+      "en": "tools/A22/index.html?lang=en"
+    },
+    {
+      "id": "A09",
+      "family": "tools",
+      "version": "1.0.0",
+      "name": [
+        "接口试跑",
+        "Test an interface"
+      ],
+      "slug": "contract",
+      "zh": "tools/A09/index.html",
+      "en": "tools/A09/index.html?lang=en"
+    },
+    {
+      "id": "A17",
+      "family": "work",
+      "version": "0.9.0",
+      "name": [
+        "记忆保鲜和迁移",
+        "Carry work preferences"
+      ],
+      "slug": "carry",
+      "zh": "tools/A17/index.html",
+      "en": "tools/A17/index.html?lang=en"
+    },
+    {
+      "id": "B05",
+      "family": "people",
+      "version": "0.9.0",
+      "name": [
+        "第一次用，卡在哪？",
+        "Find the first obstacle"
+      ],
+      "slug": "firstuse",
+      "zh": "tools/B05/index.html",
+      "en": "tools/B05/en.html"
+    }
+  ]
+}

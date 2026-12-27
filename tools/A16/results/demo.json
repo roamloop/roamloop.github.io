@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "project_id": "A16",
+  "evidence_kind": "simulation",
+  "input_kind": "synthetic",
+  "case_id": "export-v1",
+  "config": {
+    "task_id": "export",
+    "version": 1,
+    "a": "工具栏",
+    "b": "更多菜单",
+    "requirement": "第一次导出报告时，会先找哪个入口？",
+    "slots": 3,
+    "points": 8,
+    "deadline": 10,
+    "seed": 0,
+    "scenario": "split"
+  },
+  "observed": {
+    "accepted": 2,
+    "slots": 3,
+    "choices": {
+      "A": 1,
+      "B": 1
+    },
+    "archived": 1,
+    "duplicates": 1,
+    "state": "expired",
+    "closed_at": 10,
+    "resumes": 1,
+    "outbox": "sent",
+    "action": {
+      "receipt": "export-v1",
+      "decision": "compare",
+      "choices": {
+        "A": 1,
+        "B": 1
+      },
+      "missing": 1,
+      "next_config": {
+        "task_id": "export",
+        "version": 2,
+        "a": "更多菜单",
+        "b": "工具栏",
+        "requirement": "第一次导出报告时，会先找哪个入口？",
+        "slots": 3,
+        "points": 8,
+        "deadline": 10,
+        "seed": 1,
+        "scenario": "split"
+      }
+    },
+    "cursor": 12,
+    "slots_used": [
+      1,
+      2
+    ],
+    "sessions": [
+      {
+        "session_id": "export-v1-s1",
+        "group": "A",
+        "first_use": true,
+        "at_min": 2,
+        "first_obstacle": null,
+        "completed": true,
+        "choice": "A",
+        "evidence_kind": "simulation"
+      },
+      {
+        "session_id": "export-v1-s2",
+        "group": "B",
+        "first_use": true,
+        "at_min": 7,
+        "first_obstacle": "entry",
+        "completed": false,
+        "choice": "B",
+        "evidence_kind": "simulation"
+      }
+    ],
+    "history": [
+      {
+        "kind": "accepted",
+        "at": 2,
+        "slot": 1,
+        "id": "d1",
+        "choice": "A",
+        "completed": true
+      },
+      {
+        "kind": "duplicate",
+        "at": 5,
+        "slot": 1,
+        "id": "d1",
+        "choice": "A",
+        "completed": true
+      },
+      {
+        "kind": "accepted",
+        "at": 7,
+        "slot": 2,
+        "id": "d2",
+        "choice": "B",
+        "completed": false
+      },
+      {
+        "kind": "expired",
+        "at": 10
+      },
+      {
+        "kind": "pending",
+        "at": 10
+      },
+      {
+        "kind": "late",
+        "at": 12,
+        "slot": 3,
+        "id": "d3",
+        "choice": "A",
+        "completed": true
+      },
+      {
+        "kind": "resumed",
+        "at": 12
+      }
+    ],
+    "archive": [
+      {
+        "kind": "late",
+        "at": 12,
+        "slot": 3,
+        "id": "d3",
+        "choice": "A",
+        "completed": true
+      }
+    ]
+  },
+  "tape": {
+    "schema_version": "1.0",
+    "project_id": "A16",
+    "evidence_kind": "simulation",
+    "config": {
+      "task_id": "export",
+      "version": 1,
+      "a": "工具栏",
+      "b": "更多菜单",
+      "requirement": "第一次导出报告时，会先找哪个入口？",
+      "slots": 3,
+      "points": 8,
+      "deadline": 10,
+      "seed": 0,
+      "scenario": "split"
+    },
+    "events": [
+      {
+        "kind": "deliver",
+        "at": 2,
+        "slot": 1,
+        "id": "d1",
+        "choice": "A",
+        "completed": true
+      },
+      {
+        "kind": "deliver",
+        "at": 5,
+        "slot": 1,
+        "id": "d1",
+        "choice": "A",
+        "completed": true
+      },
+      {
+        "kind": "deliver",
+        "at": 7,
+        "slot": 2,
+        "id": "d2",
+        "choice": "B",
+        "completed": false
+      },
+      {
+        "kind": "deliver",
+        "at": 12,
+        "slot": 3,
+        "id": "d3",
+        "choice": "A",
+        "completed": true
+      },
+      {
+        "kind": "resume",
+        "at": 12
+      }
+    ],
+    "cursor": 12
+  },
+  "cost": {
+    "external_paid": 0,
+    "max_points": 24,
+    "accepted_points": 16
+  },
+  "expected": {
+    "accepted": 2,
+    "duplicates": 1,
+    "archived": 1,
+    "resumes": 1
+  },
+  "outcome": "ok",
+  "elapsed_ms": 0.111,
+  "limitations": [
+    "Synthetic callbacks and virtual minutes only. No people, model calls or payments."
+  ],
+  "evidence_paths": [
+    "examples/replay.json"
+  ]
+}

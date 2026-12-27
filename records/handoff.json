@@ -1,0 +1,26 @@
+{
+  "slug": "handoff",
+  "project": "A03",
+  "version": "0.9.1",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "examples/handbook.md",
+    "input": 20,
+    "changes": [
+      [
+        18,
+        20
+      ],
+      [
+        20,
+        22
+      ]
+    ],
+    "expected": 22
+  },
+  "limit": [
+    "这里按时间回放三句虚构对话，只核对字号。完整工具另有原话、纠正和导出功能。",
+    "This excerpt tracks size in three fictional messages. The full tool offers source review, correction and export."
+  ]
+}

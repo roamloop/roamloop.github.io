@@ -1,0 +1,30 @@
+{
+  "slug": "columns",
+  "project": "A01",
+  "version": "1.0.1",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "samples/columns.txt",
+    "input": "columns",
+    "ids": [
+      "ZX88863",
+      "ZX91417",
+      "ZX99460",
+      "ZX07626",
+      "ZX35131",
+      "ZX84480",
+      "ZX92433",
+      "ZX91993",
+      "ZX58514",
+      "ZX64188",
+      "ZX25613",
+      "ZX84156"
+    ],
+    "expected": "ZX91417"
+  },
+  "limit": [
+    "这里重排已提取的合成编号。完整工具可读带文字的 PDF，不含扫描识别。",
+    "This replay reorders extracted synthetic IDs. The full tool reads text PDFs without OCR."
+  ]
+}

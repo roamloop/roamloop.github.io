@@ -1,0 +1,37 @@
+{
+  "slug": "callback",
+  "project": "A16",
+  "version": "0.9.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "simulation",
+    "ref": "results/demo.json",
+    "input": "12",
+    "values": {
+      "5": [
+        2,
+        1,
+        1
+      ],
+      "7": [
+        3,
+        1,
+        2
+      ],
+      "12": [
+        4,
+        2,
+        2
+      ]
+    },
+    "expected": [
+      4,
+      2,
+      2
+    ]
+  },
+  "limit": [
+    "回放的是模拟回执。有效票一比一，系统建议再测。",
+    "The replies are simulated. The tied result calls for another test."
+  ]
+}

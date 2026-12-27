@@ -1,0 +1,7 @@
+run_id,task_id,attempt_id,kind,accepted,reviewed,currency,amount,basis,human_minutes,machine_ms,tool_fee,duration_ms,cap,price_date
+p00,,0,trial,,,CNY,0.60,invoice,0,0,0,1500,1,2026-12-26
+a1,报告 A,1,run,false,false,CNY,1.20,invoice,0,0,0.20,8000,2,2026-12-26
+a2,报告 A,2,run,true,true,CNY,1.80,invoice,3,0,0.20,36000,3,2026-12-26
+b1,报告 B,1,run,true,true,CNY,2.00,invoice,0,0,0,9000,3,2026-12-26
+c1,报告 C,1,run,false,false,CNY,1.00,invoice,1,0,0,13000,2,2026-12-26
+d1,报告 D,1,run,true,false,CNY,2.00,invoice,0,0,0,10000,3,2026-12-26

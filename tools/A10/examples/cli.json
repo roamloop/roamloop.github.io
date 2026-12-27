@@ -1,0 +1,7 @@
+{
+  "version":"0.3.1",
+  "commands":[
+    {"name":"table dedupe","description":"Remove duplicate rows from CSV files.","options":[{"name":"--input","type":"string","required":true},{"name":"--key","type":"string","required":true}],"x-capability":{"offline":true,"cost":0,"input_kind":"csv"}},
+    {"name":"table merge","description":"Combine two CSV files into a single table.","options":[{"name":"--left","required":true},{"name":"--right","required":true}],"x-capability":{"offline":true,"cost":0,"input_kind":"csv"}}
+  ]
+}

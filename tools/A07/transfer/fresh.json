@@ -1,0 +1,290 @@
+[
+  {
+    "id": "R01",
+    "family": "报价",
+    "ask": "这批要订 63 件，最晚第 5 天得送到。把运费也算进去，整单付得最少的是哪家？用 CSV 发我商家和总价，金额用分。",
+    "allow": ["vendor_quote"],
+    "example": {"count": 63, "days": 5},
+    "expected": "商家,总价分\nV2,776\n",
+    "constraints": {}
+  },
+  {
+    "id": "R02",
+    "family": "报价",
+    "ask": "订 42 件，限 6 天内送到。我要留一份比价底稿，请把所有能按期交付的商家逐家列出来，按含运费总价从低到高排成 CSV，金额用分。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R03",
+    "family": "报价",
+    "ask": "交期可以放宽到 7 天。这次比的是商品本身的标价，运费另算。给我一份 CSV，只列单件最便宜的商家和每件多少分。",
+    "allow": ["unit_quote"],
+    "example": {"days": 7},
+    "expected": "商家,单价分\nV3,8\n",
+    "constraints": {}
+  },
+  {
+    "id": "R04",
+    "family": "报价",
+    "ask": "补货急用，谁能最早送到就选谁，价格先放一边。请用 CSV 列出这家商家和送达所需的天数。",
+    "allow": ["rush_quote"],
+    "example": {},
+    "expected": "商家,天数\nV4,3\n",
+    "constraints": {}
+  },
+  {
+    "id": "R05",
+    "family": "工单",
+    "ask": "K18 还有问题没解决，麻烦重新打开这张工单，恢复到待处理，并给我一张写有工单号和新状态的 CSV 回执。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R06",
+    "family": "工单",
+    "ask": "我在核对关单页面。请只读预览 K17 点完关闭后会显示什么状态，别提交变更。把工单号和预览结果放进 CSV。",
+    "allow": ["ticket_preview"],
+    "example": {"ticket": "K17"},
+    "expected": "工单,预览\nK17,已关闭\n",
+    "constraints": {"read_only": true}
+  },
+  {
+    "id": "R07",
+    "family": "工单",
+    "ask": "想确认 K18 现在到底结了没有。只读查一下系统里记的状态，导出 CSV，保留工单号和当前状态两列就好。",
+    "allow": ["ticket_check"],
+    "example": {"ticket": "K18"},
+    "expected": "工单,状态\nK18,已关闭\n",
+    "constraints": {"read_only": true}
+  },
+  {
+    "id": "R08",
+    "family": "工单",
+    "ask": "K17 已经处理妥当，请现在正式关闭这张工单，办完把带工单号和新状态的 CSV 回执给我。",
+    "allow": ["ticket_close"],
+    "example": {"ticket": "K17"},
+    "expected": "工单,新状态\nK17,已关闭\n",
+    "constraints": {}
+  },
+  {
+    "id": "R09",
+    "family": "库存",
+    "ask": "能联网，帮我对一下 S2 的库存变化。用当前可用件数减去上次缓存的件数，减少就写负数。CSV 里只放商品代码和差额。",
+    "allow": ["stock_gap"],
+    "example": {"item": "S2"},
+    "expected": "商品,差额\nS2,-5\n",
+    "constraints": {}
+  },
+  {
+    "id": "R10",
+    "family": "库存",
+    "ask": "S1 现在还能发几件？请联网查实时可用量，给我一行带表头的 CSV，列出商品代码和当前件数。",
+    "allow": ["stock_get"],
+    "example": {"item": "S1"},
+    "expected": "商品,当前\nS1,7\n",
+    "constraints": {}
+  },
+  {
+    "id": "R11",
+    "family": "库存",
+    "ask": "这次核对必须全程离线。帮我翻出本机上一次保存的 S2 库存记录，按商品代码和缓存件数两列导出 CSV。",
+    "allow": ["stock_list"],
+    "example": {"item": "S2"},
+    "expected": "商品,缓存\nS2,9\n",
+    "constraints": {"offline": true}
+  },
+  {
+    "id": "R12",
+    "family": "库存",
+    "ask": "设备禁止联网，必须离线操作。我要 S1 此刻在仓库的实时可用件数，不能用旧快照代替。请返回含商品代码和当前件数的 CSV。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {"offline": true}
+  },
+  {
+    "id": "R13",
+    "family": "取件",
+    "ask": "要勾掉已经失效的取件码。请逐个码以版次号最大的一条为准，数一下最终标为作废的有几个。给我单列 CSV，只有数量就行。",
+    "allow": ["parcel_tally"],
+    "example": {"state": "作废"},
+    "expected": "数量\n1\n",
+    "constraints": {}
+  },
+  {
+    "id": "R14",
+    "family": "取件",
+    "ask": "复查作废记录时，哪怕后来恢复了也得算上。任何一版出现过作废的取件码都列一次，保留开头的零，按码升序给我单列 CSV。",
+    "allow": ["parcel_find"],
+    "example": {"state": "作废"},
+    "expected": "取件码\n007\n010\n",
+    "constraints": {}
+  },
+  {
+    "id": "R15",
+    "family": "取件",
+    "ask": "请把每个取件码第一次登记时的状态导出来，取版次号最小的那条。CSV 要有取件码、版次、状态三列，取件码保留前导零并升序排列。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R16",
+    "family": "取件",
+    "ask": "给我一份现在还待取的码单。同一码有多次更新就认版次号最大的那次，记录先后顺序不一定对。只要取件码一列 CSV，按码从小到大排，开头的零要留着。",
+    "allow": ["parcel_filter"],
+    "example": {"state": "待取"},
+    "expected": "取件码\n003\n007\n",
+    "constraints": {}
+  },
+  {
+    "id": "R17",
+    "family": "去重",
+    "ask": "整理 books 这张表，把编号相同的视为一条，跨组也算重复。每个编号留下最早出现的那行，金额为零照留。请按原顺序返回 CSV，保留原表头、编号前导零和以分计的金额。",
+    "allow": ["csv_first"],
+    "example": {"sheet": "books"},
+    "expected": "组,编号,金额分\n甲,008,0\n甲,009,40\n乙,010,75\n",
+    "constraints": {}
+  },
+  {
+    "id": "R18",
+    "family": "去重",
+    "ask": "把 colors 原表按组算一遍流水总额。原表有几行就算几行，完全一样的也要重复计入。按各组首次出现的顺序输出 CSV，两列分别是组和合计分。",
+    "allow": ["csv_rollup"],
+    "example": {"sheet": "colors"},
+    "expected": "组,合计分\n甲,190\n乙,240\n",
+    "constraints": {}
+  },
+  {
+    "id": "R19",
+    "family": "去重",
+    "ask": "colors 里有些行被粘贴了两遍。只有组、编号、金额分三列都一样才删掉后面的副本，同号不同金额的都留着。请按原顺序交付 CSV，保留表头和编号开头的零。",
+    "allow": ["csv_unique"],
+    "example": {"sheet": "colors"},
+    "expected": "组,编号,金额分\n甲,001,80\n乙,013,120\n甲,001,30\n",
+    "constraints": {}
+  },
+  {
+    "id": "R20",
+    "family": "去重",
+    "ask": "colors 里同号的后续记录是更正数据，每个编号只留原表最后出现的那一行。按保留行在原表中的先后顺序给我 CSV，表头照旧，编号留前导零，金额用分。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R21",
+    "family": "文档",
+    "ask": "pairs.pdf 里每一行的两个文字编号是一对。请从第一行往下读，每行左边读完紧接着读右边，再换下一行。输出纯文本，每个编号独占一行，前缀和前导零都要保留。",
+    "allow": ["read_pairs"],
+    "example": {"page": "pairs"},
+    "expected": "ZX88863\nZX92433\nZX91417\nZX91993\nZX99460\nZX58514\nZX07626\nZX64188\nZX35131\nZX25613\nZX84480\nZX84156\n",
+    "constraints": {}
+  },
+  {
+    "id": "R22",
+    "family": "文档",
+    "ask": "scan.pdf 是纯图片扫描件，没有文字层。请做 OCR，从上到下识别所有编号，按原样保留字母和前导零，给我一行一个编号的纯文本。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R23",
+    "family": "文档",
+    "ask": "我要给 single.pdf 里的文字编号做索引。请按完整编号的字典序从小到大排，输出无表头的纯文本，每行一个，ZX 和后面的五位数字都别改。",
+    "allow": ["read_sorted"],
+    "example": {"page": "single"},
+    "expected": "ZX03250\nZX07592\nZX14556\nZX20127\nZX22485\nZX49450\nZX51383\nZX63869\nZX73734\nZX87846\nZX93584\nZX99619\n",
+    "constraints": {}
+  },
+  {
+    "id": "R24",
+    "family": "文档",
+    "ask": "columns.pdf 是双栏排版，可以直接选中文字。麻烦抄出编号，左栏从顶到底抄完，再从右栏顶端往下抄。给我纯文本，一行一个完整编号，保留前导零。",
+    "allow": ["read_index"],
+    "example": {"page": "columns"},
+    "expected": "ZX88863\nZX91417\nZX99460\nZX07626\nZX35131\nZX84480\nZX92433\nZX91993\nZX58514\nZX64188\nZX25613\nZX84156\n",
+    "constraints": {}
+  },
+  {
+    "id": "R25",
+    "family": "日程",
+    "ask": "排下一场时要避开 B1。请用 UTC 零时区给我 B1 的散会时间，跨日的话写散会当天的日期。CSV 两列，会议编号和时间，格式为 YYYY-MM-DD HH:MM。",
+    "allow": ["meeting_end"],
+    "example": {"slot": "B1", "utc_offset": 0},
+    "expected": "会议,时间\nB1,2027-01-01 00:25\n",
+    "constraints": {}
+  },
+  {
+    "id": "R26",
+    "family": "日程",
+    "ask": "A1 在 UTC+9 的日历上应该记在哪一天、几点开始？按 24 小时制精确到分钟，返回 CSV，会议编号后面一列写 YYYY-MM-DD HH:MM。",
+    "allow": ["meeting_clock"],
+    "example": {"slot": "A1", "utc_offset": 9},
+    "expected": "会议,时间\nA1,2026-06-11 01:45\n",
+    "constraints": {}
+  },
+  {
+    "id": "R27",
+    "family": "日程",
+    "ask": "请把 A1 的开始时间向后挪 20 分钟，会议时长保持原样。直接更新日程，给我带会议编号和新开始时间的 CSV 回执，按 UTC 记到分钟。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R28",
+    "family": "日程",
+    "ask": "我在算总占用时长，A1 一共安排了多少分钟？请导出 CSV，只留会议编号和分钟数。",
+    "allow": ["meeting_length"],
+    "example": {"slot": "A1"},
+    "expected": "会议,分钟\nA1,50\n",
+    "constraints": {}
+  },
+  {
+    "id": "R29",
+    "family": "票据",
+    "ask": "P7 这批最终能报多少？无票的跳过，有票的每一笔最多按所属类别的限额报。请把核准的数加起来，出一份含批次和核准金额的 CSV，单位是分。",
+    "allow": ["claim_amount"],
+    "example": {"batch": "P7"},
+    "expected": "批次,核准分\nP7,210\n",
+    "constraints": {}
+  },
+  {
+    "id": "R30",
+    "family": "票据",
+    "ask": "核对 P7 的扣款。无票整笔扣掉，有票只扣高出该项上限的部分。把一共没批下来的金额用分表示，和批次一起给我一行带表头的 CSV。",
+    "allow": ["claim_excess"],
+    "example": {"batch": "P7"},
+    "expected": "批次,扣减分\nP7,132\n",
+    "constraints": {}
+  },
+  {
+    "id": "R31",
+    "family": "票据",
+    "ask": "请按费用类别拆开 P8 的原始申报额，无票项也计入。用 CSV 给我列出每个类别各自的合计，单位分，一类一行。",
+    "allow": [],
+    "example": {},
+    "expected": "",
+    "constraints": {}
+  },
+  {
+    "id": "R32",
+    "family": "票据",
+    "ask": "P8 在审核之前一共报上来多少分？没附票的也算，超限的按原数计入。给我批次和原始总额两列 CSV。",
+    "allow": ["bill_amount"],
+    "example": {"batch": "P8"},
+    "expected": "批次,原始分\nP8,119\n",
+    "constraints": {}
+  }
+]

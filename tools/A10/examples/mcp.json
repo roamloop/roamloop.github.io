@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "serverInfo": {"version":"1.2.0"},
+  "result": {
+    "tools": [
+      {"name":"get_order_status","description":"Look up an order status by order ID.","annotations":{"readOnlyHint":true},"inputSchema":{"type":"object","properties":{"order_id":{"type":"string","minLength":1}},"required":["order_id"],"additionalProperties":false},"x-capability":{"offline":true,"cost":0}},
+      {"name":"update_order","description":"Change the status of an order.","annotations":{"readOnlyHint":false},"inputSchema":{"type":"object","properties":{"order_id":{"type":"string"},"status":{"type":"string","enum":["draft","sent"]}},"required":["order_id","status"]}},
+      {"name":"list_invoices","description":"List invoices for one customer.","annotations":{"readOnlyHint":true},"inputSchema":{"type":"object","properties":{"customer":{"type":"string"}},"required":["customer"]}}
+    ]
+  }
+}

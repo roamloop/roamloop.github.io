@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Pick up a conversation · Handoff brief</title>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="desk.css">
+<script src="core.js" defer></script><script src="demo.js" defer></script>
+<script src="local-model.js" defer></script><script src="en-ui.js" defer></script>
+<script src="en-desk.js" defer></script>
+<link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#work" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A17/index.html?lang=en">Move preferences →</a><a class="collection-jump" href="../../handoff.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#work">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#work" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A17/index.html">迁移工作习惯 →</a><a class="collection-jump" href="../../handoff.html#proof">实验依据</a><a class="collection-home" href="../../index.html#work">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#work" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A17/index.html?lang=en">Move preferences →</a><a class="collection-jump" href="../../handoff.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#work">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<a class="skip" href="#draft">Skip to the brief</a>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="currentColor"/><path d="M10 12h11l9 9-9 9H10l9-9z" fill="#9EE6CA"/><path d="M23 12l9 9-9 9h-5l9-9-9-9z" fill="#fff"/></svg>
+      Pick up a conversation
+    </div>
+    <span class="hint">Carry the latest instructions into a new chat</span>
+    <div class="tools">
+      <button class="flat" id="privacy">Privacy</button>
+      <button data-file="sourceFile">Open file</button>
+      <button class="primary" id="paste">Paste chat</button>
+    </div>
+  </div>
+</header>
+<input id="sourceFile" type="file" hidden accept=".json,.md,.txt,.markdown,text/plain,text/markdown,application/json">
+<main class="wrap">
+  <noscript>Enable JavaScript and reopen this page. It works offline.</noscript>
+  <div id="blank" class="panel stack" hidden>
+    <h1>Where should the next chat pick up?</h1>
+    <p>Paste a Chinese conversation or drop a text, Markdown or JSON file. Check which instructions still apply and prepare a brief of up to 600 characters.</p>
+    <div class="tools"><button data-open="importer" class="primary">Paste chat</button><button data-example="handbook">Try the exhibition guide</button><button data-example="branch">Try a branching chat</button></div>
+  </div>
+  <section id="workspace" hidden>
+    <div class="source line">
+      <div class="tools"><strong id="name"></strong><span id="count" class="muted"></span></div>
+      <div class="tools">
+        <button id="examples" class="flat">Examples</button>
+        <button id="branch"></button>
+      </div>
+    </div>
+    <p class="scope-note">Check changes requested in Chinese against the original chat.</p>
+    <div class="headline">
+      <div>
+        <p class="kicker">Next step</p>
+        <h1 id="next"></h1>
+        <p id="context"></p>
+      </div>
+      <button id="compare" hidden></button>
+    </div>
+    <div id="dispute" hidden></div>
+    <div class="columns">
+      <section class="paper" id="ledger">
+        <div class="pad edge">
+          <div class="line">
+            <h2 id="historyTitle">Messages</h2>
+            <button class="flat" id="find">Search</button>
+          </div>
+          <div id="filterbar" class="stack tight" hidden>
+            <label><span>Search this branch</span><input id="query" autocomplete="off" spellcheck="false" type="search" placeholder="Keyword or message number, e.g. #03"></label>
+            <p id="matches" class="small"></p>
+          </div>
+          <div class="tabs tools" aria-label="Filter the timeline">
+            <button id="latest" aria-pressed="true">Current</button>
+            <button id="past" aria-pressed="false">Past</button>
+            <button id="all" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div id="rows"></div>
+        <div class="pad line" id="pager" hidden><button id="back">Previous</button><span id="page"></span><button id="more">Next</button></div>
+      </section>
+      <section class="paper" id="editor">
+        <div class="pad stack">
+          <div class="line">
+            <h2><label for="draft">Handoff brief</label></h2>
+            <span id="counter" class="small"></span>
+          </div>
+          <textarea id="draft" rows="5" autocomplete="off" spellcheck="false" aria-describedby="counter"></textarea>
+          <div class="line controls">
+            <label class="check"><input type="checkbox" id="refs" checked>Show message IDs</label>
+            <button class="flat" id="reset" disabled>Reset draft</button>
+          </div>
+          <details id="appendix"><summary id="appendTitle">Add an appendix</summary>
+            <p>Copying includes only the brief. To add an appendix, mention <span lang="zh">附页</span> in the brief and save both as Markdown.</p>
+            <textarea id="extra" rows="5" aria-label="Appendix text" autocomplete="off" spellcheck="false"></textarea>
+          </details>
+          <details id="labels"><summary>How to read the Chinese labels</summary>
+  <p>The draft uses Chinese labels. Keep them if you plan to import the Markdown file into Carry work preferences.</p>
+  <dl>
+    <dt lang="zh">下一步</dt><dd>Next step</dd>
+    <dt lang="zh">限制</dt><dd>Constraint</dd>
+    <dt lang="zh">先确认，暂不执行</dt><dd>Wait for confirmation</dd>
+    <dt lang="zh">暂缓</dt><dd>On hold</dd>
+    <dt lang="zh">需核对</dt><dd>Verify the result</dd>
+    <dt lang="zh">已完成</dt><dd>Done</dd>
+    <dt lang="zh">附页</dt><dd>Appendix</dd>
+  </dl>
+  <p>Carry work preferences reads next steps and constraints from handoff.md or decisions.json. Use Markdown for edits made only to the brief. The import limit is 2 MiB.</p>
+</details>
+          <p role="status" id="draftHint" class="notice warn" hidden></p>
+        </div>
+        <div class="pad topedge stack tight" id="actions">
+          <div class="tools">
+            <button id="copy" class="primary">Copy brief</button>
+            <button id="md">Save Markdown</button>
+            <button id="json">Save progress</button>
+          </div>
+          <p class="small">Review the brief and appendix before sharing. Reopen decisions.json to resume editing.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+  <footer>
+    <span>Runs locally · No autosave · Drop a TXT, Markdown or JSON file</span>
+    <div class="tools"><button id="undo" class="flat" disabled>Undo last change</button><button id="clear" class="flat">Clear page</button></div>
+  </footer>
+</main>
+<div id="dropHint" hidden>Drop one conversation or a saved brief here</div>
+<dialog id="importer" aria-labelledby="impTitle">
+  <div class="stack">
+    <div class="line"><h2 id="impTitle">Import a conversation</h2><button data-close class="flat">Close</button></div>
+    <p>Use <b>User:</b> or <b>Assistant:</b> before each message. You can assign missing speakers later. The rules work best with Chinese instructions.</p>
+    <textarea aria-label="Conversation to import" placeholder="User: 全部改色。&#10;User: 仅改标题。&#10;User: 标题也恢复，只改字号。" id="input" rows="8" autocomplete="off" spellcheck="false"></textarea>
+    <p class="small">Use <b>User: [private]</b> or <b>Assistant: [private]</b> for each message to keep its wording out of generated exports. Check manual edits separately.</p>
+    <div role="alert" id="inputError" class="notice error" hidden></div>
+    <div class="actions"><button data-file="sourceFile">Choose file</button><button id="parse" class="primary">Create brief</button></div>
+  </div>
+</dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

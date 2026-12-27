@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>Pivot · Recalibrate a paper pointer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="en-measure.js"></script>
+  <script defer src="en-scene.js"></script>
+  <script defer src="en-report.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="en-view.js"></script>
+<link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#body" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../B01/en.html">Switch attachments →</a><a class="collection-jump" href="../../calibrate.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#body">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#body" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../B01/index.html">换个附件 →</a><a class="collection-jump" href="../../calibrate.html#proof">实验依据</a><a class="collection-home" href="../../index.html#body">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#body" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../B01/en.html">Switch attachments →</a><a class="collection-jump" href="../../calibrate.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#body">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" stroke="currentColor" fill="none" stroke-width="2.7" stroke-dasharray="75 32" transform="rotate(5 20 20)"/><path d="M14 23 33 3 24 28z" fill="#bb461f"/><circle cx="19" cy="25" r="4.5" fill="currentColor"/></svg>
+      Pivot
+    </div>
+    <div class="actions"><button id="reset">Reset demo</button><button id="paper">Download A4 template</button>
+      <button class="primary" id="import">Import</button></div>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1 id="title">Will the pointer still line up after remounting?</h1>
+    <p id="lead">Shift the mount to compare tip positions, or import photos of your paper dial for a local check.</p>
+  </section>
+  <noscript>Enable JavaScript to run this tool locally.</noscript>
+  <p id="error" role="alert" hidden></p>
+  <div class="layout" id="board">
+    <section class="viewer">
+      <div class="tools">
+        <strong id="source">Simulation</strong>
+        <div class="tabs" role="group" aria-label="Dial view">
+          <button id="compare" aria-pressed="true">Compare</button>
+          <button id="zeroMode" aria-pressed="false">Zero</button>
+          <button id="raw" aria-pressed="false">Source</button>
+        </div>
+      </div>
+      <canvas id="dial" width="900" height="720" role="img" aria-label="Tip positions on the zero image"></canvas>
+      <div id="legend">
+        <span><i class="dash"></i><span id="oldLabel">Original</span></span>
+        <span><i class="solid"></i><span id="newLabel">Corrected</span></span>
+        <span><i class="ring"></i><span id="goalLabel">Target</span></span>
+      </div>
+      <p class="note" id="quality"></p>
+      <button class="link" id="retry" hidden>Choose new photos</button>
+    </section>
+    <section class="panel">
+      <article aria-live="polite" aria-atomic="true" id="summary">
+        <h2 id="verdict"></h2>
+        <p id="next"></p>
+        <div class="pair">
+          <div class="old"><span id="oldCmd"></span><strong id="oldVal"></strong></div>
+          <div class="new"><span id="bestCmd"></span><strong id="bestVal"></strong></div>
+        </div>
+        <p id="basis" class="note"></p>
+      </article>
+      <div class="controls">
+        <div id="mountControl">
+          <label for="x">Horizontal shift <output id="xValue" for="x"></output></label>
+          <input type="range" min="-8" max="8" step="0.5" value="4" id="x">
+        </div>
+        <label for="target">Target mark <output id="targetValue" for="target"></output></label>
+        <input type="range" min="-95" max="95" step="1" id="target" value="15">
+        <div id="verifyGroup" hidden>
+          <label for="endpoint">Check a separate photo of the final position</label>
+          <span class="picker"><span aria-hidden="true">Choose photo</span><input id="endpoint" type="file" accept="image/png,image/jpeg"></span>
+          <p id="verification" aria-live="polite"></p>
+        </div>
+        <details id="advanced">
+          <summary>Mount, viewing angle and image quality</summary>
+          <label for="zero">Zero offset <output id="zeroValue" for="zero"></output></label>
+          <input id="zero" type="range" min="-12" max="12" step=".5" value="4">
+          <label for="tilt">Perspective <output id="tiltValue" for="tilt"></output></label>
+          <input id="tilt" type="range" min="-.14" max=".14" step=".01" value=".05">
+          <label for="noise">Colour noise <output id="noiseValue" for="noise"></output></label>
+          <input id="noise" type="range" min="0" max="30" step="1" value="5">
+          <label for="gain">Shaft motion</label>
+          <select id="gain"><option value="1">Same direction · 1:1</option><option value="-1">Reversed · Detect direction</option><option value="1.25">Geared · Estimate ratio</option></select>
+          <label for="fault">Image condition</label>
+          <select id="fault">
+            <option value="none">Complete dial</option><option value="cover">Hidden tip</option>
+            <option value="crop">Missing corner</option><option value="skew">Warped paper</option>
+            <option value="lift">Wrong pointer length</option><option value="collinear">Markers in a line</option>
+          </select>
+          <button id="retake" class="link">Restore full dial</button>
+        </details>
+        <div class="shortcuts" id="presets">
+          <button id="near">Shift 3 mm left</button><button id="far">Try an unreachable mark</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="angular" hidden>
+    <h2 id="bSummary"></h2>
+    <p id="bOutcome"></p>
+    <div id="probes"></div>
+    <p id="bDetail"></p>
+    <p class="note">This record contains simulated angles only. It has no pixel measurements, pivot displacement or tip error in millimetres.</p>
+  </section>
+  <section id="sweep">
+    <h2>Which original angles still work?</h2>
+    <p>Choose a mark to see the prediction. The tip is on target if it lands within 1.5 mm of the mark.</p>
+    <div id="ticks"></div>
+  </section>
+  <details id="evidence">
+    <summary>How the measurements work</summary>
+    <div id="details"></div>
+    <p>The four corner markers correct for perspective. The yellow dot checks the result independently. The red tip should be 50 mm from the blue pivot. Zero points up and angles increase clockwise.</p><p>Keep the pointer flat against the dial and inside the four corners. A single image can miss a raised or partly hidden pointer.</p>
+    <p>One photo gives the zero offset and assumes the shaft and pointer move together at a 1:1 ratio. With three photos, the readings at 0° and +30° give the direction and ratio. The −25° reading checks the fit.</p><p>The corrected angle brings the tip as close as possible to the mark. If the pivot shifts, the tip traces a different circle and may never reach the mark.</p><p>For a paper dial, print the A4 template in colour at 100% and check the 50 mm bar. The printed alignment guide is untested.</p>
+  </details>
+  <div class="exports">
+    <button class="primary" id="save">Export JSON</button>
+    <button id="png">Download zero image</button>
+    <button id="clear">Clear page</button>
+  </div>
+  <p class="note" id="privacy">All processing stays in memory. JSON exports omit photos. You can replay a demo report here. Keep your original photos or B01 file to repeat other checks.</p>
+</main>
+<footer class="wrap">Local single-axis simulation and measurement only. This page does not connect to hardware or change device settings.</footer>
+<dialog id="loader" aria-labelledby="loadTitle">
+  <div class="dialog-head"><h2 id="loadTitle">Import</h2><button id="close">Close</button></div>
+  <p>Use your own paper dial photos without identifying details, or a local simulation file. Replace the full set of photos if the mount changes.</p>
+  <label for="kind">Input</label>
+  <select id="kind">
+    <option value="single">1 photo · Same direction, 1:1</option>
+    <option value="triple">3 photos · Check motion</option>
+    <option value="record">JSON · B04 or B01 pointer</option>
+  </select>
+  <div id="images">
+    <p class="note">PNG or JPEG, up to 8 MB and 24 megapixels each. Show all four corners, the yellow dot, the blue pivot and the red tip. Keep the mount fixed.</p>
+    <label for="f0">Shaft at 0°</label><span class="picker"><span aria-hidden="true">Choose photo</span><bdi aria-hidden="true">No file selected</bdi><input id="f0" type="file" accept="image/png,image/jpeg"></span>
+    <div id="extra" hidden><p class="note">The two extra photos check the direction and motion ratio.</p>
+      <label for="f1">Shaft at +30°</label><span class="picker"><span aria-hidden="true">Choose photo</span><bdi aria-hidden="true">No file selected</bdi><input id="f1" type="file" accept="image/png,image/jpeg"></span>
+      <label for="f2">Shaft at −25°</label><span class="picker"><span aria-hidden="true">Choose photo</span><bdi aria-hidden="true">No file selected</bdi><input id="f2" type="file" accept="image/png,image/jpeg"></span>
+    </div>
+    <p class="note">To try one photo, choose “Download zero image” in the default demo, then select that PNG here.</p>
+  </div>
+  <div id="records" hidden>
+    <p class="note">Choose a B04 demo export or a B01 paper pointer simulation with a complete calibration. Limit 2 MB.</p>
+    <label for="json">Simulation file</label><span class="picker"><span aria-hidden="true">Choose JSON</span><bdi aria-hidden="true">No file selected</bdi><input id="json" type="file" accept="application/json,.json"></span>
+  </div>
+  <p role="alert" id="loadError" hidden></p>
+  <button id="load" class="primary">Measure locally</button>
+</dialog>
+</body>
+</html>

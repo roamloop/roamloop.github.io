@@ -1,0 +1,37 @@
+{
+  "slug": "carry",
+  "project": "A17",
+  "version": "0.9.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "evidence/paired.json",
+    "input": "latest",
+    "values": {
+      "history": [
+        48,
+        "0 / 6",
+        22
+      ],
+      "latest": [
+        48,
+        "0 / 6",
+        24
+      ],
+      "scoped": [
+        48,
+        "6 / 6",
+        48
+      ]
+    },
+    "expected": [
+      48,
+      "0 / 6",
+      24
+    ]
+  },
+  "limit": [
+    "核对的是程序按规则选出的条目。未实测换助手后的回答质量。",
+    "These are checks of a rule engine. They do not measure a new assistant’s answers."
+  ]
+}

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Delivery Ledger</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="brand.js"></script>
+    <script defer src="samples.js"></script>
+    <script defer src="en-ledger.js"></script>
+    <script defer src="en-app.js"></script>
+  <link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+  <body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../C01/en.html">Compare offers →</a><a class="collection-jump" href="../../expense.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../C01/index.html">比较补贴 →</a><a class="collection-jump" href="../../expense.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../C01/en.html">Compare offers →</a><a class="collection-jump" href="../../expense.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+    <a class="skip" href="#main">Skip to calculator</a>
+    <header class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="42" height="42" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#124a43" />
+          <path d="M10 10h19M10 17h12M10 24h5" stroke="white" stroke-width="3" />
+          <path d="m19 26 4 4 9-11" fill="none" stroke="#b0ed9d" stroke-width="3.5" />
+        </svg>
+        <div><b id="name">Delivery Ledger</b><span id="english">Offline cost calculator</span></div>
+      </div>
+      <div class="actions">
+        <button id="importOpen" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16V4m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
+          >Import <span>ledger</span>
+        </button>
+        <button id="export">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v12m-5-5 5 5 5-5M4 17v3h16v-3" /></svg
+          >Export <span>JSON</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div id="error" role="alert" hidden></div>
+      <div class="intro">
+        <div>
+          <h1>What did each delivery cost?</h1>
+          <p id="source"></p>
+        </div>
+        <div class="actions">
+          <label id="currLabel" hidden
+            >Currency
+            <select id="currency"></select></label
+          ><button id="reset" class="subtle">Reset example</button>
+        </div>
+      </div>
+      <section class="hero" aria-label="Delivery cost calculator">
+        <div class="figure">
+          <div class="overline">Cost per accepted delivery</div>
+          <div class="headline" aria-live="polite" id="headline"></div>
+          <div id="formula"></div>
+          <div id="breakdown"></div>
+        </div>
+        <div class="control">
+          <div class="controlTitle">
+            <label for="hourly">Your hourly rate</label><span id="unit"></span>
+          </div>
+          <div class="rate">
+            <input aria-describedby="unit labor" id="hourly" inputmode="decimal" autocomplete="off" placeholder="Unknown" /><span
+              >per hour</span
+            >
+          </div>
+          <input
+            id="rate"
+            aria-label="Adjust the hourly rate"
+            type="range"
+            min="0"
+            max="300"
+            step="5"
+            value="90"
+          />
+          <p id="labor"></p>
+          <div id="linkBudget">
+            <button class="line" id="jump">
+              Compare costs <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div id="warning" hidden></div>
+      <div class="stats" id="stats"></div>
+      <details id="options">
+        <summary>Acceptance rules, time limit and costs</summary>
+        <div class="formGrid">
+          <label
+            >Acceptance rule<select id="quality">
+              <option value="pass">Acceptance only</option>
+              <option value="review">Also require review</option>
+            </select></label
+          >
+          <label>Time limit (seconds)<input id="wait" inputmode="numeric" placeholder="No limit" /></label>
+          <label>Equipment per hour<input id="machine" inputmode="decimal" placeholder="Unknown" /></label>
+          <label
+            >Call fees on bill<input id="statement" inputmode="decimal" placeholder="Optional"
+          /></label>
+          <label id="assumption" hidden
+            >Labor minutes per missing entry<input id="assumed" inputmode="decimal" placeholder="Unknown"
+          /></label>
+        </div>
+        <p>
+          The time limit covers all attempts up to the first accepted result for each task. You can estimate the hourly equipment cost from power use and electricity prices. The ledger also needs equipment runtime. The bill check compares invoiced call fees only.
+        </p>
+      </details>
+      <nav aria-label="Ledger views">
+        <button class="tab" data-tab="timeline" aria-pressed="true">Attempts</button>
+        <button class="tab" data-tab="audit" aria-pressed="false">Bill check</button>
+        <button class="tab" data-tab="plan" aria-pressed="false">Budget replay</button>
+      </nav>
+      <section id="timeline">
+        <div class="panelhead">
+          <h2>Task history</h2>
+          <label
+            >Show<select id="filter">
+              <option value="all">All tasks</option>
+              <option value="extra">With retries</option>
+              <option value="lost">Undelivered</option>
+            </select></label
+          >
+        </div>
+        <div id="attempts"></div>
+        <button id="more" hidden>Show 30 more tasks</button>
+      </section>
+      <section id="audit" hidden>
+        <h2>Check charges and missing data</h2>
+        <div id="match"></div>
+      </section>
+      <section id="plan" hidden>
+        <div class="panelhead">
+          <h2>Three ways to run the same tasks</h2>
+          <button id="chooseQueue">Import queue</button>
+        </div>
+        <p id="queueLabel"></p>
+        <div class="budgetControls">
+          <label>Call budget<input id="budget" inputmode="decimal" autocomplete="off" /></label>
+          <input
+            id="budgetSlide"
+            aria-label="Adjust the call budget"
+            type="range"
+            min="0"
+            max="25"
+            step="0.5"
+          />
+        </div>
+        <div class="budgetControls">
+          <label>Hourly rate<input id="planRate" inputmode="decimal" placeholder="Unknown" /></label
+          ><input
+            id="planSlide"
+            aria-label="Adjust the hourly rate for the replay"
+            type="range"
+            min="0"
+            max="300"
+            step="5"
+          />
+        </div>
+        <div id="plans" aria-live="polite"></div>
+        <details>
+          <summary>Replay rules and CSV template</summary>
+          <p>
+            Replay follows the order in which tasks first appear. A call starts only if the remaining budget covers its cap. The third strategy starts with the lower-priced route and switches only after a failed attempt. Replay stops if the next cap is unaffordable or a charge exceeds its cap. Labor counts toward total cost. Only calls draw on the budget. Future results may differ.
+          </p>
+          <p>
+            Use one currency for the entire queue. Each task needs one <code>cheap</code> row and one <code>strong</code> row. Include a cap, acceptance result, call fee and duration in each. The comparison includes only strategies that finish the entire queue without stopping and meet the same acceptance rules.
+          </p>
+          <button id="queueTemplate">Download queue CSV</button>
+        </details>
+      </section>
+      <footer>
+        <span>Files stay in this tab. Export the ledger as JSON to reopen it later. Closing the tab clears the data.</span
+        ><button class="subtle" id="clear">Clear data</button>
+      </footer>
+    </main>
+    <dialog id="importDialog" aria-labelledby="dialogTitle">
+      <form method="dialog">
+        <div class="panelhead">
+          <h2 id="dialogTitle">Import ledger</h2>
+          <button aria-label="Close" class="close" value="cancel">×</button>
+        </div>
+      </form>
+      <p id="help"></p>
+      <label class="chooseFiles"><span id="chooseLabel">Choose files</span>
+      <input
+        id="files"
+        type="file"
+        multiple
+        accept=".json,.jsonl,.csv,.txt"
+        aria-labelledby="chooseLabel"
+      /></label>
+      <p id="selected" role="status"></p>
+      <details>
+        <summary>Or paste data</summary>
+        <textarea
+          id="paste"
+          spellcheck="false"
+          aria-label="Paste data"
+          placeholder="run_id,task_id,accepted,currency,amount"
+        ></textarea>
+      </details>
+      <div id="importError" hidden role="alert"></div>
+      <div class="actions">
+        <button id="load" class="primary">Import and calculate</button
+        ><button id="template">Download CSV template</button>
+      </div>
+      <p class="aux">
+        A successful import replaces the current ledger. If it fails, the ledger stays intact. Keep exports private. They include your IDs and amounts.
+      </p>
+    </dialog>
+    <noscript>Enable JavaScript to calculate costs locally.</noscript>
+  </body>
+</html>

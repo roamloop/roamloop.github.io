@@ -1,0 +1,89 @@
+
+body {font-family:system-ui,-apple-system,sans-serif}
+.brand {flex-wrap:nowrap}
+.brand svg, #open svg {flex-shrink:0}
+/* Keep the menu as tall as adjacent buttons with WebKit's native theme. */
+select#sample {
+  appearance:none;-webkit-appearance:none;min-height:44px;padding-right:32px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
+                   linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-repeat:no-repeat;
+  background-size:6px 6px;
+  background-position:right 15px center,right 9px center;
+}
+@media(forced-colors:active) {
+  select#sample {appearance:auto;-webkit-appearance:auto;background-image:none;padding-right:6px}
+}
+.intro {flex:1 1 28em}
+.intro p {max-width:78ch;text-wrap:pretty}
+h1,h2,summary,#verdict {text-wrap:balance}
+button,summary {overflow-wrap:normal}
+td button, #toolList summary {overflow-wrap:anywhere}
+#legend, #goal, #batchHint, #toolList, #detail, #hints {min-width:0}
+#answer,#pattern {font-family:ui-monospace,monospace}
+#split {max-width:12em}
+#ruleDialog,#editor {width:min(580px,94vw)}
+#ruleDialog label {line-height:1.4}
+#marking strong {overflow-wrap:anywhere}
+#batch:focus-visible, #insight:focus-visible {outline-color:var(--teal)}
+#batch, #insight {scroll-margin-block:12px}
+#insight .flex button {text-align:left}
+#page {white-space:nowrap}
+#toolList .note,#batch .note {font-size:15px}
+#scroll {max-height:228px}
+#stats>summary, #tools>summary {line-height:1.4}
+#reason {text-wrap:pretty}
+#events {padding-inline-start:1.8em}
+#events li {margin-block:.45em}
+#legend b {display:inline-block}
+@media(min-width:861px) and (max-width:1090px) {
+  .bar strong {flex-basis:100%}
+  .bar {justify-content:space-between;gap:0 6px}
+  .top {gap:10px}
+  .exports button {padding-inline:6px}
+}
+@media(max-width:860px) {
+  .brand {font-size:21px}
+  .top .flex {gap:6px}
+  .top {padding-block:8px}
+  #goBatch {margin-left:auto}
+  #quick {margin-right:6px}
+  .lead {line-height:1.35}
+  .well {max-height:70vh}
+}
+@media(max-width:600px) {
+  .top .flex {gap:4px}
+  #sample {min-width:0;flex:1 1 120px;padding-inline:7px}
+  #open {gap:5px;padding-inline:8px}
+  #clear {padding-inline:4px}
+  .bar strong {font-size:16px}
+  .goal span {flex-basis:9em}
+  #insight .flex {gap:0 6px}
+  #insight strong {line-height:1.4}
+  #insight span,#scope,.note {text-wrap:pretty}
+  #mark {width:100%}
+  #batch .flex {gap:8px}
+  #batch button {flex-grow:1}
+  #ruleDialog,#editor {padding:14px}
+  #ruleDialog p {margin-block:7px;line-height:1.45}
+  #ruleDialog label {margin-block:12px 6px}
+  #ruleDialog .flex,#editor .flex {gap:6px}
+  #ruleDialog button,#editor button {flex-grow:1;padding-inline:7px}
+  .exports {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #save {grid-column:1/-1}
+  #scroll {scrollbar-gutter:auto}
+  th:first-child {width:44px}
+}
+@media(max-width:370px) {
+  .brand {font-size:19px}
+  .brand svg {width:30px;height:30px}
+  #open svg {display:none}
+  #sample {flex-basis:120px}
+  #quick {flex:1 1 170px;justify-content:flex-start}
+  #insight button {padding-inline:6px}
+}
+@media(max-width:325px) {
+  .top .flex {display:grid;grid-template-columns:1fr 1fr}
+  #sample {grid-row:1;grid-column:1/-1;width:100%}
+  .modes button {flex-basis:100%}
+}

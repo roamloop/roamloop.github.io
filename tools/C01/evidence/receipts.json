@@ -1,0 +1,765 @@
+{
+  "blocked": {
+    "discount": {
+      "receipts": [],
+      "status": {
+        "at": 2000000000,
+        "available": 100,
+        "cap": 100,
+        "counts": {
+          "cancelled": 0,
+          "empty": 0,
+          "ended": 0,
+          "expired": 0,
+          "held": 0,
+          "ineligible": 0,
+          "settled": 0
+        },
+        "eligible": [
+          "J04",
+          "J07",
+          "J10",
+          "J14",
+          "J19"
+        ],
+        "events": [],
+        "expires": 2000003600,
+        "offer_id": "discount",
+        "sponsor": "B",
+        "terms": "One virtual point per purchase",
+        "unused": 100
+      }
+    },
+    "sponsored": {
+      "receipts": [
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J06",
+          "available": 99,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J06",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J06"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J06",
+          "available": 99,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J06",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J06"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J11",
+          "available": 98,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J11",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J11"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J11",
+          "available": 98,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J11",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J11"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J20",
+          "available": 97,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J20",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J20"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J20",
+          "available": 97,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J20",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J20"
+        }
+      ],
+      "status": {
+        "at": 2000000000,
+        "available": 97,
+        "cap": 100,
+        "counts": {
+          "cancelled": 0,
+          "empty": 0,
+          "ended": 0,
+          "expired": 0,
+          "held": 0,
+          "ineligible": 0,
+          "settled": 3
+        },
+        "eligible": [
+          "J06",
+          "J11",
+          "J20"
+        ],
+        "events": [
+          {
+            "attempt": "sponsored-J06",
+            "moment": 2000000000,
+            "seq": 1,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J06",
+            "moment": 2000000000,
+            "seq": 2,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J11",
+            "moment": 2000000000,
+            "seq": 3,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J11",
+            "moment": 2000000000,
+            "seq": 4,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J20",
+            "moment": 2000000000,
+            "seq": 5,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J20",
+            "moment": 2000000000,
+            "seq": 6,
+            "state": "settled"
+          }
+        ],
+        "expires": 2000003600,
+        "offer_id": "sponsored",
+        "sponsor": "B",
+        "terms": "One virtual point per sample",
+        "unused": 97
+      }
+    }
+  },
+  "paired": {
+    "discount": {
+      "receipts": [],
+      "status": {
+        "at": 2000000000,
+        "available": 100,
+        "cap": 100,
+        "counts": {
+          "cancelled": 0,
+          "empty": 0,
+          "ended": 0,
+          "expired": 0,
+          "held": 0,
+          "ineligible": 0,
+          "settled": 0
+        },
+        "eligible": [
+          "J01",
+          "J02",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J10",
+          "J11",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J16",
+          "J17",
+          "J18",
+          "J19",
+          "J20"
+        ],
+        "events": [],
+        "expires": 2000003600,
+        "offer_id": "discount",
+        "sponsor": "B",
+        "terms": "One virtual point per purchase",
+        "unused": 100
+      }
+    },
+    "sponsored": {
+      "receipts": [
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J01",
+          "available": 99,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J01",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J01"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J01",
+          "available": 99,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J01",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J01"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J02",
+          "available": 98,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J02",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J02"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J02",
+          "available": 98,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J02",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J02"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J05",
+          "available": 97,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J05",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J05"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J05",
+          "available": 97,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J05",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J05"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J06",
+          "available": 96,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J06",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J06"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J06",
+          "available": 96,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J06",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J06"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J08",
+          "available": 95,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J08",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J08"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J08",
+          "available": 95,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J08",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J08"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J10",
+          "available": 94,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J10",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J10"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J10",
+          "available": 94,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J10",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J10"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J11",
+          "available": 93,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J11",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J11"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J11",
+          "available": 93,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J11",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J11"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J12",
+          "available": 92,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J12",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J12"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J12",
+          "available": 92,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J12",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J12"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J14",
+          "available": 91,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J14",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J14"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J14",
+          "available": 91,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J14",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J14"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J15",
+          "available": 90,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J15",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J15"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J15",
+          "available": 90,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J15",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J15"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J16",
+          "available": 89,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J16",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J16"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J16",
+          "available": 89,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J16",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J16"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J17",
+          "available": 88,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J17",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J17"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J17",
+          "available": 88,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J17",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J17"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J19",
+          "available": 87,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J19",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J19"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J19",
+          "available": 87,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J19",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J19"
+        },
+        {
+          "action": "reserve",
+          "at": 2000000000,
+          "attempt": "sponsored-J20",
+          "available": 86,
+          "deadline": 2000000060,
+          "idempotency_key": "hold-sponsored-J20",
+          "offer_id": "sponsored",
+          "points": 0,
+          "state": "held",
+          "task": "J20"
+        },
+        {
+          "action": "settle",
+          "at": 2000000000,
+          "attempt": "sponsored-J20",
+          "available": 86,
+          "deadline": 2000000060,
+          "idempotency_key": "done-sponsored-J20",
+          "offer_id": "sponsored",
+          "points": 1,
+          "state": "settled",
+          "task": "J20"
+        }
+      ],
+      "status": {
+        "at": 2000000000,
+        "available": 86,
+        "cap": 100,
+        "counts": {
+          "cancelled": 0,
+          "empty": 0,
+          "ended": 0,
+          "expired": 0,
+          "held": 0,
+          "ineligible": 0,
+          "settled": 14
+        },
+        "eligible": [
+          "J01",
+          "J02",
+          "J05",
+          "J06",
+          "J08",
+          "J10",
+          "J11",
+          "J12",
+          "J14",
+          "J15",
+          "J16",
+          "J17",
+          "J19",
+          "J20"
+        ],
+        "events": [
+          {
+            "attempt": "sponsored-J01",
+            "moment": 2000000000,
+            "seq": 1,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J01",
+            "moment": 2000000000,
+            "seq": 2,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J02",
+            "moment": 2000000000,
+            "seq": 3,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J02",
+            "moment": 2000000000,
+            "seq": 4,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J05",
+            "moment": 2000000000,
+            "seq": 5,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J05",
+            "moment": 2000000000,
+            "seq": 6,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J06",
+            "moment": 2000000000,
+            "seq": 7,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J06",
+            "moment": 2000000000,
+            "seq": 8,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J08",
+            "moment": 2000000000,
+            "seq": 9,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J08",
+            "moment": 2000000000,
+            "seq": 10,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J10",
+            "moment": 2000000000,
+            "seq": 11,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J10",
+            "moment": 2000000000,
+            "seq": 12,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J11",
+            "moment": 2000000000,
+            "seq": 13,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J11",
+            "moment": 2000000000,
+            "seq": 14,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J12",
+            "moment": 2000000000,
+            "seq": 15,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J12",
+            "moment": 2000000000,
+            "seq": 16,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J14",
+            "moment": 2000000000,
+            "seq": 17,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J14",
+            "moment": 2000000000,
+            "seq": 18,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J15",
+            "moment": 2000000000,
+            "seq": 19,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J15",
+            "moment": 2000000000,
+            "seq": 20,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J16",
+            "moment": 2000000000,
+            "seq": 21,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J16",
+            "moment": 2000000000,
+            "seq": 22,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J17",
+            "moment": 2000000000,
+            "seq": 23,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J17",
+            "moment": 2000000000,
+            "seq": 24,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J19",
+            "moment": 2000000000,
+            "seq": 25,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J19",
+            "moment": 2000000000,
+            "seq": 26,
+            "state": "settled"
+          },
+          {
+            "attempt": "sponsored-J20",
+            "moment": 2000000000,
+            "seq": 27,
+            "state": "held"
+          },
+          {
+            "attempt": "sponsored-J20",
+            "moment": 2000000000,
+            "seq": 28,
+            "state": "settled"
+          }
+        ],
+        "expires": 2000003600,
+        "offer_id": "sponsored",
+        "sponsor": "B",
+        "terms": "One virtual point per sample",
+        "unused": 86
+      }
+    }
+  },
+  "payments": null,
+  "source": "simulation"
+}

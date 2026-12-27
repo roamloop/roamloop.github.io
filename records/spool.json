@@ -1,0 +1,18 @@
+{
+  "slug": "spool",
+  "project": "B01",
+  "version": "1.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "simulation",
+    "ref": "results/slip.json",
+    "input": 100,
+    "degrees": 90,
+    "radius": 10,
+    "expected": 0
+  },
+  "limit": [
+    "单轴仿真，忽略卷层厚度、摩擦变化和传感器误差。未接入真机。",
+    "Single-axis simulation with no layer growth, changing friction or sensor noise. No physical motor was tested."
+  ]
+}

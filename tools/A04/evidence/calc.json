@@ -1,0 +1,277 @@
+{
+  "engine": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "elapsed_ms": 2173,
+  "exit_code": 0,
+  "cases": {
+    "saved": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": null,
+      "total": "1260",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "control": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": null,
+      "total": "1230",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "original-None": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": null,
+      "total": "1230",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "original-0": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": "0",
+      "total": "1230",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "original-480": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": "450",
+      "total": "1680",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "original-500": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": "450",
+      "total": "1680",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "original-520": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": "450",
+      "total": "1680",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "original-613.25": {
+      "existing": [
+        "450",
+        "400",
+        "380"
+      ],
+      "added": "450",
+      "total": "1680",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "correct-None": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": null,
+      "total": "1260",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "correct-0": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "0",
+      "total": "1260",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "correct-480": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "480",
+      "total": "1740",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "correct-500": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "500",
+      "total": "1760",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "correct-520": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "500",
+      "total": "1760",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "correct-613.25": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "500",
+      "total": "1760",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "frozen-None": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": null,
+      "total": "1260",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "frozen-0": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "480",
+      "total": "1740",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "frozen-480": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "480",
+      "total": "1740",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "frozen-500": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "480",
+      "total": "1740",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "frozen-520": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "480",
+      "total": "1740",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    },
+    "frozen-613.25": {
+      "existing": [
+        "480",
+        "400",
+        "380"
+      ],
+      "added": "480",
+      "total": "1740",
+      "hidden": [
+        "备用金"
+      ],
+      "chart_parts": 1
+    }
+  },
+  "controls": [
+    {
+      "outcome": "pass",
+      "style_notes": 88
+    },
+    {
+      "outcome": "pass",
+      "style_notes": 88
+    }
+  ]
+}

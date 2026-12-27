@@ -1,0 +1,42 @@
+{
+  "slug": "sample",
+  "project": "A13",
+  "version": "1.0.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "evidence/scenarios.json",
+    "input": "33",
+    "values": {
+      "31": [
+        682,
+        692,
+        -10
+      ],
+      "32": [
+        704,
+        704,
+        0
+      ],
+      "33": [
+        726,
+        716,
+        10
+      ],
+      "100": [
+        2200,
+        1520,
+        680
+      ]
+    },
+    "expected": [
+      726,
+      716,
+      10
+    ]
+  },
+  "limit": [
+    "实际跑了 5 页。100 页是按单价推算，未发生付款。更换绘制顺序后，两张留出页仅一张读对。",
+    "Five pages were tested. The 100-page price is a projection. Only one of two holdouts passed after the drawing order changed."
+  ]
+}

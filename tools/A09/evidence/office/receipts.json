@@ -1,0 +1,234 @@
+[
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "ticket_check",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /ticket_check",
+      "catalog_id": "office:openapi:get_ticket_check_4c98080155010aa1",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": true,
+      "declared_response_schema": null
+    },
+    "observed": "工单,状态\nK17,待处理\n",
+    "expected": "工单,状态\nK17,待处理\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 92,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "ticket_preview",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /ticket_preview",
+      "catalog_id": "office:openapi:get_ticket_preview_8e8624e8e2d48299",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": true,
+      "declared_response_schema": null
+    },
+    "observed": "工单,预览\nK17,已关闭\n",
+    "expected": "工单,预览\nK17,已关闭\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 90,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "stock_list",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /stock_list",
+      "catalog_id": "office:openapi:get_stock_list_2e2947d23a924241",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": true,
+      "declared_response_schema": null
+    },
+    "observed": "商品,缓存\nS1,3\n",
+    "expected": "商品,缓存\nS1,3\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 88,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "stock_get",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /stock_get",
+      "catalog_id": "office:openapi:get_stock_get_6dc7e2063b4b34f7",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": false,
+      "declared_response_schema": null
+    },
+    "observed": "商品,当前\nS1,7\n",
+    "expected": "商品,当前\nS1,7\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 96,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "stock_gap",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /stock_gap",
+      "catalog_id": "office:openapi:get_stock_gap_6dd5d6063b575def",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": false,
+      "declared_response_schema": null
+    },
+    "observed": "商品,差额\nS2,-5\n",
+    "expected": "商品,差额\nS2,-5\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 91,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "claim_amount",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /claim_amount",
+      "catalog_id": "office:openapi:get_claim_amount_593504af9989df33",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": true,
+      "declared_response_schema": null
+    },
+    "observed": "批次,核准分\nP7,210\n",
+    "expected": "批次,核准分\nP7,210\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 89,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "bill_amount",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /bill_amount",
+      "catalog_id": "office:openapi:get_bill_amount_5f2087f14c3269e4",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": true,
+      "declared_response_schema": null
+    },
+    "observed": "批次,原始分\nP7,342\n",
+    "expected": "批次,原始分\nP7,342\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 88,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  },
+  {
+    "schema_version": "trial-record/1",
+    "project_id": "A09",
+    "case_id": "claim_excess",
+    "input_kind": "synthetic",
+    "evidence_kind": "local_tool",
+    "config": {
+      "version": "1.0.0",
+      "route": "GET /claim_excess",
+      "catalog_id": "office:openapi:get_claim_excess_5aa1d8199c9fe278",
+      "authorization": "fixture_only",
+      "live_grant": null,
+      "external_requests": 0,
+      "declared_offline": true,
+      "declared_response_schema": null
+    },
+    "observed": "批次,扣减分\nP8,24\n",
+    "expected": "批次,扣减分\nP8,24\n",
+    "outcome": "pass",
+    "cost": 0,
+    "elapsed_ms": 89,
+    "limitations": [
+      "Only local fixture output. No upstream schema or permission check."
+    ],
+    "evidence": [
+      "office/requests.json",
+      "office/catalog.json"
+    ]
+  }
+]

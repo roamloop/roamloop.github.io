@@ -1,0 +1,3 @@
+run_id,task_id,accepted,currency,amount,cap,basis,human_minutes,machine_ms,duration_ms
+one,报告甲,true,CNY,,2.50,unknown,1,0,2200
+two,报告乙,false,CNY,1.20,1,invoice,0,0,1100

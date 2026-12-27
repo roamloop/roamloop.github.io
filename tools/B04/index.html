@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>针位 · 纸指针重装校准</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="measure.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="report.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="view.js"></script>
+<link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="实验目录" lang="zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#body" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../B01/index.html">换个附件 →</a><a class="collection-jump" href="../../calibrate.html#proof">实验依据</a><a class="collection-home" href="../../index.html#body">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#body" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../B01/index.html">换个附件 →</a><a class="collection-jump" href="../../calibrate.html#proof">实验依据</a><a class="collection-home" href="../../index.html#body">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#body" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../B01/en.html">Switch attachments →</a><a class="collection-jump" href="../../calibrate.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#body">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header>
+  <nav class="wrap">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" stroke="currentColor" fill="none" stroke-width="2.7" stroke-dasharray="75 32" transform="rotate(5 20 20)"/><path d="M14 23 33 3 24 28z" fill="#bb461f"/><circle cx="19" cy="25" r="4.5" fill="currentColor"/></svg>
+      针位
+    </div>
+    <div class="actions"><button id="reset">恢复示例</button><button id="paper">下载纸样</button>
+      <button class="primary" id="import">导入测量</button></div>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1 id="title">重装后，指针还能对准吗？</h1>
+    <p id="lead">拖动支架，比较同一刻度的两次落点。也可以导入纸样照片，在本机测量。</p>
+  </section>
+  <noscript>请允许此本地文件运行 JavaScript，或使用命令行。</noscript>
+  <p id="error" role="alert" hidden></p>
+  <div class="layout" id="board">
+    <section class="viewer">
+      <div class="tools">
+        <strong id="source">合成图像</strong>
+        <div class="tabs" role="group" aria-label="图层">
+          <button id="compare" aria-pressed="true">落点</button>
+          <button id="zeroMode" aria-pressed="false">零位</button>
+          <button id="raw" aria-pressed="false">原图</button>
+        </div>
+      </div>
+      <canvas id="dial" width="900" height="720" role="img" aria-label="零位图片和落点对照"></canvas>
+      <div id="legend">
+        <span><i class="dash"></i><span id="oldLabel">旧指令</span></span>
+        <span><i class="solid"></i><span id="newLabel">修正后</span></span>
+        <span><i class="ring"></i><span id="goalLabel">目标</span></span>
+      </div>
+      <p class="note" id="quality"></p>
+      <button class="link" id="retry" hidden>重新选图</button>
+    </section>
+    <section class="panel">
+      <article aria-live="polite" aria-atomic="true" id="summary">
+        <h2 id="verdict"></h2>
+        <p id="next"></p>
+        <div class="pair">
+          <div class="old"><span id="oldCmd"></span><strong id="oldVal"></strong></div>
+          <div class="new"><span id="bestCmd"></span><strong id="bestVal"></strong></div>
+        </div>
+        <p id="basis" class="note"></p>
+      </article>
+      <div class="controls">
+        <div id="mountControl">
+          <label for="x">支架左右平移 <output id="xValue" for="x"></output></label>
+          <input type="range" min="-8" max="8" step="0.5" value="4" id="x">
+        </div>
+        <label for="target">目标刻度 <output id="targetValue" for="target"></output></label>
+        <input type="range" min="-95" max="95" step="1" id="target" value="15">
+        <div id="verifyGroup" hidden>
+          <label for="endpoint">另选一张终点图复核</label>
+          <input id="endpoint" type="file" accept="image/png,image/jpeg">
+          <p id="verification" aria-live="polite"></p>
+        </div>
+        <details id="advanced">
+          <summary>重装角度、视角和遮挡</summary>
+          <label for="zero">零位偏转 <output id="zeroValue" for="zero"></output></label>
+          <input id="zero" type="range" min="-12" max="12" step=".5" value="4">
+          <label for="tilt">透视强度 <output id="tiltValue" for="tilt"></output></label>
+          <input id="tilt" type="range" min="-.14" max=".14" step=".01" value=".05">
+          <label for="noise">色彩噪声 <output id="noiseValue" for="noise"></output></label>
+          <input id="noise" type="range" min="0" max="30" step="1" value="5">
+          <label for="gain">传动方式</label>
+          <select id="gain"><option value="1">已知同向 · 1∶1</option><option value="-1">反装 · 自动测方向</option><option value="1.25">变速 · 自动测比例</option></select>
+          <label for="fault">拍摄情况</label>
+          <select id="fault">
+            <option value="none">标尺完整</option><option value="cover">针尖遮挡</option>
+            <option value="crop">四角不全</option><option value="skew">纸面变形</option>
+            <option value="lift">针长异常</option><option value="collinear">标记共线</option>
+          </select>
+          <button id="retake" class="link">恢复完整标尺</button>
+        </details>
+        <div class="shortcuts" id="presets">
+          <button id="near">试试左移 3 mm</button><button id="far">试试够不到的刻度</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="angular" hidden>
+    <h2 id="bSummary"></h2>
+    <p id="bOutcome"></p>
+    <div id="probes"></div>
+    <p id="bDetail"></p>
+    <p class="note">此记录只有仿真角度。未测量像素、轴心位移或针尖的毫米误差。</p>
+  </section>
+  <section id="sweep">
+    <h2>哪些旧指令还能用？</h2>
+    <p>选择刻度查看预测。针尖离目标不超过 1.5 mm 就算对准。</p>
+    <div id="ticks"></div>
+  </section>
+  <details id="evidence">
+    <summary>查看像素测量和计算依据</summary>
+    <div id="details"></div>
+    <p>四角用于校正透视，黄色点单独校验。中心到红色针尖应为 50 mm。向上为 0°，顺时针为正。四角内、针和刻度共面时才适用，单张图无法排除所有离面或遮挡。</p>
+    <p>单点只测零偏。三点模式用 0° 和 +30° 估计方向、比例，再用 −25° 独立复核。校正角取能让针尖最靠近目标的方向。轴心有偏移时，转动无法补回全部距离。</p>
+  </details>
+  <div class="exports">
+    <button class="primary" id="save">导出结果 JSON</button>
+    <button id="png">下载零位原图</button>
+    <button id="clear">清空本页</button>
+  </div>
+  <p class="note" id="privacy">仅在内存计算。导出不含照片。仿真报告可以重新导入，图像测量请保留原图。</p>
+</main>
+<footer class="wrap">本地单轴仿真与读数复核 · 不连接设备 · 不写入校准值</footer>
+<dialog id="loader" aria-labelledby="loadTitle">
+  <div class="dialog-head"><h2 id="loadTitle">导入测量</h2><button id="close">关闭</button></div>
+  <p>只选自制、无身份信息的纸样图片，或本地仿真记录。换过支架后请重新选全组图片。</p>
+  <label for="kind">测量方式</label>
+  <select id="kind">
+    <option value="single">一张零位图 · 已知同向 1∶1</option>
+    <option value="triple">三张图 · 检查方向和比例</option>
+    <option value="record">仿真 JSON · 本页或 B01 纸指针</option>
+  </select>
+  <div id="images">
+    <p class="note">PNG / JPEG，每张不超过 8 MB。请拍全四角和黄色点，保留蓝色轴心与红色针尖。只用一套安装。</p>
+    <label for="f0">轴位 0°</label><input id="f0" type="file" accept="image/png,image/jpeg">
+    <div id="extra" hidden>
+      <label for="f1">轴位 +30°</label><input id="f1" type="file" accept="image/png,image/jpeg">
+      <label for="f2">轴位 −25°</label><input id="f2" type="file" accept="image/png,image/jpeg">
+    </div>
+    <p class="note">可从 examples/frames 依次选择 zero、probe、verify。</p>
+  </div>
+  <div id="records" hidden>
+    <p class="note">请选择已导出的仿真结果或 examples/b01.json。文件上限 2 MB。</p>
+    <label for="json">记录文件</label><input id="json" type="file" accept="application/json,.json">
+  </div>
+  <p role="alert" id="loadError" hidden></p>
+  <button id="load" class="primary">在本机测量</button>
+</dialog>
+</body>
+</html>

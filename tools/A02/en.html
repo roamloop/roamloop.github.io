@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Does the new model still need this skill?</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script><script src="cohort.js" defer></script>
+<script src="cross.js" defer></script><script src="en-board.js" defer></script>
+<link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#work" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A05/en.html">Cost a delivery →</a><a class="collection-jump" href="../../quotes.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#work">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#work" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A05/index.html">算交付成本 →</a><a class="collection-jump" href="../../quotes.html#proof">实验依据</a><a class="collection-home" href="../../index.html#work">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#work" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A05/en.html">Cost a delivery →</a><a class="collection-jump" href="../../quotes.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#work">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header><div class="width nav">
+ <a class="logo" href="#top"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><g fill="white"><rect x="7" y="7" width="7" height="7"/><rect x="7" y="18" width="7" height="7"/><path d="M18 10h7v4h-7zM18 18h7v7h-7z"/></g></svg>Model upgrade review</a>
+ <nav><button type="button" id="use" class="soft">Test your skill</button><button type="button" id="load">Open report</button><input type="file" hidden id="upload" accept=".json,application/json"></nav>
+</div></header>
+<main class="width" id="top">
+ <p class="error" role="alert" id="error" hidden></p>
+ <div class="subline"><span id="source"></span><button id="restore" class="text" hidden>Back to examples</button></div>
+ <h1 id="headline">Does the new model still need this skill?</h1>
+ <p class="intro" id="lede"></p>
+ <button type="button" id="finding" class="text">Direct answers got 3/36 right and SQL got 5/36. What if prices change?&nbsp;→</button>
+ <div class="controls"><div id="conditions" class="switch" aria-label="Choose a comparison"></div><select id="subset" aria-label="Task set"><option value="main">Main set</option><option value="holdout">Holdout set</option></select></div>
+ <section id="trend" hidden aria-labelledby="curveTitle">
+  <div class="between curve-tools"><h2 id="curveTitle"></h2><div class="curve-options"><select id="metric"></select><select id="cohort"></select></div></div>
+  <div id="plot" aria-hidden="true"></div><div id="points"></div><p id="plotNote" class="note"></p>
+ </section>
+ <section class="comparison" aria-label="Results by condition">
+  <div id="bars"></div>
+  <aside id="explain"></aside>
+ </section>
+ <div id="gains" hidden></div>
+ <p id="detailLine"></p>
+ <details id="coverage" hidden><summary></summary><div class="content"></div></details>
+ <section class="task" aria-labelledby="tasktitle">
+  <div class="between"><h2 id="tasktitle">Inspect a task</h2><div class="taskselect"><button id="previous" class="plain" aria-label="Previous task">←</button><select aria-label="Choose a task" id="task"></select><button id="next" class="plain" aria-label="Next task">→</button></div></div>
+  <div id="misses" hidden></div>
+  <div class="split">
+    <div class="paper"><h3 id="caseTitle"></h3><p id="ask"></p><details id="original"><summary>Original prompt in Chinese</summary>
+     <p id="prompt" lang="zh-CN"></p></details><div id="table" tabindex="0" aria-label="Input table"></div><div id="truth"></div></div>
+    <div class="receipt"><div class="between"><h3>Model responses</h3><select id="version" aria-label="Model version"></select></div>
+    <div id="out"></div><div id="seeds" class="switch" aria-label="Choose a run"></div></div>
+  </div>
+  <p class="note" id="caseNote"></p>
+ </section>
+ <details id="mask"><summary>Do queries improve if the model sees only column names and types?</summary><div class="content" id="maskview"></div></details>
+ <details id="resources"><summary>Tokens, time and cost</summary><div class="content scroll" id="fees" tabindex="0" aria-label="Resource use by condition"></div></details>
+ <details id="method"><summary>Instructions, models and scoring</summary><div class="content" id="design"></div></details>
+ <details id="runner"><summary>Test a skill on your own tasks</summary>
+  <div class="content"><p>Choose files to check their format, count runs and prepare commands. Files stay on this device. The page never runs a model. Download the <a href="guide.en.html">code and data</a>, unzip the archive and open <code>projects/A02</code> in a terminal.</p>
+   <label>Tasks (JSON)<span class="picker"><span aria-hidden="true">Choose tasks</span><input type="file" id="tasks" aria-label="Choose tasks (JSON)" accept=".json" aria-describedby="tasksName"></span><span class="filename" id="tasksName" aria-live="polite">No file selected</span></label>
+   <label>Skill instructions (Markdown)<span class="picker"><span aria-hidden="true">Choose guide</span><input type="file" id="skill" aria-label="Choose guide (Markdown)" accept=".md,.txt" aria-describedby="skillName"></span><span class="filename" id="skillName" aria-live="polite">No file selected</span></label>
+   <label>Model versions <select id="snapshots"><option value="2">Two versions</option><option value="1">One version</option></select></label>
+   <label>Run mode <select id="route"><option value="local">Local weights (MLX)</option><option value="compatible">Compatible API · estimate only</option></select></label>
+   <p class="intro" id="estimate"></p><pre id="command"></pre><button id="copy">Copy commands</button>
+   <p>For custom inputs, save a copy of the tasks as <code>cases.json</code> and the instructions as <code>guide.md</code>. For local runs, install MLX and MLX LM, supply your own weights and replace the model paths. Use fresh output files. Open the <code>report.json</code> from <code>score</code> here to review the responses. The API estimate sends no requests.</p>
+  </div>
+ </details>
+ <div class="footer"><button id="download" class="soft">Export this set</button><a href="guide.en.html">Replay guide and source code</a></div>
+ <p id="brand"></p>
+ <p id="notice" role="status"></p>
+</main></body></html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The style hash permits only the empty body {} rule WebKit adds during capture. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'sha256-YjaKGiklmzC6wjXA513HAMmzus8VE61XCOT+SmwNZWA='; connect-src 'none'; img-src data: blob:; worker-src blob:; font-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Try a few pages · PDF batch trial</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="../../pdf/viewer.js"></script>
+<script defer src="vendor/order.js"></script>
+<script defer src="trial.js"></script>
+<script defer src="samples.js"></script>
+<script defer src="en-app.js"></script>
+<link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../C01/en.html">Who pays? →</a><a class="collection-jump" href="../../sample.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../C01/index.html">谁来付试用费 →</a><a class="collection-jump" href="../../sample.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../C01/en.html">Who pays? →</a><a class="collection-jump" href="../../sample.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#143e34" d="M0 0h28v32H0z"/><path fill="#e1eee8" stroke="#143e34" stroke-width="2" d="M9 6h28v31H9z"/><path fill="none" stroke="#143e34" stroke-width="3" d="M15 14h16M15 20h16M15 26h8"/></svg><strong id="brand"></strong></div>
+<nav><button class="plain" id="reopen">Open report or settings</button><button class="plain" id="reset">Clear</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>Is a PDF trial worth it?</h1>
+<p>Check ID order and estimate costs. PDFs stay on this device.</p></div>
+<div class="actions">
+<select aria-label="Choose a sample PDF" id="sample">
+<option value="steady">Sample · One and two columns</option>
+<option value="changed">Sample · Last page changes</option>
+<option value="mixed">Sample · Includes a scan</option>
+<option value="many">Sample · Shuffled columns</option>
+<option value="" disabled>Your PDFs</option>
+</select>
+<button id="load">Choose PDFs</button><input hidden type="file" id="pdf" multiple accept=".pdf,application/pdf">
+<input hidden type="file" id="resume" accept=".json,application/json">
+<button class="plain" id="settingsBtn" aria-controls="settings">Prices and checks</button>
+</div>
+<div class="notice" id="error" tabindex="-1" role="alert" hidden></div>
+<div class="busy" id="busy" role="status"><span id="progress">Reading the sample PDF…</span><button id="cancel">Cancel</button></div>
+<div id="empty" hidden>Choose a sample or open PDFs on this device. Pages are numbered across files in the order shown.</div>
+<details id="settings" hidden>
+<summary>Close prices and checks</summary>
+<p class="hint">Use PDFs with horizontal text in one or two columns. Scans need OCR first. Choose up to 40 files, 32 MiB and 200 pages in total.</p>
+<div class="fields">
+<label class="two">ID pattern<input id="pattern" aria-describedby="pattern-help" type="text" maxlength="160" spellcheck="false"></label>
+<label>Minimum pass rate (%)<input type="number" id="floor" min="1" max="100" required></label>
+<label>Time limit (seconds)<input type="number" id="deadline" step=".001" min=".001" max="86400" required></label>
+</div>
+<p class="hint" id="pattern-help">The default pattern matches ZX and five digits, or one of the Chinese prefixes <span lang="zh">甲乙丙丁</span> and one to five digits. Changing it rereads the PDFs. Limits are 500 IDs per page, 128 characters per ID and 20,000 IDs in total.</p>
+<label>Expected IDs in order, one line per page. Separate IDs with spaces and keep duplicates. Use a single hyphen (-) for a page without an answer.
+<textarea id="answers" rows="3" spellcheck="false" placeholder="ZX10001 ZX10002&#10;ZX20001 ZX20002"></textarea></label>
+<div class="fields">
+<label class="two">ID count for pages without answers (optional)<input id="count" type="number" min="1" max="500" placeholder="e.g. 12, checks count only"></label>
+<label class="two">Template groups, one label per page (optional)<input id="groups" type="text" placeholder="e.g. A B B C D"></label>
+</div>
+<p class="hint" id="fileMap"></p>
+<p>A count alone cannot verify order. Pages with neither an answer nor a count get a preview only. Use the same label to group pages with a shared template. Each layout needs a separate group for validation. Reusing a sample counts as a rerun.</p>
+<div class="checkline"><input type="checkbox" id="quoted"><label for="quoted">Use simulated prices in Chinese fen per page per attempt (100 fen = 1 yuan)</label></div>
+<div class="fields" id="quotes"></div>
+<div class="fields">
+<label>Retry allowance (%)<input id="retry" type="number" min="0" max="100" required></label>
+<label class="priced">Switching fee (fen)<input id="fee" type="number" min="0" max="100000000" required></label>
+<label class="priced">Batch budget (CNY)<input id="budget" type="number" min="0" max="1000000" step=".01" required></label>
+<label class="priced">Apply credits to<select id="beneficiary"><option value="native">PDF order</option><option value="rows">Row order</option><option value="columns">Column order</option></select></label>
+<label class="priced">Free attempts<input id="credit" type="number" min="0" max="99999" required></label>
+<label class="priced two">Credits valid through (local date)<input id="expires" type="date"></label>
+</div>
+<button id="apply" class="primary">Apply and recalculate</button>
+</details>
+<section id="workspace" hidden>
+<div class="spread">
+<div class="sheet">
+<div class="title"><h2 id="source">Sample</h2><span id="badge"></span></div>
+<p id="contract"></p>
+<div id="map"></div>
+<p id="warn"></p>
+<div id="decision" role="status"></div>
+<button id="run" class="primary"></button>
+
+</div>
+<div class="bill">
+<div class="title"><h2>Batch estimate</h2><span id="basis"></span></div>
+<div class="range"><label for="amount">Planned pages</label><input id="amount" type="number" min="1" max="5000" required aria-describedby="volumeNote"></div>
+<input aria-label="Adjust total pages" type="range" min="1" max="300" id="slider" value="100">
+<p class="hint" id="volumeNote"></p>
+<div id="plans"></div>
+<p id="cross"></p>
+<details><summary>How the trial works</summary>
+<p>PDF order follows the text stored in the file. Row order reads across each line. Column order reads down the left column before the right.</p>
+<p>The trial tests one page per layout. Locking a method checks it on reserved pages (holdouts). Pages from a related template still count in the sample score. They cannot serve as independent checks.</p><div id="math"></div></details>
+</div>
+</div>
+<section id="evidence" hidden>
+<div class="title"><h2>Compare by page</h2><select aria-label="Choose a tested page" id="inspect"></select></div>
+<div id="proof"></div>
+<div id="comparison"></div>
+<details><summary>Show all IDs on this page</summary><div id="sequences"></div></details>
+</section>
+<section id="receipt" hidden>
+<h2 id="result" tabindex="-1"></h2>
+<p id="held"></p>
+<div id="scores"></div>
+<p id="actual"></p>
+<div class="actions">
+<button id="export" class="primary">Download report</button>
+<button id="delivery">Download IDs</button>
+<button id="recipe">Download settings</button>
+</div>
+<p id="cmdHint"></p>
+<details><summary>Run again with the separate source package</summary><p>From the source folder, use the following command with your own PDF and answer file.</p><code id="cmd"></code></details>
+<p class="hint">The report and ID files contain data from your PDFs. Clear removes data from this page. Delete downloaded files separately.</p>
+</section>
+</section>
+<noscript>Enable JavaScript in a modern browser and reopen this page.</noscript>
+</main>
+</body></html>

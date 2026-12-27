@@ -1,0 +1,1 @@
+{"schema_version":1,"project_id":"B05","events":[{"id":"000000000000000000000001","kind":"simulated","stage":"entry","outcome":"abandoned","case_id":"export-A"},{"id":"000000000000000000000002","kind":"simulated","stage":"format","outcome":"completed","case_id":"export-B"}],"withdrawn":[]}

@@ -1,0 +1,16 @@
+{
+  "openapi": "3.1.1",
+  "info":{"title":"Warehouse","version":"2.1.0"},
+  "servers":[{"url":"https://warehouse.example.invalid"}],
+  "paths": {
+    "/stock/{sku}": {
+      "parameters":[{"$ref":"#/components/parameters/sku"}],
+      "get":{"operationId":"getStock","summary":"Get product stock by SKU.","responses":{"200":{"description":"OK"}}},
+      "patch":{"operationId":"updateStock","summary":"Update product inventory.","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Update"}}}},"responses":{"204":{"description":"Saved"}}}
+    }
+  },
+  "components":{
+    "parameters":{"sku":{"name":"sku","in":"path","required":true,"schema":{"type":"string","minLength":1}}},
+    "schemas":{"Update":{"type":"object","properties":{"amount":{"type":"integer","minimum":0}},"required":["amount"]}}
+  }
+}

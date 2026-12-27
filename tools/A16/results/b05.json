@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "project_id": "A16",
+  "evidence_kind": "simulation",
+  "task_id": "export",
+  "version": 1,
+  "sessions": [
+    {
+      "session_id": "export-v1-s1",
+      "group": "A",
+      "first_use": true,
+      "at_min": 2,
+      "first_obstacle": null,
+      "completed": true,
+      "choice": "A",
+      "evidence_kind": "simulation"
+    },
+    {
+      "session_id": "export-v1-s2",
+      "group": "B",
+      "first_use": true,
+      "at_min": 7,
+      "first_obstacle": "entry",
+      "completed": false,
+      "choice": "B",
+      "evidence_kind": "simulation"
+    }
+  ]
+}

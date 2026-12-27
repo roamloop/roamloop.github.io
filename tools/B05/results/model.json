@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "project_id": "B05",
+  "case_id": "first-use-predictions",
+  "input_kind": "synthetic_screen_text",
+  "evidence_kind": "local_weights",
+  "config": {
+    "model_requested": "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "model_returned": null,
+    "runtime": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "tokenizers": "0.23.3",
+      "transformers": "5.27.1"
+    },
+    "settings": {
+      "limit": 128,
+      "seed": 26,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "weights_sha256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f"
+  },
+  "observed": [
+    {
+      "label": "A",
+      "elapsed_ms": 678,
+      "response": "{\"first_action\": \"export\", \"first_obstacle\": \"none\"}",
+      "input_tokens": 203,
+      "output_tokens": 16,
+      "started_at": "2026-12-26T08:41:47.457+00:00",
+      "job_hash": "4559ad8ca5c3e9c5aa8877ff38b706e2c223d43b3595b4e4ba5ab33ac2978c19",
+      "status": "ok"
+    },
+    {
+      "label": "B",
+      "elapsed_ms": 578,
+      "response": "{\"first_action\": \"detail\", \"first_obstacle\": \"entry\"}",
+      "input_tokens": 191,
+      "output_tokens": 16,
+      "started_at": "2026-12-26T08:41:49.425+00:00",
+      "job_hash": "e5264019e0de9e00cfa5bd2de2aef76201663b35065c126af4cb221e1a2b00dd",
+      "status": "ok"
+    }
+  ],
+  "expected": {
+    "buttons": {
+      "A": [
+        "export",
+        "detail",
+        "more"
+      ],
+      "B": [
+        "detail",
+        "more"
+      ]
+    },
+    "stages": [
+      "entry",
+      "format",
+      "save",
+      "none"
+    ]
+  },
+  "outcome": "ok",
+  "elapsed_ms": 1256,
+  "cost": {
+    "external_paid": 0,
+    "hardware_cost": null
+  },
+  "limitations": [
+    "Text-only initial state, one prediction per arm, no participant responses, no image or interaction."
+  ],
+  "evidence_paths": [
+    "examples/screen.json",
+    "examples/prediction.json"
+  ]
+}

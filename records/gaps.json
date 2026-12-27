@@ -1,0 +1,37 @@
+{
+  "slug": "gaps",
+  "project": "A22",
+  "version": "1.0.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "evidence/results.json",
+    "input": "shift",
+    "values": {
+      "shift": [
+        3,
+        "3 / 6",
+        0
+      ],
+      "quote": [
+        4,
+        "5 / 12",
+        1
+      ],
+      "offline": [
+        8,
+        "1 / 16",
+        0
+      ]
+    },
+    "expected": [
+      3,
+      "3 / 6",
+      0
+    ]
+  },
+  "limit": [
+    "这些是可复现的软件问题。真实请求另列，测试失败次数不计作人数。",
+    "These are reproducible tests. Requests from people have their own list."
+  ]
+}

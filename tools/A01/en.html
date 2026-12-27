@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file: blob:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; img-src data: blob:; worker-src blob:; font-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>PDF reading order</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../pdf/viewer.js"></script>
+    <script defer src="vendor/examples.js"></script>
+    <script defer src="vendor/toolResults.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="en-app.js"></script>
+  <link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+  <body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A13/en.html">Pilot a batch →</a><a class="collection-jump" href="../../columns.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A13/index.html">先试几页 →</a><a class="collection-jump" href="../../columns.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A13/en.html">Pilot a batch →</a><a class="collection-jump" href="../../columns.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#105949" />
+            <path
+              fill="none"
+              stroke="#fff"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              d="M9 10h6M9 17h6M21 19h6M21 26h6"
+            />
+            <circle cx="24" cy="10" r="3" fill="#FBC98E" /></svg
+          >PDF reading order
+        </div>
+        <span class="privacy">Runs locally</span>
+        <div class="flex">
+          <button id="clear" class="quiet">Clear</button>
+          <select id="sample" aria-label="Open a sample PDF">
+            <option value="">Try a sample</option>
+            <option value="columns">Two columns</option>
+            <option value="pairs">Paired rows</option>
+            <option value="offset">Offset columns</option>
+            <option value="cjk">Chinese IDs</option>
+            <option value="duplicate">Repeated IDs</option>
+            <option value="scan">Scanned page</option>
+          </select>
+          <button id="open" class="primary">
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M12 16V3M6 9l6-6 6 6M3 14v6h18v-6" /></svg
+            >Open PDF
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <div class="intro">
+          <h1>Across rows or down columns?</h1>
+          <p>Try the sample or drop in a PDF. Select IDs in order and save a recipe for similar files.</p>
+        </div>
+        <button id="quick" class="quiet link" hidden></button>
+        <button id="goBatch" class="quiet link">Batch ↓</button>
+      </div>
+      <div id="error" role="alert" hidden></div>
+      <div id="loading" role="status">Opening the sample on this device…</div>
+      <div id="empty" hidden>
+        <h2>Drop a PDF with selectable text here</h2>
+        <p>Use a trusted PDF up to 32 MiB and 200 pages.</p>
+        <button id="choose" class="primary">Open PDF</button>
+      </div>
+      <div id="workspace" hidden>
+        <section class="paper" aria-label="Original PDF">
+          <div class="bar">
+            <strong id="file"></strong>
+            <div class="flex tight">
+              <button id="back" aria-label="Previous page">‹</button><span id="page"></span
+              ><button id="next" aria-label="Next page">›</button>
+            </div>
+            <div class="flex tight">
+              <button id="minus" aria-label="Zoom out">−</button
+              ><button id="scale" aria-label="Fit page to width">100%</button
+              ><button id="plus" aria-label="Zoom in">＋</button>
+            </div>
+          </div>
+          <div class="well">
+            <div id="sheet">
+              <canvas id="canvas" aria-label="Original PDF page"></canvas><svg id="line" aria-hidden="true"></svg>
+              <div id="marks"></div>
+            </div>
+          </div>
+          <div class="foot flex"><span id="legend"></span><button id="mark">Select IDs in order</button></div>
+        </section>
+        <section class="result" aria-label="Reading order check">
+          <div class="flex spread">
+            <h2>Check order</h2>
+            <button id="rule" class="quiet link">Set ID pattern</button>
+          </div>
+          <div class="flex spread goal">
+            <span id="goal"></span><button id="edit" class="link quiet">Edit list</button>
+          </div>
+          <div class="flex modes" role="group" aria-label="Reading method">
+            <button id="native" aria-pressed="true">PDF order</button>
+            <button id="rows" aria-pressed="false">Rows →</button>
+            <button id="columns" aria-pressed="false">Columns ↓</button>
+          </div>
+          <section id="insight" aria-live="polite" tabindex="-1">
+            <strong id="verdict"></strong><span id="reason"></span>
+            <div class="flex">
+              <button id="locate" class="quiet link">Find mismatch</button
+              ><button id="recommend" class="quiet link"></button>
+            </div>
+          </section>
+          <div id="marking" hidden>
+            <strong id="marked"></strong>
+            <p>Select IDs on the page in the order you expect. You can select the same ID more than once.</p>
+            <div class="flex">
+              <button id="undo">Undo</button><button id="abort">Discard</button
+              ><button id="finish" class="primary">Compare</button>
+            </div>
+          </div>
+          <div id="scroll" tabindex="0" aria-label="Extracted and expected IDs, scroll for more rows">
+            <table>
+              <thead>
+                <tr>
+                  <th aria-label="Position">No.</th>
+                  <th>Extracted</th>
+                  <th id="wantTitle">Expected</th>
+                </tr>
+              </thead>
+              <tbody id="list"></tbody>
+            </table>
+          </div>
+          <details id="stats">
+            <summary>Compare methods and check for missing or repeated IDs</summary>
+            <div id="detail"></div>
+          </details>
+          <details id="tools">
+            <summary>Compare other PDF readers</summary>
+            <p id="toolSource"></p>
+            <div id="toolList"></div>
+            <p>
+              This optional check requires the separate source package, Python 3.10+, Poppler and the
+              dependencies in requirements-bench.txt. Choose “Export JSON” and put comparison.json in
+              the source folder alongside a copy of your PDF named input.pdf. Run the command below
+              in that folder, then import tools.json on the same page with the same ID pattern and column split.
+            </p>
+            <pre>python3 main.py compare input.pdf --from-ui comparison.json --engines --out tools.json</pre>
+            <button id="importTools">Import tools.json</button>
+            <p id="importHint" role="status"></p>
+          </details>
+          <div class="flex exports">
+            <button id="save" class="primary">Save recipe</button><button id="csv">Export CSV</button
+            ><button id="json">Export JSON</button>
+          </div>
+          <p class="note" id="scope"></p>
+        </section>
+      </div>
+      <section id="batch" tabindex="-1">
+        <div class="flex spread">
+          <h2>Run a batch</h2>
+          <button id="load">Import recipe</button>
+        </div>
+        <p id="batchHint">Check one page and save a recipe, or import a recipe.json file.</p>
+        <div class="flex">
+          <button id="folder" class="primary">Choose folder</button><button id="many">Choose PDFs</button
+          ><button id="stop" hidden>Cancel batch</button>
+        </div>
+        <p class="note">Choose up to 100 PDFs and 100,000 IDs in total. Each PDF is limited to 200 pages and 32 MiB. Check a new layout on one file first.</p>
+        <p id="progress" role="status"></p>
+        <ol id="events"></ol>
+        <div class="flex" id="batchResults" hidden>
+          <button id="batchCSV">Download batch CSV</button><button id="batchJSON">Download batch JSON</button>
+        </div>
+        <details>
+          <summary>Use a recipe from the command line</summary>
+          <p>
+            This option requires the separate source package, Python 3.10+ and Poppler. In the source folder, put recipe.json next to a test PDF named input.pdf. Try one file before running a folder of similar PDFs. Replace “input-folder” with your folder name and use a new output folder for each run.
+          </p>
+          <pre>
+python3 main.py apply recipe.json input.pdf --out check-one
+python3 main.py apply recipe.json "input-folder" --out "results"</pre
+          >
+          <p>The browser uses PDF.js. The command line uses Poppler. They can split words and position IDs differently. Check the first result in each environment.</p>
+        </details>
+      </section>
+      <footer>
+        PDF reading order 1.0.1 · For horizontal IDs in PDFs with selectable text. Files stay on this device. Reports may contain filenames and IDs. Clear removes data from the page. Delete downloads separately.
+      </footer>
+    </main>
+    <dialog id="ruleDialog" aria-labelledby="ruleHeading">
+      <h2 id="ruleHeading">Which text counts as an ID?</h2>
+      <p id="hints"></p>
+      <label for="example">Build a pattern from one ID</label>
+      <div class="flex">
+        <input id="example" placeholder="e.g. AB-1023" maxlength="128" /><button id="build">Build pattern</button>
+      </div>
+      <label for="pattern">ID pattern (regular expression)</label><input id="pattern" aria-describedby="patternHelp" spellcheck="false" maxlength="160" />
+      <p id="patternHelp" class="note">Defaults match ZX plus five digits, or a Chinese prefix
+        (<span lang="zh">甲</span>, <span lang="zh">乙</span>, <span lang="zh">丙</span> or <span lang="zh">丁</span>)
+        plus one to five digits. Use character classes, repeats or | for alternatives within one word.
+        Changing the pattern clears this page’s expected list.</p>
+      <label for="split">Column split (% from the left)</label>
+      <input
+        id="split" aria-describedby="splitHelp"
+        type="number"
+        min="0.01"
+        max="99.99"
+        step="any"
+        placeholder="Auto"
+      />
+      <p id="splitHelp" class="note">Leave blank for the widest suitable gap between IDs, or the midpoint if none fits.</p>
+      <p id="ruleError" class="bad" role="alert"></p>
+      <div class="flex">
+        <button id="applyRule" class="primary">Apply</button><button id="reset">Reset</button
+        ><button data-close>Cancel</button>
+      </div>
+    </dialog>
+    <dialog id="editor" aria-labelledby="editHeading">
+      <h2 id="editHeading">Set the expected order</h2>
+      <p>Check against your original list. Enter one ID per line and keep duplicates. You can also close this dialog and select IDs on the page.</p>
+      <textarea
+        id="answer"
+        rows="9"
+        spellcheck="false"
+        aria-label="Expected IDs, one per line"
+        maxlength="64500"
+      ></textarea>
+      <p id="editError" class="bad" role="alert"></p>
+      <div class="flex">
+        <button id="compare" class="primary">Compare</button><button id="forget">Clear list</button
+        ><button data-close>Cancel</button>
+      </div>
+    </dialog>
+    <input type="file" id="toolFile" accept=".json,application/json" hidden />
+    <input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden />
+    <input type="file" id="recipe" accept=".json,application/json" hidden />
+    <input type="file" id="dir" webkitdirectory multiple hidden />
+    <input type="file" id="pdfs" accept=".pdf,application/pdf" multiple hidden />
+    <div id="drag" hidden>Drop to open the PDF on this device</div>
+  </body>
+</html>

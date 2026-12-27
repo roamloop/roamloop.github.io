@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Match tools to a task</title>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="corpus.js"></script>
+<script defer src="examples.js"></script>
+<script defer src="en-catalog.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="en-app.js"></script>
+<link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script></head>
+<body><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A07/index.html?lang=en">Check delivery →</a><a class="collection-jump" href="../../choice.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A07/index.html">看交付 →</a><a class="collection-jump" href="../../choice.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A07/index.html?lang=en">Check delivery →</a><a class="collection-jump" href="../../choice.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header>
+<div class="line">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M8 10h18M8 17h10M8 24h7M21 23l2 2 5-7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><strong id="brand"></strong></div>
+  <div class="actions"><button id="reset" class="text">Reset</button><button id="manage">Import catalog</button></div>
+</div>
+</header>
+<main>
+<div class="modes" role="group" aria-label="Search in">
+<button id="pdf" aria-pressed="true">PDF order</button>
+<button id="tools" aria-pressed="false">MCP, API &amp; CLI</button>
+</div>
+<h1 id="heading">Read PDF IDs by column or by row?</h1>
+<p id="intro">Choose a reading order to compare three local methods on the same sample PDFs.</p>
+<form id="searchform">
+  <div class="query">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg>
+    <input id="task" type="search" aria-label="Describe your task" autocomplete="off" maxlength="4096" placeholder="What do you want to do?">
+    <button type="submit" class="solid">Find tools</button>
+  </div>
+  <div id="filters">
+    <label>Input<select id="input_kind"><option value="">Any</option><option value="pdf">Text PDF</option><option value="image">Image / scan</option><option value="csv">CSV</option><option value="json">JSON</option><option value="text">Plain text</option></select></label>
+    <label id="orderfield">Reading order<select id="layout"><option value="">Undecided</option><option value="columns">By column</option><option value="rows">By row</option></select></label>
+    <label id="kindfield" hidden>Tool type<select id="kind"><option value="">All</option><option value="mcp">MCP</option><option value="openapi">OpenAPI</option><option value="cli">CLI</option></select></label>
+    <label>Network<select id="offline"><option value="">Any</option><option value="true">Offline only</option></select></label>
+    <label>External cost<select id="max_cost"><option value="">Any</option><option value="0">Free only</option></select></label>
+    <label id="readfield" hidden>Access<select id="read_only"><option value="">Any</option><option value="true">Read only</option></select></label>
+  </div>
+</form>
+<div id="quick" hidden></div>
+<section id="outcome" aria-labelledby="resultTitle">
+  <div class="line"><h2 id="resultTitle"></h2><button class="text" id="export">Save results</button></div>
+  <p id="note" role="status"></p>
+  <p id="delta" role="status" hidden></p>
+  <div id="cards"></div>
+  <button id="more" hidden>Show 12 more</button>
+  <details id="exclusions" hidden><summary></summary><div id="reasons"></div></details>
+</section>
+<details id="suite" hidden>
+  <summary>Test tool choices</summary>
+  <p>Enter a JSON array of tasks. Set <code>expected</code> to a tool name, an ID or <code>null</code> for no match. A chosen tool must rank first on its own and meet all required conditions.</p>
+  <label>Test cases (JSON)<textarea id="cases" rows="7" spellcheck="false"></textarea></label>
+  <div class="actions"><button id="run" class="solid">Run tests</button><button id="saveTest" disabled>Save test results</button></div>
+  <div id="caseReport" role="status"></div>
+</details>
+<details id="comparison">
+  <summary>Where did the local model go wrong?</summary>
+  <div id="experiment"></div>
+</details>
+<footer><span id="footer"></span><span>Processing stays in this tab. Reload to clear imports.</span></footer>
+</main>
+<dialog id="details" aria-labelledby="detailTitle">
+  <div class="line"><h2 id="detailTitle"></h2><button class="close">Close</button></div>
+  <div id="detail"></div>
+</dialog>
+<dialog id="importer" aria-labelledby="loadTitle">
+  <div class="line"><h2 id="loadTitle">Import a catalog</h2><button class="close">Close</button></div>
+  <p>Choose MCP <code>tools/list</code>, OpenAPI 3 or CLI files, or a catalog from API trials. The selected JSON files replace your catalog (4 MiB total). To reopen a saved search, choose its JSON file alone.</p>
+  <label class="picker">Choose local JSON files<input type="file" multiple id="files" accept=".json,application/json"></label>
+  <label>Or paste one JSON object<textarea id="paste" rows="6" spellcheck="false" placeholder='{"tools":[{"name":"find_ticket","inputSchema":{"type":"object"}}]}'></textarea></label>
+  <div class="actions"><button id="apply" class="solid">Import JSON</button><button id="sample">Restore sample catalog</button></div>
+  <p id="loadError" role="alert"></p>
+  <details><summary>See MCP, OpenAPI and CLI examples</summary><div id="formats"></div></details>
+</dialog>
+<noscript>Enable JavaScript in your browser to search offline.</noscript>
+</body>
+</html>

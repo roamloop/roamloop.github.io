@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "project_id": "A10",
+  "case_id": "pdf-v1",
+  "input_kind": "synthetic_pdf",
+  "evidence_kind": "local_execution",
+  "config": {
+    "fixed": "native",
+    "sources": [
+      "transfer",
+      "new-pairs"
+    ],
+    "model": null,
+    "version": "A01 1.0.0 · Poppler 26.07.0"
+  },
+  "expected": "exact ordered list including duplicates",
+  "observed": [
+    {
+      "task": "离线，双栏编号先左后右",
+      "source": "transfer",
+      "strategy": "fixed_best",
+      "name": "native",
+      "layout": "columns",
+      "passed": false,
+      "ms": 9.841
+    },
+    {
+      "task": "离线，双栏编号先左后右",
+      "source": "transfer",
+      "strategy": "keyword",
+      "name": "columns",
+      "layout": "columns",
+      "passed": true,
+      "ms": 9.398
+    },
+    {
+      "task": "离线，双栏编号先左后右",
+      "source": "transfer",
+      "strategy": "filter_only",
+      "name": "native",
+      "layout": "columns",
+      "passed": false,
+      "ms": 9.841
+    },
+    {
+      "task": "离线，双栏编号先左后右",
+      "source": "transfer",
+      "strategy": "explicit_rule",
+      "name": "columns",
+      "layout": "columns",
+      "passed": true,
+      "ms": 9.398
+    },
+    {
+      "task": "离线，双栏编号先左后右",
+      "source": "transfer",
+      "strategy": "evidence",
+      "name": "columns",
+      "layout": "columns",
+      "passed": true,
+      "ms": 9.398
+    },
+    {
+      "task": "离线，双栏编号按行读",
+      "source": "new-pairs",
+      "strategy": "fixed_best",
+      "name": "native",
+      "layout": "rows",
+      "passed": true,
+      "ms": 9.899
+    },
+    {
+      "task": "离线，双栏编号按行读",
+      "source": "new-pairs",
+      "strategy": "keyword",
+      "name": "columns",
+      "layout": "rows",
+      "passed": false,
+      "ms": 9.629
+    },
+    {
+      "task": "离线，双栏编号按行读",
+      "source": "new-pairs",
+      "strategy": "filter_only",
+      "name": "native",
+      "layout": "rows",
+      "passed": true,
+      "ms": 9.899
+    },
+    {
+      "task": "离线，双栏编号按行读",
+      "source": "new-pairs",
+      "strategy": "explicit_rule",
+      "name": "rows",
+      "layout": "rows",
+      "passed": true,
+      "ms": 9.516
+    },
+    {
+      "task": "离线，双栏编号按行读",
+      "source": "new-pairs",
+      "strategy": "evidence",
+      "name": "rows",
+      "layout": "rows",
+      "passed": true,
+      "ms": 9.516
+    }
+  ],
+  "summary": {
+    "fixed_best": {
+      "passed": 1,
+      "total": 2,
+      "external_cost": 0,
+      "execution_ms": 19.74
+    },
+    "keyword": {
+      "passed": 1,
+      "total": 2,
+      "external_cost": 0,
+      "execution_ms": 19.027
+    },
+    "filter_only": {
+      "passed": 1,
+      "total": 2,
+      "external_cost": 0,
+      "execution_ms": 19.74
+    },
+    "explicit_rule": {
+      "passed": 2,
+      "total": 2,
+      "external_cost": 0,
+      "execution_ms": 18.914
+    },
+    "evidence": {
+      "passed": 2,
+      "total": 2,
+      "external_cost": 0,
+      "execution_ms": 18.914
+    }
+  },
+  "holdout": [
+    {
+      "name": "native",
+      "version": "A01 1.0.0 · Poppler 26.07.0",
+      "source": "transfer",
+      "layout": "columns",
+      "started": "2026-12-26T07:25:14.727198+00:00",
+      "sha256": "ab3eb185bbd41cfb403c39b7bf9017b21f9e4561d8314386c991c1a59461d985",
+      "command": "python3 ../A01/main.py compare ../A01/samples/transfer.pdf --want ../A01/samples/transfer.txt",
+      "environment": "Darwin arm64",
+      "ms": 9.841,
+      "expected": [
+        "ZX75178",
+        "ZX29983",
+        "ZX71084",
+        "ZX13311",
+        "ZX51182",
+        "ZX97823",
+        "ZX86656",
+        "ZX90488",
+        "ZX99965",
+        "ZX11150",
+        "ZX59910",
+        "ZX39211"
+      ],
+      "actual": [
+        "ZX75178",
+        "ZX86656",
+        "ZX29983",
+        "ZX90488",
+        "ZX71084",
+        "ZX99965",
+        "ZX13311",
+        "ZX11150",
+        "ZX51182",
+        "ZX59910",
+        "ZX97823",
+        "ZX39211"
+      ],
+      "pass": false
+    },
+    {
+      "name": "rows",
+      "version": "A01 1.0.0 · Poppler 26.07.0",
+      "source": "transfer",
+      "layout": "columns",
+      "started": "2026-12-26T07:25:14.727198+00:00",
+      "sha256": "ab3eb185bbd41cfb403c39b7bf9017b21f9e4561d8314386c991c1a59461d985",
+      "command": "python3 ../A01/main.py compare ../A01/samples/transfer.pdf --want ../A01/samples/transfer.txt",
+      "environment": "Darwin arm64",
+      "ms": 9.414,
+      "expected": [
+        "ZX75178",
+        "ZX29983",
+        "ZX71084",
+        "ZX13311",
+        "ZX51182",
+        "ZX97823",
+        "ZX86656",
+        "ZX90488",
+        "ZX99965",
+        "ZX11150",
+        "ZX59910",
+        "ZX39211"
+      ],
+      "actual": [
+        "ZX75178",
+        "ZX86656",
+        "ZX29983",
+        "ZX90488",
+        "ZX71084",
+        "ZX99965",
+        "ZX13311",
+        "ZX11150",
+        "ZX51182",
+        "ZX59910",
+        "ZX97823",
+        "ZX39211"
+      ],
+      "pass": false
+    },
+    {
+      "name": "columns",
+      "version": "A01 1.0.0 · Poppler 26.07.0",
+      "source": "transfer",
+      "layout": "columns",
+      "started": "2026-12-26T07:25:14.727198+00:00",
+      "sha256": "ab3eb185bbd41cfb403c39b7bf9017b21f9e4561d8314386c991c1a59461d985",
+      "command": "python3 ../A01/main.py compare ../A01/samples/transfer.pdf --want ../A01/samples/transfer.txt",
+      "environment": "Darwin arm64",
+      "ms": 9.398,
+      "expected": [
+        "ZX75178",
+        "ZX29983",
+        "ZX71084",
+        "ZX13311",
+        "ZX51182",
+        "ZX97823",
+        "ZX86656",
+        "ZX90488",
+        "ZX99965",
+        "ZX11150",
+        "ZX59910",
+        "ZX39211"
+      ],
+      "actual": [
+        "ZX75178",
+        "ZX29983",
+        "ZX71084",
+        "ZX13311",
+        "ZX51182",
+        "ZX97823",
+        "ZX86656",
+        "ZX90488",
+        "ZX99965",
+        "ZX11150",
+        "ZX59910",
+        "ZX39211"
+      ],
+      "pass": true
+    },
+    {
+      "name": "native",
+      "version": "A01 1.0.0 · Poppler 26.07.0",
+      "source": "new-pairs",
+      "layout": "rows",
+      "started": "2026-12-26T07:25:14.830045+00:00",
+      "sha256": "2b4ae25cc5156c2649d64b98729d3091eee3d59bd74731b72e721043544f1e9d",
+      "command": "python3 ../A01/main.py compare ../A01/samples/new-pairs.pdf --want ../A01/samples/new-pairs.txt",
+      "environment": "Darwin arm64",
+      "ms": 9.899,
+      "expected": [
+        "ZX00786",
+        "ZX45631",
+        "ZX12474",
+        "ZX65544",
+        "ZX54972",
+        "ZX40392",
+        "ZX14449",
+        "ZX02372",
+        "ZX03720",
+        "ZX42064",
+        "ZX39947",
+        "ZX19471"
+      ],
+      "actual": [
+        "ZX00786",
+        "ZX45631",
+        "ZX12474",
+        "ZX65544",
+        "ZX54972",
+        "ZX40392",
+        "ZX14449",
+        "ZX02372",
+        "ZX03720",
+        "ZX42064",
+        "ZX39947",
+        "ZX19471"
+      ],
+      "pass": true
+    },
+    {
+      "name": "rows",
+      "version": "A01 1.0.0 · Poppler 26.07.0",
+      "source": "new-pairs",
+      "layout": "rows",
+      "started": "2026-12-26T07:25:14.830045+00:00",
+      "sha256": "2b4ae25cc5156c2649d64b98729d3091eee3d59bd74731b72e721043544f1e9d",
+      "command": "python3 ../A01/main.py compare ../A01/samples/new-pairs.pdf --want ../A01/samples/new-pairs.txt",
+      "environment": "Darwin arm64",
+      "ms": 9.516,
+      "expected": [
+        "ZX00786",
+        "ZX45631",
+        "ZX12474",
+        "ZX65544",
+        "ZX54972",
+        "ZX40392",
+        "ZX14449",
+        "ZX02372",
+        "ZX03720",
+        "ZX42064",
+        "ZX39947",
+        "ZX19471"
+      ],
+      "actual": [
+        "ZX00786",
+        "ZX45631",
+        "ZX12474",
+        "ZX65544",
+        "ZX54972",
+        "ZX40392",
+        "ZX14449",
+        "ZX02372",
+        "ZX03720",
+        "ZX42064",
+        "ZX39947",
+        "ZX19471"
+      ],
+      "pass": true
+    },
+    {
+      "name": "columns",
+      "version": "A01 1.0.0 · Poppler 26.07.0",
+      "source": "new-pairs",
+      "layout": "rows",
+      "started": "2026-12-26T07:25:14.830045+00:00",
+      "sha256": "2b4ae25cc5156c2649d64b98729d3091eee3d59bd74731b72e721043544f1e9d",
+      "command": "python3 ../A01/main.py compare ../A01/samples/new-pairs.pdf --want ../A01/samples/new-pairs.txt",
+      "environment": "Darwin arm64",
+      "ms": 9.629,
+      "expected": [
+        "ZX00786",
+        "ZX45631",
+        "ZX12474",
+        "ZX65544",
+        "ZX54972",
+        "ZX40392",
+        "ZX14449",
+        "ZX02372",
+        "ZX03720",
+        "ZX42064",
+        "ZX39947",
+        "ZX19471"
+      ],
+      "actual": [
+        "ZX00786",
+        "ZX12474",
+        "ZX54972",
+        "ZX14449",
+        "ZX03720",
+        "ZX39947",
+        "ZX45631",
+        "ZX65544",
+        "ZX40392",
+        "ZX02372",
+        "ZX42064",
+        "ZX19471"
+      ],
+      "pass": false
+    }
+  ],
+  "outcome": "measured",
+  "cost": {
+    "external_calls": 0,
+    "micros": 0,
+    "basis": "external_zero"
+  },
+  "elapsed_ms": 929,
+  "limitations": [
+    "2 synthetic files only",
+    "one attempt per strategy, reused outcomes",
+    "no OCR",
+    "execution_ms excludes inspection, selection and calibration"
+  ],
+  "evidence": [
+    "corpus.js",
+    "evidence/events.jsonl",
+    "measure.py"
+  ]
+}

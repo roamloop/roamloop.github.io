@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Who pays for the trial?</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="policy.js"></script>
+<script defer src="evidence/batch.js"></script>
+<script defer src="en-import.js"></script>
+<script defer src="en-app.js"></script>
+<link rel="stylesheet" href="locale.css"><link rel="stylesheet" href="../../rail.css"><script defer src="../../rail.js"></script><script defer src="../../download.js"></script></head>
+<body id="top"><div id="collection-rail" role="navigation" aria-label="Collection" lang="en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A13/en.html">Try a PDF →</a><a class="collection-jump" href="../../sponsor.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></div><template id="rail-zh"><div class="collection-inner"><a class="collection-brand" href="../../index.html#tools" aria-label="漫游回路 · 返回目录"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>漫游回路</a><div class="collection-end"><a class="collection-next" href="../A13/index.html">试跑 PDF →</a><a class="collection-jump" href="../../sponsor.html#proof">实验依据</a><a class="collection-home" href="../../index.html#tools">↖ 目录</a><a href="en.html" lang="en">English</a></div></div></template><template id="rail-en"><div class="collection-inner"><a class="collection-brand" href="../../en.html#tools" aria-label="RoamLoop · Back to all tools"><svg width="28" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="none">
+  <g transform="rotate(-14 32 24)">
+    <path d="M32 24C27 16 23 11 17 11a13 13 0 0 0 0 26c6 0 10-5 15-13s9-13 15-13a13 13 0 0 1 0 26c-6 0-10-5-15-13Z" stroke="#173e35" stroke-width="7.5"/>
+    <path d="M24 35Q28 32 32 24T40 13" stroke="#f39c33" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="47" cy="24" r="4" fill="#f39c33"/>
+  </g>
+</svg>RoamLoop</a><div class="collection-end"><a class="collection-next" href="../A13/en.html">Try a PDF →</a><a class="collection-jump" href="../../sponsor.en.html#proof">Evidence</a><a class="collection-home" href="../../en.html#tools">↖ All tools</a><a href="index.html" lang="zh-CN">中文</a></div></div></template>
+<header>
+  <div class="wrap row">
+    <h1><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 8l24-5 5 23-24 5z" fill="#ffb758" stroke="currentColor" stroke-width="2"/><path d="M6 9h26v23l-4-3-4 3-5-3-5 3-4-3-4 3Z" fill="#fffef9" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5"/><path d="M11 15h15m-15 5h8m3 0h4" stroke="currentColor" stroke-width="2.5"/></svg>Who pays for the trial?</h1>
+    <nav aria-label="Jump to"><a href="#ledger">Four offers</a><a href="#edit">Set prices</a><a href="#method">Method</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<noscript>Enable local scripts to replay the orders.</noscript>
+<section class="hero">
+ <div class="lead">
+   <p class="eyebrow" id="stamp">Test PDFs · measured results · simulated orders</p>
+   <h2 id="headline">B pays for a trial.<br>Who gains?</h2>
+   <p id="story" role="status"></p>
+   <div class="actions"><button id="switch" type="button" class="primary" aria-pressed="true">Turn offers off</button><button id="flip" type="button">Try a discount</button></div>
+   <a class="shortcut" href="#order">Open one order ↓</a>
+ </div>
+ <div class="tray">
+   <div class="ticket">
+     <div class="row ticketTop"><span id="basis">Replay the same orders</span><span id="n"></span></div>
+     <div class="equation" id="equation"></div>
+     <div id="stamps" role="group" aria-label="Choose an order to inspect both pages"></div>
+     <div class="key"><span><i class="gained">＋</i> Gained</span><span><i class="lost">−</i> Lost</span><span><i class="same">=</i> Same</span><span><i class="left">×</i> Exited</span></div>
+   </div>
+ </div>
+</section>
+<section class="store group">
+ <div class="rank">
+   <h2>At list price</h2>
+   <p>Rank each seller by price plus expected loss. This comparison leaves out the offers.</p>
+   <div id="organic"></div>
+   <details><summary>Check the ranking fingerprint</summary><p id="finger"></p><p>The entries show seller ID, price, five times the estimated risk percentage and 500 times the comparison score. Switch offers to see if these figures change.</p></details>
+ </div>
+ <div class="offer" id="offer">
+   <div class="row"><b id="badge">Funded by B</b><span id="balance"></span></div>
+   <h2 id="offerTitle"></h2><p id="terms"></p>
+   <div id="offerResult"></div>
+ </div>
+</section>
+<section id="ledger" class="group">
+ <div class="row title"><h2>Four offers</h2><div role="group" aria-label="Order assignment" class="toggle"><button aria-pressed="true" id="paired">Same orders</button><button aria-pressed="false" id="blocked">Split groups</button></div></div>
+ <p id="modeHint"></p>
+ <div id="table"></div>
+ <p id="takeaway"></p>
+ <details><summary>See what each side gets</summary><div id="margins"></div></details>
+</section>
+<section class="group" id="order">
+ <div class="row title"><h2>Open one order</h2><div class="pick"><button type="button" id="prev" aria-label="Previous order">←</button><select id="job" aria-label="Select order"></select><button type="button" id="next" aria-label="Next order">→</button></div></div>
+ <div id="receipt" aria-live="polite"></div>
+ <div id="proof"></div>
+</section>
+<section class="group" id="edit">
+ <div class="row title"><h2>Change the prices</h2><button type="button" id="reset">Reset</button></div>
+ <div class="presets" role="group" aria-label="Load a scenario"><button id="match">Spend 19 credits either way</button><button id="flat">More trials, no gain</button><button id="reverse">One fewer delivery</button></div>
+ <form id="controls" novalidate>
+  <div id="options"></div>
+  <div class="actions"><button type="submit" class="primary">Recalculate</button><button id="save" type="button">Save bill · JSON</button><button type="button" id="csv">Save orders · CSV</button></div>
+  <p id="notice" role="status"></p>
+ </form>
+ <details id="own"><summary>Use my results</summary>
+   <p>Fill in the four result columns with 1 or 0 in the sample file. Use anonymous IDs. The file stays in this browser.</p>
+   <div class="actions"><a href="test-batch.csv" data-content="aWQsZ3JvdXAsYXJtLGJ1ZGdldCx3aWxsaW5nbmVzcyxleGl0LHRyaWFsX0IsQSxCLEMKSjAxLEcxLG5vbmUsMTEsMSwwLDEsMCwxLDEKSjAyLEcxLHBhaWQsOSwwLDAsMCwxLDAsMQpKMDMsRzEsZGlzY291bnQsMTQsMCwwLDEsMCwxLDAKSjA0LEcxLHNwb25zb3JlZCwxMCwxLDAsMSwxLDAsMAo=" download="test-batch.csv">Get sample CSV</a><label class="file">Open CSV<input id="upload" type="file" accept=".csv,text/csv"></label><button id="original" type="button">Use test PDFs</button></div>
+   <p>Each group has four orders. Enter the order ID, group, offer, budget, willingness to pay, exit flag, B’s trial result and the page two results for A, B and C. Assign one order to each offer before scoring. The limit is 80 orders.</p>
+   <p id="loaded" role="status"></p>
+ </details>
+</section>
+<section class="group" id="method">
+ <h2>Method</h2>
+ <details><summary>What can I reproduce?</summary>
+  <p>Each PDF has two pages. Page one tests the reader against a known sequence. Only page two counts for delivery. All 12 IDs must match in order, including repeats. A uses Poppler by row, B by column, and C uses pypdf. None uses OCR on scans.</p>
+  <p><a href="samples/manifest.json">20 test files and groups</a> · <a href="evidence/batch.json">120 page results</a> · <a href="evidence/receipts.json">Default receipts</a> · <a href="guide.en.html">Replay offline</a></p>
+ </details>
+ <details><summary>Who wins after a trial?</summary><p>Among affordable options, the buyer minimizes price plus the estimated chance of failure times the cost of a failure. Ties go to A, then B, then C. Passing page one cuts B’s risk estimate to one fifth. Failing takes B out of the running. The actual second page is scored separately. No future purchases or loyalty credits enter this calculation.</p><p>The budget must cover the trial and B’s full order. To pay for the trial, the buyer must also agree to spend one credit. Sponsorship costs B one credit per trial. A discount costs one credit only on orders B wins. Both offers start with the same pool and stop when it runs out. Trying B leaves the buyer free to switch.</p></details>
+ <details><summary>What are credits, payments and net value?</summary><p>The orders and credits are simulated. Payments count what buyers spend. Buyer net value equals the value of correct deliveries less payments and losses. Seller net value equals list prices on orders won less fulfillment costs and discounts, plus trial fees received less trial costs. B counts a sponsored trial as one service cost.</p><p>The headline always compares the same orders. Cost per extra delivery only applies when the number of correct deliveries goes up. All payments are simulated.</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="#top" id="back">Back to top ↑</a><span>Reading order · Ledger 1.0</span></footer>
+</body>
+</html>

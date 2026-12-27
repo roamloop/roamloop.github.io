@@ -1,0 +1,32 @@
+{
+  "slug": "firstuse",
+  "project": "B05",
+  "version": "0.9.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "simulation",
+    "ref": "results/check.json",
+    "input": "B",
+    "values": {
+      "A": [
+        "2 / 3",
+        "2 / 3",
+        "1 / 3"
+      ],
+      "B": [
+        "2 / 3",
+        "1 / 3",
+        "1 / 3"
+      ]
+    },
+    "expected": [
+      "2 / 3",
+      "1 / 3",
+      "1 / 3"
+    ]
+  },
+  "limit": [
+    "这里都是模拟轨迹，没有真人样本。可在工具中先保存自己的判断，再导入独立记录。",
+    "These are simulated traces. You can freeze your own prediction before importing separate records."
+  ]
+}

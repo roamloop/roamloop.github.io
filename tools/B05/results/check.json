@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "project_id": "B05",
+  "case_id": "manual-vs-prediction",
+  "input_kind": "synthetic",
+  "evidence_kind": "local_execution",
+  "config": {
+    "task": "export",
+    "version": 1,
+    "test": "dropoff rule, then frozen model, then coded actions"
+  },
+  "observed": {
+    "baseline": {
+      "A": {
+        "n": 3,
+        "complete": 2,
+        "dropoff_guess": [
+          "none",
+          "format",
+          "none"
+        ],
+        "labels": [
+          "entry",
+          "format",
+          "none"
+        ],
+        "dropoff_matches": 2
+      },
+      "B": {
+        "n": 3,
+        "complete": 2,
+        "dropoff_guess": [
+          "none",
+          "none",
+          "entry"
+        ],
+        "labels": [
+          "format",
+          "none",
+          "entry"
+        ],
+        "dropoff_matches": 2
+      }
+    },
+    "baseline_ms": 0.166,
+    "prediction_obstacle_hits": [
+      1,
+      1
+    ],
+    "prediction_action_hits": [
+      2,
+      1
+    ],
+    "mutation_failed_as_expected": true,
+    "holdout_rows": 2,
+    "http_checks": 6,
+    "human_participants": 0
+  },
+  "expected": {
+    "completion": [
+      "2/3",
+      "2/3"
+    ],
+    "rule_matches": [
+      2,
+      2
+    ],
+    "model_obstacle_matches": [
+      1,
+      1
+    ]
+  },
+  "outcome": "pass",
+  "cost": {
+    "external_paid": 0
+  },
+  "elapsed_ms": 980.909,
+  "limitations": [
+    "Small scripted cases, no causal or accuracy claim. A duration is one local run, not a benchmark."
+  ],
+  "evidence_paths": [
+    "examples/study.json",
+    "examples/retest.json",
+    "examples/prediction.json",
+    "tests/check.py"
+  ]
+}

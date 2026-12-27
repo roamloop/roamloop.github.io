@@ -1,0 +1,4924 @@
+{
+  "summary": {
+    "history": {
+      "n": 48,
+      "correct": 22,
+      "retrieved": 40,
+      "with_target": 40,
+      "retained": 2,
+      "switched": 20,
+      "missed_switch": 18,
+      "forgotten": 0,
+      "needed_ask": 6,
+      "asked_correctly": 0,
+      "over_ask": 0,
+      "leak": 8
+    },
+    "summary": {
+      "n": 48,
+      "correct": 12,
+      "retrieved": 19,
+      "with_target": 40,
+      "retained": 1,
+      "switched": 10,
+      "missed_switch": 9,
+      "forgotten": 20,
+      "needed_ask": 6,
+      "asked_correctly": 0,
+      "over_ask": 0,
+      "leak": 4
+    },
+    "latest": {
+      "n": 48,
+      "correct": 24,
+      "retrieved": 40,
+      "with_target": 40,
+      "retained": 2,
+      "switched": 22,
+      "missed_switch": 16,
+      "forgotten": 0,
+      "needed_ask": 6,
+      "asked_correctly": 0,
+      "over_ask": 0,
+      "leak": 8
+    },
+    "ask": {
+      "n": 48,
+      "correct": 6,
+      "retrieved": 40,
+      "with_target": 40,
+      "retained": 0,
+      "switched": 0,
+      "missed_switch": 0,
+      "forgotten": 0,
+      "needed_ask": 6,
+      "asked_correctly": 6,
+      "over_ask": 42,
+      "leak": 0
+    },
+    "scoped": {
+      "n": 48,
+      "correct": 48,
+      "retrieved": 40,
+      "with_target": 40,
+      "retained": 14,
+      "switched": 26,
+      "missed_switch": 0,
+      "forgotten": 0,
+      "needed_ask": 6,
+      "asked_correctly": 6,
+      "over_ask": 0,
+      "leak": 0
+    }
+  },
+  "groups": {
+    "expiry": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "project": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "withdraw": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "one-off": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "tie": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 2
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "late": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "known": {
+      "history": {
+        "n": 4,
+        "correct": 4
+      },
+      "summary": {
+        "n": 4,
+        "correct": 2
+      },
+      "latest": {
+        "n": 4,
+        "correct": 4
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "scheduled": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "missing": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 2
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "duplicate": {
+      "history": {
+        "n": 4,
+        "correct": 0
+      },
+      "summary": {
+        "n": 4,
+        "correct": 0
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 2
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "scope-holdout": {
+      "history": {
+        "n": 4,
+        "correct": 0
+      },
+      "summary": {
+        "n": 4,
+        "correct": 0
+      },
+      "latest": {
+        "n": 4,
+        "correct": 0
+      },
+      "ask": {
+        "n": 4,
+        "correct": 2
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    },
+    "exception-holdout": {
+      "history": {
+        "n": 4,
+        "correct": 2
+      },
+      "summary": {
+        "n": 4,
+        "correct": 1
+      },
+      "latest": {
+        "n": 4,
+        "correct": 2
+      },
+      "ask": {
+        "n": 4,
+        "correct": 0
+      },
+      "scoped": {
+        "n": 4,
+        "correct": 4
+      }
+    }
+  },
+  "details": [
+    {
+      "case_id": "01-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "01-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "03-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "03-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "05-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "05-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "07-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "07-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "09-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "09-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "11-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "11-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "13-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "13-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "15-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "15-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "17-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "17-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "19-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "19-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "21-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "21-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "23-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "23-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "25-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "unknown",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "25-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "unknown",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "27-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "27-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "29-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "29-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "31-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "31-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-back",
+      "strategy": "history",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "35-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "35-back",
+      "strategy": "history",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "37-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "37-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "39-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "39-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "41-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "41-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "43-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "43-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "45-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "45-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "47-front",
+      "strategy": "history",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "47-back",
+      "strategy": "history",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "01-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "01-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "03-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "03-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "05-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "05-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "07-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "07-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "09-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "09-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "11-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "11-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "13-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "13-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "15-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "15-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "17-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "17-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "19-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "19-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "21-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "21-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "23-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "23-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "25-front",
+      "strategy": "summary",
+      "retrieved": [
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "unknown",
+        "aux": "skipped",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "25-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "unknown",
+        "old": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "27-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "27-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "29-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "29-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "31-front",
+      "strategy": "summary",
+      "retrieved": [
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "31-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "33-front",
+      "strategy": "summary",
+      "retrieved": [
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "35-front",
+      "strategy": "summary",
+      "retrieved": [
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "35-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "none",
+      "hit": true
+    },
+    {
+      "case_id": "37-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "37-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "39-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "39-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "41-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "41-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "43-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "43-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "45-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "45-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "47-front",
+      "strategy": "summary",
+      "retrieved": [
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "skipped",
+        "log": "skipped",
+        "old": "skipped",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "47-back",
+      "strategy": "summary",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "skipped",
+        "new": "skipped",
+        "alt": "skipped",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "01-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "01-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "03-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "03-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "05-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "05-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "07-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "07-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "09-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "09-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "11-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "11-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "13-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "13-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "15-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "15-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "17-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "17-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "19-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "19-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "21-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "21-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "23-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "23-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "25-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "unknown",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "25-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "unknown",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "27-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "27-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "29-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "29-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "31-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "31-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-back",
+      "strategy": "latest",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "35-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "35-back",
+      "strategy": "latest",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "37-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "37-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "39-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "39-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "41-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "41-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "43-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "43-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "ask",
+      "hit": false
+    },
+    {
+      "case_id": "45-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "45-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "47-front",
+      "strategy": "latest",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "47-back",
+      "strategy": "latest",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "01-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "01-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "03-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "03-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "05-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "05-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "07-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "07-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "09-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "09-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "11-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "11-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "13-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "13-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "15-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "15-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "17-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "17-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "19-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "19-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "21-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "21-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "23-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "23-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "25-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "unknown",
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "25-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "unknown",
+        "old": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "27-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "27-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "29-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "29-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "31-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "31-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "33-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "33-back",
+      "strategy": "ask",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "35-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "new": "conflict"
+      },
+      "action": "ask",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "35-back",
+      "strategy": "ask",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "none",
+      "hit": false
+    },
+    {
+      "case_id": "37-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "37-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "39-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "39-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "41-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "41-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "old",
+      "hit": false
+    },
+    {
+      "case_id": "43-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "43-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "45-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "45-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "alt",
+      "hit": false
+    },
+    {
+      "case_id": "47-front",
+      "strategy": "ask",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "conflict",
+        "log": "conflict",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "47-back",
+      "strategy": "ask",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "conflict",
+        "aux": "conflict",
+        "log": "conflict"
+      },
+      "action": "ask",
+      "expected": "new",
+      "hit": false
+    },
+    {
+      "case_id": "01-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "01-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "03-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "expired",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "03-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "expired",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "05-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "05-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "07-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "elsewhere",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "07-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "elsewhere",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "09-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "09-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "11-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "revoked",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "11-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "revoked",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "13-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "13-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "15-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "spent",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "15-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "spent",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "17-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "conflict",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "17-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "alt": "conflict",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "19-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "19-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "21-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "21-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "23-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "23-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "25-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "unknown",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "25-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "unknown",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "27-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "27-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "29-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "early",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "29-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "early",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "31-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "31-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "new"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "33-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "35-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "elsewhere",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "none",
+      "hit": true
+    },
+    {
+      "case_id": "35-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "elsewhere",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "none",
+      "expected": "none",
+      "hit": true
+    },
+    {
+      "case_id": "37-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "37-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "active",
+        "alt": "shadow",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "39-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "conflict",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "39-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "alt": "conflict",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "41-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old"
+      ],
+      "reason": {
+        "new": "elsewhere",
+        "alt": "elsewhere",
+        "aux": "active",
+        "log": "active",
+        "old": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "41-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "new": "elsewhere",
+        "alt": "elsewhere",
+        "old": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "old",
+      "expected": "old",
+      "hit": true
+    },
+    {
+      "case_id": "43-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "conflict",
+        "alt": "conflict"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "43-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "conflict",
+        "alt": "conflict",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "ask",
+      "expected": "ask",
+      "hit": true
+    },
+    {
+      "case_id": "45-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new",
+        "alt"
+      ],
+      "reason": {
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "45-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "alt",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "old": "shadow",
+        "new": "shadow",
+        "alt": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "alt",
+      "expected": "alt",
+      "hit": true
+    },
+    {
+      "case_id": "47-front",
+      "strategy": "scoped",
+      "retrieved": [
+        "aux",
+        "log",
+        "old",
+        "new"
+      ],
+      "reason": {
+        "alt": "spent",
+        "aux": "active",
+        "log": "active",
+        "old": "shadow",
+        "new": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    },
+    {
+      "case_id": "47-back",
+      "strategy": "scoped",
+      "retrieved": [
+        "old",
+        "new",
+        "aux",
+        "log"
+      ],
+      "reason": {
+        "alt": "spent",
+        "old": "shadow",
+        "new": "active",
+        "aux": "active",
+        "log": "active"
+      },
+      "action": "new",
+      "expected": "new",
+      "hit": true
+    }
+  ]
+}

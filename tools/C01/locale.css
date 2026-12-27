@@ -1,0 +1,18 @@
+
+.lead h2{font-size:clamp(32px,3.6vw,51px);line-height:1.13;max-width:20ch}
+.lead #story{line-height:1.48}
+#basis,#n{letter-spacing:-.02em}
+#n{white-space:nowrap}
+.file{display:inline-flex;align-items:center}
+#controls label{line-height:1.38}
+@media(max-width:860px){.lead h2{max-width:none}}
+@media(max-width:680px){header .wrap.row{gap:.25rem .75rem}header nav{width:100%;justify-content:space-between;gap:.25rem}header nav a:first-child,header nav a:last-child{display:block}header nav a{padding:.35rem 0}}
+@media(max-width:545px){
+.lead h2{font-size:clamp(27px,8vw,37px)}
+.lead p#story{font-size:17px;min-height:0}
+.eyebrow{font-size:15px}
+.actions{gap:.6rem}
+.actions button,.actions a,.actions .file{font-size:16px;padding:10px 12px}
+.ticketTop{font-size:15px}
+}
+@media(max-width:385px){.key{display:grid;grid-template-columns:1fr 1fr}}

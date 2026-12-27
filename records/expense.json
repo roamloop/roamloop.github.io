@@ -1,0 +1,19 @@
+{
+  "slug": "expense",
+  "project": "A05",
+  "version": "0.9.0",
+  "verified": "2026-12-26",
+  "record": {
+    "type": "software",
+    "ref": "samples/attempts.csv",
+    "input": 90,
+    "minutes": 4,
+    "base": 9,
+    "passed": 3,
+    "expected": 5
+  },
+  "limit": [
+    "六笔费用均为合成样例。仅调整时薪，未计实际电费或其他开销。",
+    "The six charges are synthetic. Only the hourly rate changes. Actual electricity and overhead were not measured."
+  ]
+}

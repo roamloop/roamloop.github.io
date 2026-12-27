@@ -1,0 +1,31 @@
+/* The site frame stays outside each tool's working area. */
+#collection-rail {
+  display:block; width:100%; margin:0; padding:0; box-sizing:border-box;
+  background:#faf7ee; color:#143e34; border-bottom:1px solid #dadfd6;
+  font:500 16px/1.35 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-align:left; overflow-wrap:anywhere;
+}
+#collection-rail .collection-inner {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:4px 14px; padding:3px 0; margin:0 auto; width:min(92%,1216px);
+}
+#collection-rail a {display:inline-flex; gap:8px;align-items:center;
+  text-decoration:none;color:#105c50;min-height:40px;padding:0; font:inherit;
+  background:transparent; border:0; border-radius:0; box-shadow:none; margin:0}
+#collection-rail a:focus-visible {outline:3px solid #bf6211;outline-offset:2px}
+#collection-rail a:hover {text-decoration:underline; text-underline-offset:4px}
+#collection-rail svg {display:block; position:static; width:28px; height:24px; flex-shrink:0}
+#collection-rail .collection-brand {font-weight:720}
+#collection-rail .collection-end {display:flex;gap:6px 21px;flex-wrap:wrap;align-items:center}
+#collection-rail .collection-jump {display:none}
+@media(min-width:760px){#collection-rail .collection-jump {display:inline-flex}}
+@media(max-width:400px){#collection-rail .collection-end {gap:12px}}
+@media print {#collection-rail {display:none!important}}
+@media(max-width:620px) {
+  #collection-rail .collection-home {display:none}
+  #collection-rail .collection-inner {gap:0 8px}
+  #collection-rail .collection-end {gap:0 14px}
+  #collection-rail .collection-next {font-weight:600}
+  #collection-rail .collection-brand {gap:4px}
+}
+@media(min-width:621px) { #collection-rail .collection-next {font-weight:650} }

@@ -1,0 +1,9 @@
+run_id,task_id,route,accepted,reviewed,currency,amount,basis,human_minutes,duration_ms,cap
+l1,报告 A,cheap,true,true,CNY,1,invoice,0,5200,2
+h1,报告 A,strong,true,true,CNY,3,invoice,0,7000,4
+l2,报告 B,cheap,false,false,CNY,1,invoice,0,3200,2
+h2,报告 B,strong,true,true,CNY,3,invoice,0,7800,4
+l3,报告 C,cheap,true,true,CNY,1,invoice,6,8000,2
+h3,报告 C,strong,true,true,CNY,3,invoice,0,6000,4
+l4,报告 D,cheap,true,true,CNY,1,invoice,1,3500,2
+h4,报告 D,strong,true,true,CNY,3,invoice,0,5600,4

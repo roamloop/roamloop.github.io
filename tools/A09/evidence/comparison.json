@@ -1,0 +1,100 @@
+{
+  "schema_version": "trial-record/1",
+  "project_id": "A09",
+  "case_id": "same-summary",
+  "input_kind": "synthetic",
+  "evidence_kind": "software_lookup_mock_examples",
+  "config": {
+    "node": "v26.0.0",
+    "platform": "darwin",
+    "external_requests": 0
+  },
+  "observed": [
+    {
+      "strategy": "explicit_path",
+      "attempts": [
+        {
+          "target": "GET /orders",
+          "route": "GET /orders",
+          "pass": true
+        },
+        {
+          "target": "GET /users",
+          "route": "GET /users",
+          "pass": true
+        }
+      ],
+      "accepted": 2,
+      "wrong_route": 0,
+      "elapsed_ms": 0.582
+    },
+    {
+      "strategy": "summary_first",
+      "attempts": [
+        {
+          "target": "GET /orders",
+          "route": "GET /orders",
+          "pass": true
+        },
+        {
+          "target": "GET /users",
+          "route": "GET /orders",
+          "pass": false
+        }
+      ],
+      "accepted": 1,
+      "wrong_route": 1,
+      "elapsed_ms": 0.998
+    },
+    {
+      "strategy": "card_route",
+      "attempts": [
+        {
+          "target": "GET /orders",
+          "route": "GET /orders",
+          "pass": true
+        },
+        {
+          "target": "GET /users",
+          "route": "GET /users",
+          "pass": true
+        }
+      ],
+      "accepted": 2,
+      "wrong_route": 0,
+      "elapsed_ms": 1.122
+    }
+  ],
+  "expected": [
+    [
+      "GET /orders",
+      "查询状态",
+      {
+        "order": "B4"
+      },
+      {
+        "status": "ready"
+      }
+    ],
+    [
+      "GET /users",
+      "查询状态",
+      {
+        "user": "U2"
+      },
+      {
+        "active": true
+      }
+    ]
+  ],
+  "outcome": "descriptive",
+  "cost": 0,
+  "elapsed_ms": 2.702,
+  "limitations": [
+    "Two fixed route tasks. Summary baseline intentionally lacks a disambiguator. No humans or live APIs. CPU timing from one run."
+  ],
+  "evidence": [
+    "examples/store.json",
+    "tests/compare.cjs"
+  ]
+}

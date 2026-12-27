@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>六月月报 · 禾页</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}body{margin:0;background:#faf7ee;color:#193934;font:18px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(94% - 10px,900px);margin:auto;padding-bottom:70px}header,.actions,.bar,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:26px 0;border-bottom:1px solid #d2d8c9;color:#4a625a;font-size:16px}.brand{font-size:22px;color:#105c50}.brand i{width:23px;height:23px;border:4px solid #105c50;border-radius:14px 0;transform:rotate(-12deg);background:#f3c36a}h1,h2{font-size:clamp(27px,4vw,38px);line-height:1.32;margin:5px 0 18px;letter-spacing:-.02em}h2{font-size:22px}#gate,#end{max-width:640px;padding:7vh 0 0}.kicker,#mode{font-size:16px;font-weight:650;color:#105c50}button,select,summary{font:inherit;font-size:17px;color:#105c50;background:#fffef9;border:1px solid #78938a;padding:10px 18px;border-radius:9px;min-height:48px;cursor:pointer}summary{background:none;border:none;padding-left:0;font-weight:650}.primary,button[aria-pressed=true]{color:white;background:#105c50;border-color:#105c50}button:hover{box-shadow:0 0 0 2px #105c50}button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #bb4b12;outline-offset:4px}details,#receipt{border-top:1px solid #cfd3c7;margin-top:38px;padding:16px 0}label{display:block;margin:16px 0}select{display:block;margin-top:8px;max-width:100%}input{width:23px;height:23px;flex-shrink:0;accent-color:#105c50}.check{display:flex;gap:10px}#goal{padding:12px 0;font-weight:600}#surface{background:#fffefa;border:1px solid #cfd3c7;padding:clamp(18px,4vw,38px);border-radius:18px;box-shadow:0 6px 1px #eae8da}.bar h1{font-size:29px;margin-bottom:5px}.figure{margin-top:20px;padding-top:20px;border-top:1px solid #dedfd4}.figure strong{display:block;font-size:42px;line-height:1.28;letter-spacing:-.03em}.plot{padding:0;margin:23px 0 0}.plot li{display:grid;grid-template-columns:auto 1fr 7ch;align-items:center;gap:18px;margin-top:16px}.plot b{text-align:right;font-variant-numeric:tabular-nums}.plot i{background:#105c50;height:16px;border-radius:2px}.plot li:nth-child(2) i{width:71.4286%;background:#438879}.plot li:nth-child(3) i{width:57.1429%;background:#759e8e}.tray,#chooser,#detail,#about{padding:16px;background:#edf2e9;margin:16px 0 0;border-radius:8px}.tray button{margin:4px}#msg,#issue{color:#923710;font-weight:600;overflow-wrap:anywhere}#what{overflow-wrap:anywhere}.finish{margin-top:26px}#mode{margin-left:auto}#receipt{max-width:690px}[hidden]{display:none!important}@media(max-width:580px){body{font-size:17px}header{padding:16px 0}#goal{margin:10px 0}.actions{gap:8px}.bar h1{font-size:25px}button{padding:9px 12px;font-size:16px}#gate{padding-top:28px}.figure strong{font-size:34px}.figure{margin-top:14px;padding-top:12px}.plot{margin-top:15px}.plot li{gap:10px;font-size:16px}.tray,#chooser{padding:12px}#mode{width:100%}}
+</style></head>
+<body data-arm="A">
+<main>
+<header><b class="brand"><i aria-hidden="true"></i> 禾页</b><span>本地练习 · 虚构数据</span></header>
+<section id="gate">
+<p class="kicker">报表任务 · 约一分钟</p>
+<h1>给同事留一份月报</h1>
+<p>先读任务，按自己的习惯操作。你可以随时结束。</p>
+<button id="practice" class="primary">开始练习，不记录</button>
+<details id="opt"><summary>自愿留下操作记录</summary>
+<p>仅用于复核首次使用时的困难。自愿开始后，本浏览器会保存随机代号、版本、是否首次使用、按钮名称、相对耗时、任务结果和可选回答。没有录屏、键盘原文或自动上传。提前离开记为未完成。</p>
+<p>只有你主动交给研究者的文件才可供其本地复核。共享设备仍可能暴露记录。请在完成后清除，或随时撤回。已交付的副本需要把撤回文件交给接收方处理。</p>
+<label>此前是否看过这项任务的操作页？
+<select id="first"><option value="">请选择</option><option value="yes">没有，第一次</option><option value="no">看过或不确定</option></select></label>
+<label class="check"><input type="checkbox" id="consent">我同意在此设备记录并用于本次本地复核。</label>
+<label class="check"><input type="checkbox" id="allow">可另外将代号、版本、首个障碍和结果导入本地需求分析工具（可选）。</label>
+<button id="record">同意并开始记录</button></details></section>
+<section id="task" hidden>
+<p id="goal" tabindex="-1">请把六月全部门店的销售报告保存为 <span style="white-space:nowrap">CSV 文件</span>，方便同事离线查看。</p>
+<section id="surface" aria-label="报告">
+<div class="bar"><div><span class="kicker">全部门店</span><h1>六月销售报告</h1></div>
+<div class="actions"><button data-act="export">导出报告</button><button data-act="detail" aria-expanded="false">查看明细</button>
+<button data-act="more" aria-expanded="false">更多 ▾</button></div></div>
+<div id="more" class="tray" hidden><button data-act="about">统计口径</button></div>
+<p id="about" hidden>按门店汇总六月已完成的订单，扣除本月退款。</p>
+<div id="detail" hidden>河畔店 420 单，松林店 300 单，南桥店 240 单。</div>
+<section id="chooser" hidden>
+<h2 tabindex="-1">文件格式</h2>
+<div class="actions"><button data-act="csv" aria-pressed="false">CSV 表格</button><button data-act="json" aria-pressed="false">JSON 数据</button></div>
+<p role="status" id="issue"></p>
+<div class="actions"><button data-act="save" class="primary">下载文件</button><button data-act="back">返回报告</button></div>
+</section>
+<div class="figure"><span>销售额（元）</span><strong>48,000</strong></div>
+<ul class="plot"><li>河畔店<i></i><b>21,000</b></li><li>松林店<i></i><b>15,000</b></li><li>南桥店<i></i><b>12,000</b></li></ul>
+</section>
+<div class="actions finish"><button id="quit">结束任务</button><button id="fault">遇到技术故障</button><span id="mode"></span></div>
+</section>
+<section id="end" hidden><h1 tabindex="-1" id="outcome"></h1><p id="hint"></p>
+<div id="feedback"><label>如果遇到了困难，最早在哪里？（可选）
+<select id="report"><option value="unknown">跳过</option><option value="none">没有困难</option><option value="entry">寻找入口</option><option value="format">选择文件格式</option><option value="save">保存文件</option></select></label></div>
+<button id="reset">回到开始页</button></section>
+<section id="receipt" hidden><h2>这台设备上的记录</h2>
+<p id="what"></p><div class="actions"><button id="take">下载反馈 JSON</button><button id="deleteLocal">仅清除本机副本</button><button id="withdraw">撤回并删除记录</button></div>
+<p>只交给已约定的接收方。撤回后请一并删除旧副本。撤回文件只包含随机代号和版本。</p></section>
+<p role="status" id="msg"></p>
+</main>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const group = document.body.dataset.arm;
+const key = 'sheet.user.v1.' + group;
+let previous=null;
+let log = null, active = false, tracking = false, began = 0, format = null, stage = 'entry';
+const envelope = (rows,withdrawn=[])=>({schema_version:'1.0',project_id:'B05',task_id:'export',version:1,sessions:rows,withdrawn});
+const day = 86400000;
+const elapsed = () => Math.min(day,Math.round(performance.now()-began));
+function file(name,text,type='application/json'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+}
+function receipt(){
+  $('receipt').hidden=!log;
+  if(!log) return;
+  const r=log.sessions[0];
+  $('what').textContent=r ? '版本 '+group+' · '+r.events.length+' 次操作 · 代号 '+r.session_id : '已撤回。可下载撤回文件，交给保有旧副本的接收方。';
+  $('take').hidden=active; $('deleteLocal').hidden=active||!r;
+  $('take').textContent=r?'下载反馈 JSON':'下载撤回文件';
+  $('withdraw').textContent=r?'撤回并删除记录':'清除本机撤回凭据';
+}
+function persist(){
+  try {
+    if(localStorage.getItem(key)!==previous){location.reload();return false}
+    const next=JSON.stringify(log);
+    localStorage.setItem(key,next);previous=next;receipt();$('msg').textContent='';return true
+  }
+  catch {
+    if(previous===null)$('msg').textContent='浏览器未能保存。请允许本地存储，或选择不记录的练习。';
+    else {
+      receipt();
+      $('msg').textContent='本机保存失败。最新记录只在此页，旧副本可能仍在本机。请在结束后下载文件，再清理本机副本。';
+    }
+    return false;
+  }
+}
+function start(record) {
+  $('msg').textContent='';
+  if(record){
+    if(log){$('msg').textContent='本机已有一份记录。请先保存或撤回，避免覆盖。';return}
+    if(!$('consent').checked || !$('first').value){
+      $('msg').textContent='请声明是否首次使用并确认同意，或选择不记录的练习。';
+      (!$('first').value?$('first'):$('consent')).focus();return;
+    }
+    const code=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+    log=envelope([{group,participant_id:code,session_id:code,first_use:$('first').value==='yes',
+      evidence_kind:'observed',consent:true,allow_analysis:$('allow').checked,events:[],outcome:'closed',first_obstacle:'unknown',reported:'unknown',elapsed_ms:null}]);
+    if(!persist()){log=null;return}
+  }
+  tracking=record;active=true;began=performance.now();
+  $('gate').hidden=true;$('task').hidden=false;$('goal').focus();
+  $('mode').textContent=record?'本机记录中':'不记录';$('receipt').hidden=!tracking;
+  if(record)receipt();
+}
+function eventStep(action){
+  if(!tracking||!active)return;
+  const r=log.sessions[0];
+  if(r.events.length>=1000||elapsed()>=day){end('fault');return}
+  r.elapsed_ms=elapsed();r.events.push({action,at_ms:r.elapsed_ms});
+  if(r.first_obstacle==='unknown' && (
+    (stage==='entry' && ['detail','about'].includes(action))||
+    (stage==='format' && ['save','back'].includes(action))||action==='json'||
+    (stage==='save' && action==='back'))) r.first_obstacle=action==='json'?'format':stage;
+  persist();
+}
+function end(outcome){
+  if(!active)return;
+  active=false;
+  if(tracking){
+    const r=log.sessions[0];r.elapsed_ms=elapsed();r.outcome=outcome;
+    if(r.first_obstacle==='unknown'&&outcome==='completed')r.first_obstacle='none';
+    persist();
+  }
+  $('task').hidden=true;$('end').hidden=false;$('feedback').hidden=!tracking;
+  $('outcome').textContent=({completed:'已请求下载 CSV',abandoned:'任务已结束',fault:'已结束，遇到技术故障'})[outcome];
+  $('hint').textContent=(outcome==='completed'?'请检查下载列表。网页无法确认文件是否落盘。':'')+
+    (tracking?' 你可以查看记录并自行决定是否交付。':' 这次练习没有记录。');
+  $('outcome').focus();
+}
+function openPanel(id){
+  const el=$(id);el.hidden=!el.hidden;
+  document.querySelector('[data-act='+id+']').setAttribute('aria-expanded',String(!el.hidden));
+}
+function markFormat(kind){
+  format=kind;
+  for(const b of $('chooser').querySelectorAll('[aria-pressed]')) b.setAttribute('aria-pressed',String(b.dataset.act===kind));
+  $('issue').textContent='';
+}
+$('surface').addEventListener('click',e=>{
+  const action=e.target.closest('[data-act]')?.dataset.act;
+  if(!action||!active)return;
+  eventStep(action);if(!active)return;
+  if(action==='more'||action==='detail'){openPanel(action);return}
+  if(action==='about'){$('about').hidden=!$('about').hidden;return}
+  if(action==='export'){
+    stage='format';markFormat(null);$('chooser').hidden=false;document.querySelector('.bar').hidden=true;
+    if(!$('more').hidden)openPanel('more');
+    $('about').hidden=true;$('chooser').querySelector('h2').focus();return;
+  }
+  if(action==='back'){
+    stage='entry';$('chooser').hidden=true;document.querySelector('.bar').hidden=false;
+    document.querySelector(group==='A'?'[data-act=export]':'[data-act=more]').focus();return;
+  }
+  if(action==='csv'||action==='json'){markFormat(action);stage=action==='csv'?'save':'format';return}
+  if(action==='save'){
+    if(!format){$('issue').textContent='请选择一种文件格式，再下载。';return}
+    if(format==='json'){
+      file('june.json',JSON.stringify({'河畔店':21000,'松林店':15000,'南桥店':12000}));
+      $('issue').textContent='已请求下载 JSON。请核对任务中的文件格式。';return;
+    }
+    file('june.csv','\uFEFF门店,六月销售额（元）\r\n河畔店,21000\r\n松林店,15000\r\n南桥店,12000\r\n','text/csv;charset=utf-8');
+    end('completed');
+  }
+});
+$('practice').onclick=()=>start(false);$('record').onclick=()=>start(true);
+$('quit').onclick=()=>end('abandoned');$('fault').onclick=()=>end('fault');
+$('reset').onclick=()=>location.reload();
+$('report').onchange=()=>{if(tracking&&log){log.sessions[0].reported=$('report').value;persist()}};
+$('take').onclick=()=>file(log.sessions.length?'feedback.json':'withdraw.json',JSON.stringify(log,null,2));
+$('deleteLocal').onclick=()=>{
+  if(!confirm('仅删除本机副本，已交付的反馈仍有效。请先保存反馈文件，后续可凭其中的随机代号要求接收方撤回。'))return;
+  try{if(localStorage.getItem(key)===previous)localStorage.removeItem(key);location.reload()}catch{$('msg').textContent='未能清除，请在浏览器中删除本地数据。'}
+};
+addEventListener('storage',e=>{if(e.key===key||e.key===null){active=false;location.reload()}});
+$('withdraw').onclick=()=>{
+  if(log.sessions.length){
+    log=envelope([],[log.sessions[0].session_id]);tracking=false;active=false;
+    $('gate').hidden=true;$('end').hidden=false;$('task').hidden=true;$('feedback').hidden=true;
+    $('outcome').textContent='已撤回';$('hint').textContent='旧下载文件须自行删除。';
+    if(!persist()){receipt();$('msg').textContent='未能覆盖本机旧记录，请手动清除浏览器数据。'}
+    $('outcome').focus();
+  } else {
+    if(!confirm('已保存需要的撤回文件？清除后此处不能再下载。'))return;
+    try{if(localStorage.getItem(key)===previous)localStorage.removeItem(key);location.reload()}catch{$('msg').textContent='清除失败，请在浏览器中删除本地数据。'}
+  }
+};
+addEventListener('pagehide',()=>{if(active&&tracking&&log){log.sessions[0].elapsed_ms=elapsed();persist()}});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+try{const data=localStorage.getItem(key);if(data){previous=data;log=JSON.parse(data);receipt()}}catch{$('msg').textContent='无法读取本机记录，仍可不记录练习。'}
+</script></body></html>
