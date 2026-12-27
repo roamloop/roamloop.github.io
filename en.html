@@ -78,7 +78,7 @@
         <p>Today's hardware serves humans. Tomorrow's users will be agents. Auto-discovers cameras, mics, USB serial boards (ESP32, Feetech servos, SCPI lab gear), and power sensors with frozen-stream guards, active self-calibration, endpoint safety envelopes, and a live local workbench.</p>
         <pre>pip install git+https://github.com/roamloop/hardware-anything.git
 hw demo
-hw ui --port 7410</pre>
+npx skills add roamloop/hardware-anything</pre>
       </div>
       <div class="card-foot">
         <span>Python 3.11+ stdlib · zero dependencies</span>
@@ -92,7 +92,8 @@ hw ui --port 7410</pre>
         <h2>RoamLoop CLI</h2>
         <p>Carry portable, revocable working rules across Claude Code, Codex, Cursor, and OpenClaw; inspect opaque skills and MCP schemas in plain language; turn silent agent regressions into repeatable CI checks.</p>
         <pre>npx --yes github:roamloop/roamloop verify
-npx --yes github:roamloop/roamloop passport preview</pre>
+npx skills add roamloop/roamloop
+# Claude Code: /plugin marketplace add roamloop/roamloop</pre>
       </div>
       <div class="card-foot">
         <span>Node 22+ · 22/22 tests · <a href="check/index.html">Browser Verifier →</a></span>

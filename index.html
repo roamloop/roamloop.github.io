@@ -78,7 +78,7 @@
         <p>今天的硬件是为人设计的，明天的第一用户将是 AI Agent。自动发现本机摄像头、麦克风、USB 串口（ESP32 / 飞特舵机 / SCPI 仪器）与电源传感器；自带断流/卡死画面拦截、低力微探自标定、端侧硬安全限幅、断连对账与本地 Web 工作台。</p>
         <pre>pip install git+https://github.com/roamloop/hardware-anything.git
 hw demo
-hw ui --port 7410</pre>
+npx skills add roamloop/hardware-anything</pre>
       </div>
       <div class="card-foot">
         <span>Python 3.11+ 标准库 · 零外部依赖</span>
@@ -92,7 +92,8 @@ hw ui --port 7410</pre>
         <h2>RoamLoop CLI</h2>
         <p>一套零常驻进程的工具链：把你的个人工作习惯与项目约束作为可撤回护照同步给 Claude Code、Codex、Cursor 与 OpenClaw；用人话透视 Skill 冲突与 MCP Schema 膨胀；将静默工具失败固化成团队 CI 永久回归。</p>
         <pre>npx --yes github:roamloop/roamloop verify
-npx --yes github:roamloop/roamloop passport preview</pre>
+npx skills add roamloop/roamloop
+# Claude Code: /plugin marketplace add roamloop/roamloop</pre>
       </div>
       <div class="card-foot">
         <span>Node 22+ · 22/22 单测 · <a href="check/index.html">浏览器离线验收 →</a></span>

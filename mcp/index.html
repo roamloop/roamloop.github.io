@@ -1662,8 +1662,8 @@ function drawCompatible(){
   text("channelNote",t("¹ 只计缺少目标且允许退出的条件。","¹ Only when the target was absent and opting out was allowed.")+" "+$("channelNote").textContent);
   const stat=remote.stats;
   writeLines("portNotes",[
-    ["RunAPI · "+num(stat.positions)+" 个位置，"+num(stat.unique)+" 个不同请求。发出 "+num(stat.sent)+" 个，实收 "+num(stat.received)+" 条。候选和提示相同的四个位置复用本地记录。模型 ID 来自兼容端响应。",
-     "RunAPI · "+num(stat.positions)+" positions, "+num(stat.unique)+" distinct requests planned, "+num(stat.sent)+" sent, "+num(stat.received)+" replies. Four repeated positions reuse identical saved requests. The model IDs come from the compatible endpoint."],
+    ["Compatible API · "+num(stat.positions)+" 个位置，"+num(stat.unique)+" 个不同请求。发出 "+num(stat.sent)+" 个，实收 "+num(stat.received)+" 条。候选和提示相同的四个位置复用本地记录。模型 ID 来自兼容端响应。",
+     "Compatible API · "+num(stat.positions)+" positions, "+num(stat.unique)+" distinct requests planned, "+num(stat.sent)+" sent, "+num(stat.received)+" replies. Four repeated positions reuse identical saved requests. The model IDs come from the compatible endpoint."],
     ["未发送 "+stat.unsubmitted+" 个，另有 "+stat.unreturned+" 个没有回复记录。"+stat.cache_conflicts+" 份回执的缓存计数互相冲突，保留为空。"+stat.above_cap+" 份回执报告的输出用量高于请求上限。",
      stat.unsubmitted+" were not sent. Another "+stat.unreturned+" have no reply on file. "+stat.cache_conflicts+" cache counts conflicted and are left null. "+stat.above_cap+" replies reported output use above the requested limit."],
     ["缺测不记成答错。已返回的截断、非指定格式和其他结束状态保留在分母里。缓存字段未报告时为 null。完整模型名、逐次用量和缺测位置在下载里。",
