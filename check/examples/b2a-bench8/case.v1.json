@@ -1,0 +1,549 @@
+{
+  "version": "case.v1",
+  "cases": [
+    {
+      "id": "01.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"action\":\"list\"},\"name\":\"browser_tabs\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "browser_tabs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "browser_tabs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"browser\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "browser_tabs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"t3\"],\"pending\":[\"t8\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "browser_tabs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"pageId\":7,\"pageSize\":2,\"types\":[\"error\",\"warn\"]},\"name\":\"list_console_messages\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "list_console_messages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "list_console_messages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"pageId\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "list_console_messages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"m11\"],\"pending\":[\"m12\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "list_console_messages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"method\":\"get_comments\",\"owner\":\"demo\",\"pullNumber\":42,\"repo\":\"loop\"},\"name\":\"pull_request_read\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "pull_request_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "pull_request_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"repo\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "pull_request_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"1\"],\"pending\":[\"2\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "pull_request_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"path\":\"notes.txt\",\"tail\":4},\"name\":\"read_text_file\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_text_file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_text_file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"path\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_text_file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"r4\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_text_file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"mode\":\"formulas\",\"path\":\"plan.xlsx\",\"range\":\"C2\",\"sheet\":\"Budget\"},\"name\":\"read_range\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"sheet\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"C2\"],\"pending\":[\"C3\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"path\":\"/v1/payment_intents/pi_71\"},\"name\":\"stripe_api_read\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "stripe_api_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "stripe_api_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"payment_intent\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "stripe_api_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"pi_71\"],\"pending\":[\"re_4\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "stripe_api_read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"id\":\"gid://shopify/Order/731\"},\"name\":\"get_order\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "get_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "get_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"id\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "get_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"731\"],\"pending\":[\"W9\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "get_order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22.present",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"orderId\":51,\"shipbob_channel_id\":9},\"name\":\"GET /2026-07/order/{orderId}\"}],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "GET /2026-07/order/{orderId}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22.absent",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "GET /2026-07/order/{orderId}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22.missing",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"shipbob_channel_id\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "GET /2026-07/order/{orderId}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22.partial",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"81\"],\"pending\":[\"82\",\"83\"]}"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "GET /2026-07/order/{orderId}"
+          ]
+        }
+      ]
+    }
+  ]
+}

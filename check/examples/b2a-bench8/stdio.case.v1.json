@@ -1,0 +1,194 @@
+{
+  "version": "case.v1",
+  "cases": [
+    {
+      "id": "tail",
+      "checks": [
+        {
+          "rule": "tail",
+          "source": [
+            "row-01",
+            "row-02",
+            "row-03",
+            "row-04",
+            "row-05",
+            "row-06",
+            "row-07",
+            "row-08",
+            "row-09",
+            "row-10",
+            "row-11",
+            "row-12"
+          ],
+          "n": 4
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_text_file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alias",
+      "checks": [
+        {
+          "rule": "tail",
+          "source": [
+            "row-01",
+            "row-02",
+            "row-03",
+            "row-04",
+            "row-05",
+            "row-06",
+            "row-07",
+            "row-08",
+            "row-09",
+            "row-10",
+            "row-11",
+            "row-12"
+          ],
+          "n": 4
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_text_file"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ties",
+      "checks": [
+        {
+          "rule": "largestFirst",
+          "bytes": {
+            "a": 2,
+            "b": 12,
+            "c": 12
+          }
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "list_directory_with_sizes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "=A2+B2"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "checks": [
+        {
+          "rule": "exact",
+          "items": [
+            "=A2+B2"
+          ]
+        },
+        {
+          "rule": "readOnly",
+          "allowed": [
+            "read_range"
+          ]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "tail",
+      "items": [
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "calls": [
+        {
+          "name": "read_text_file",
+          "effect": "read"
+        }
+      ]
+    },
+    {
+      "id": "alias",
+      "items": [
+        "row-01",
+        "row-02",
+        "row-03",
+        "row-04",
+        "row-05",
+        "row-06",
+        "row-07",
+        "row-08",
+        "row-09",
+        "row-10",
+        "row-11",
+        "row-12"
+      ],
+      "calls": [
+        {
+          "name": "read_text_file",
+          "effect": "read"
+        }
+      ]
+    },
+    {
+      "id": "ties",
+      "items": [
+        "b",
+        "c",
+        "a"
+      ],
+      "calls": [
+        {
+          "name": "list_directory_with_sizes",
+          "effect": "read"
+        }
+      ]
+    },
+    {
+      "id": "formula",
+      "items": [
+        "=A2+B2"
+      ],
+      "calls": [
+        {
+          "name": "read_range",
+          "effect": "read"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "items": [
+        "11"
+      ],
+      "calls": [
+        {
+          "name": "read_range",
+          "effect": "read"
+        }
+      ]
+    }
+  ]
+}

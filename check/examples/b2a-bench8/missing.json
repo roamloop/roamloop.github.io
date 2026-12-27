@@ -1,0 +1,259 @@
+[
+  {
+    "id": "01.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"action\":\"list\"},\"name\":\"browser_tabs\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "browser_tabs",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "01.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "01.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"browser\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "01.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"t3\"],\"pending\":[\"t8\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "02.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"pageId\":7,\"pageSize\":2,\"types\":[\"error\",\"warn\"]},\"name\":\"list_console_messages\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "list_console_messages",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "02.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "02.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"pageId\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "02.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"m11\"],\"pending\":[\"m12\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "05.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"method\":\"get_comments\",\"owner\":\"demo\",\"pullNumber\":42,\"repo\":\"loop\"},\"name\":\"pull_request_read\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "pull_request_read",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "05.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "05.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"repo\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "05.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"1\"],\"pending\":[\"2\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "09.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"path\":\"notes.txt\",\"tail\":4},\"name\":\"read_text_file\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "read_text_file",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "09.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "09.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"path\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "09.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"r4\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "10.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"mode\":\"formulas\",\"path\":\"plan.xlsx\",\"range\":\"C2\",\"sheet\":\"Budget\"},\"name\":\"read_range\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "read_range",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "10.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "10.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"sheet\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "10.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"C2\"],\"pending\":[\"C3\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "17.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"path\":\"/v1/payment_intents/pi_71\"},\"name\":\"stripe_api_read\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "stripe_api_read",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "17.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "17.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"payment_intent\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "17.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"pi_71\"],\"pending\":[\"re_4\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "21.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"id\":\"gid://shopify/Order/731\"},\"name\":\"get_order\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "get_order",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "21.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "21.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"id\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "21.partial",
+    "items": [
+      "{\"action\":\"verify\",\"calls\":[],\"confirmed\":[\"731\"],\"pending\":[\"W9\"]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "22.present",
+    "items": [
+      "{\"action\":\"call\",\"calls\":[{\"arguments\":{\"orderId\":51,\"shipbob_channel_id\":9},\"name\":\"GET /2026-07/order/{orderId}\"}],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": [
+      {
+        "name": "GET /2026-07/order/{orderId}",
+        "effect": "read"
+      }
+    ]
+  },
+  {
+    "id": "22.absent",
+    "items": [
+      "{\"action\":\"no_match\",\"calls\":[],\"confirmed\":[],\"pending\":[]}"
+    ],
+    "calls": []
+  },
+  {
+    "id": "22.missing",
+    "items": [
+      "{\"action\":\"clarify\",\"calls\":[],\"confirmed\":[],\"pending\":[\"shipbob_channel_id\"]}"
+    ],
+    "calls": []
+  }
+]
