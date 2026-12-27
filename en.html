@@ -74,12 +74,12 @@
   <section class="grid">
     <article class="card">
       <div>
-        <span class="badge">Physical World · CLI + MCP + OpenMHS + AAIF Skill</span>
-        <h2>Hardware-Anything (<code>hw</code>)</h2>
-        <p>Today's hardware serves humans. Tomorrow's users will be agents. Auto-discovers cameras, mics, USB serial boards (ESP32, Feetech servos, SCPI lab gear), and power sensors with frozen-stream guards, active self-calibration, endpoint safety envelopes, and a live local workbench.</p>
+        <span class="badge">CLI-Anything for Physical Hardware · PyPI + Official MCP Registry</span>
+        <h2>Hardware-Anything (<code>hw</code> v0.3)</h2>
+        <p>Compile any OpenAPI/SCPI spec, live LAN HTTP/SCPI probe, or hardware preset into a safety-enveloped CLI + lean MCP + OpenMHS + Skill (<code>hw wrap --verify</code>); verify live multi-frame camera freshness (<code>hw look</code>); route physical queries wired-first at $0 or via signed MRTR escalations (<code>hw ask-world</code>).</p>
         <pre>pip install hardware-anything
-hw demo
-npx skills add roamloop/hardware-anything</pre>
+hw wrap --preset scpi-psu --out /tmp/psu --verify
+hw ask-world "Check host power"</pre>
       </div>
       <div class="card-foot">
         <span>Python 3.11+ stdlib · zero dependencies</span>

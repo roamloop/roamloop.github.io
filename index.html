@@ -74,12 +74,12 @@
   <section class="grid">
     <article class="card">
       <div>
-        <span class="badge">物理世界接口 · CLI + MCP + OpenMHS + AAIF Skill</span>
-        <h2>Hardware-Anything (<code>hw</code>)</h2>
-        <p>今天的硬件是为人设计的，明天的第一用户将是 AI Agent。自动发现本机摄像头、麦克风、USB 串口（ESP32 / 飞特舵机 / SCPI 仪器）与电源传感器；自带断流/卡死画面拦截、低力微探自标定、端侧硬安全限幅、断连对账与本地 Web 工作台。</p>
+        <span class="badge">物理世界 CLI-Anything · PyPI + 官方 MCP Registry</span>
+        <h2>Hardware-Anything (<code>hw</code> v0.3)</h2>
+        <p>物理世界的 CLI-Anything：<code>hw wrap</code> 1 秒把任意 OpenAPI / SCPI 手册 / 局域网设备编译为带硬安全限幅的独立 CLI + 精简 MCP + OpenMHS + Skill；<code>hw look</code> 多帧活体与黑屏守卫；<code>hw ask-world</code> 优先本机硬件（$0）否则签发防死循环 MRTR 委托单。</p>
         <pre>pip install hardware-anything
-hw demo
-npx skills add roamloop/hardware-anything</pre>
+hw wrap --preset scpi-psu --out /tmp/psu --verify
+hw ask-world "Check host power"</pre>
       </div>
       <div class="card-foot">
         <span>Python 3.11+ 标准库 · 零外部依赖</span>
