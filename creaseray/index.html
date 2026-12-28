@@ -1,0 +1,1942 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CreaseRay · Fold an ocean</title>
+<meta name="description" content="Fold a ray across a corner. Drop in a picture or OBJ and print the illusion on one sheet. Rendered in this browser.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://roamloop.github.io/creaseray/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RoamLoop">
+<meta property="og:title" content="CreaseRay · Fold an ocean">
+<meta property="og:url" content="https://roamloop.github.io/creaseray/">
+<meta property="og:description" content="Watch the fold, move off the mark, then try your own picture.">
+<meta property="og:image" content="https://roamloop.github.io/creaseray/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A spotted ray appears to swim through the crease of a folded sheet.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2 4 20 12V36L2 28Z' fill='%23173e3f'/%3E%3Cpath d='M20 12 38 4 38 28 20 36Z' fill='%23ff713c'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} :root{font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#172929;background:#f7f6ef;--warm:#fd733e;--ink:#152929;--border:#c9ccc3;--teal:#006a66}
+body{margin:0}h1,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;line-height:1.25}
+button,button span,.row,.tabs,.seg,.brand,.tools,header{display:flex;align-items:center;justify-content:center;gap:9px}
+button{transition:background .14s,color .14s}button:disabled{opacity:.52;cursor:progress}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #ef7431;outline-offset:4px}svg{width:21px;height:21px;flex-shrink:0}
+header{justify-content:space-between;min-height:76px;padding:12px clamp(22px,3.2vw,72px);border-bottom:1px solid var(--border)}
+.brand{font-size:26px;font-weight:760;letter-spacing:-1.5px;gap:10px}.brand svg{width:34px;height:34px}
+.tools{gap:20px}.tools button{font-size:15px;font-weight:580}#lang{padding:9px}.text:hover,#lang:hover{color:var(--teal)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(342px,28vw,422px);margin:auto;min-height:calc(100svh - 76px)}
+.studio{position:sticky;top:0;align-self:start;min-height:610px;height:calc(100svh - 76px);display:flex;flex-direction:column;gap:12px;justify-content:space-between;
+ color:#eef8f3;background:radial-gradient(ellipse at 52% 36%,#366665 0,#1c4144 50%,#102e33 84%);overflow:hidden}
+.studio:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.27;background-size:28px 28px;background-position:center;
+ background-image:radial-gradient(circle,rgba(231,255,251,.42) .8px,transparent 1px)}
+.stagehead{position:relative;display:flex;align-items:center;justify-content:space-between;padding:26px 32px 0;gap:10px}
+.stagehead span,.frameid{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:14px;letter-spacing:.012em}
+.frameid{display:flex;align-items:center;gap:9px;min-width:0}.frameid i{background:#76eaba;display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
+#material{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#size{color:#cae0d9;white-space:nowrap}
+#board{position:relative;flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}
+canvas{display:block;max-width:100%}#paper{position:absolute;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}
+#board.over{box-shadow:inset 0 0 0 5px var(--warm)}
+#hint{text-align:center;display:block;font-size:15px;color:#d2e7e3;margin-top:-6px}
+.controls{position:relative;padding:0 24px 28px;display:flex;gap:16px;align-items:center;flex-direction:column}
+.seg{background:rgba(8,30,34,.62);border:1px solid #618082;padding:5px;border-radius:32px;gap:3px;max-width:100%}
+.seg button,.icon{min-height:43px;line-height:1.1;padding:0 19px;color:#e5efec;font-size:16px;border-radius:30px;font-weight:530;white-space:nowrap}
+.seg button:hover,.icon:hover{background:#315057}
+.seg button[aria-pressed=true]{background:#fbf7ed;color:var(--ink)}.seg button.active{color:#ffc3a1}
+.icon{padding:0;width:43px;border:1px solid #618082;background:rgba(8,30,34,.62)}
+.seg svg{width:19px;height:19px}.legend{display:flex;gap:8px;align-items:center}
+aside{padding:clamp(24px,3vw,43px) clamp(23px,2.45vw,44px) 24px;display:flex;flex-direction:column;gap:24px}
+.kicker{font-size:14px;font-weight:660;letter-spacing:.075em;color:var(--teal);text-transform:uppercase;margin:0 0 7px}
+h1{font-family:ui-serif,Georgia,serif;letter-spacing:-1.4px;font-weight:500;line-height:1.05;font-size:clamp(37px,3.25vw,48px)}
+h1:lang(zh){font:650 35px/1.18 system-ui,sans-serif}
+.sub{color:#445857;font-size:16px;margin-top:12px;line-height:1.54;text-wrap:pretty}
+.tabs{padding:3px;background:#e5e6dd;border-radius:10px;gap:2px}.tabs button{flex:1;padding:11px 6px;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap}
+.tabs button:hover{background:#d3ddd6}.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #22313321}
+.data{border-bottom:1px solid var(--border);padding-bottom:16px}
+.data .row{justify-content:space-between;margin-top:15px;gap:4px;font-size:15px;line-height:1.4;color:#455451}
+#proof{padding:6px;font-size:15px;color:var(--teal)} output{overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums;color:#102b2b;text-align:right;font-weight:620}
+summary{cursor:pointer;padding:15px 0;list-style:none;font-size:16px;font-weight:600}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;font-size:20px;line-height:1}
+details[open] summary:after{content:'−'}details{border-bottom:1px solid var(--border)}
+fieldset{padding:0;margin:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+label{min-width:0;display:block;font-size:14px}input[type=number],select{padding:8px 6px;font-size:16px;background:white;border:1px solid var(--border);border-radius:5px;min-width:0;width:100%;margin-top:4px}
+details .sub{font-size:15px;margin:0 0 16px}details .row{margin:14px 0} .half{flex:1}
+.action{width:100%;min-height:49px;padding:11px 15px;border-radius:8px;font-weight:620;font-size:16px;line-height:1.25;border:1px solid #899b96}
+.action:hover{background:#dee7db}.primary{background:#fd713e;color:#131f20;border-color:#fd713e}.primary:hover{background:#f85c21}
+.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.dark:hover{background:#245052}
+.download{display:grid;gap:10px;margin-top:auto}
+.filelabel{display:flex;justify-content:space-between;align-items:center;gap:12px}.filelabel label{font-size:16px}.filelabel select{width:auto;padding:6px 10px;font-size:15px;margin:0}
+#status{font-size:15px;margin:0;color:var(--teal);overflow-wrap:anywhere}#status:empty{display:none}#status.bad{color:#99310c}
+.toast{background:#163838;padding:8px 16px;border-radius:10px}
+[hidden]{display:none!important}
+#split{position:fixed;inset:0;width:100vw;height:100dvh;background:#000;z-index:3}
+#screen{width:100%;height:100%;touch-action:none}
+#panelBar{position:absolute;display:flex;gap:12px;bottom:12px;left:50%;transform:translateX(-50%);background:#143537;color:#fff;border-radius:10px;padding:12px;font-size:16px;white-space:nowrap}
+#panelBar button{padding:5px 12px;min-height:40px}
+@media (max-width:1100px){.seg button{padding:0 13px}.stagehead{padding:25px 22px 0}.seg svg{display:none}}
+@media (max-width:860px){
+ header{min-height:62px;padding:10px 18px}.brand{font-size:23px}.brand svg{width:29px;height:29px}
+ main{display:block}.studio{min-height:420px;height:60svh;max-height:670px;position:relative;gap:5px}
+ .stagehead{padding:18px 18px 0}.controls{padding:0 11px 17px;gap:11px}
+ .tools{gap:6px}aside{padding:25px 22px 38px;max-width:630px;margin:auto;gap:21px}
+ .seg button{padding:0 16px}#hint{font-size:14px}.sub{font-size:16px}
+}
+@media (max-width:520px){
+ .studio{height:53svh;min-height:372px}.legend{gap:6px}.seg{padding:4px;gap:0}.seg button{padding:0 12px;font-size:14px;min-height:40px}
+ .icon{width:40px;min-height:40px}.frameid span,.stagehead span{font-size:14px}
+ #open{font-size:14px;gap:6px}#lang{font-size:14px}.tools{gap:3px}.brand{gap:6px}
+ .stagehead{padding:15px 14px 0}.filelabel label{font-size:15px}
+}
+@media(max-width:360px){.seg button{padding:0 8px}.tools{gap:0}.brand{font-size:20px}#open svg{display:none}.controls{padding:0 5px 15px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#repo{color:var(--teal);font-size:15px;font-weight:610;text-decoration:none;padding:11px 1px;white-space:nowrap}
+#field{font-size:15px;color:var(--teal);text-align:center;margin:0;text-underline-offset:.16em}
+#repo:hover{text-decoration:underline;text-underline-offset:.2em}
+#repo:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+@media(max-width:600px){header{padding-inline:16px}.tools{gap:12px}#repo{font-size:14px}#lang{padding-inline:3px}#open svg,#repo span{display:none}}
+@media(max-width:435px){header{padding-inline:12px}.brand{font-size:22px}.brand svg{width:27px;height:27px}.tools{gap:12px}}
+@media(max-width:355px){.brand{font-size:20px}.brand svg{display:none}.tools{gap:10px}}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 4 20 12V36L2 28Z" fill="#173e3f"/><path d="M20 12 38 4 38 28 20 36Z" fill="#ff713c"/><path d="M7 16Q20 26 34 14L22 25 18 26Z" fill="#fff"/></svg>CreaseRay</div>
+<div class="tools"><input type="file" accept=".png,.jpg,.jpeg,.webp,.obj,.json" id="file" hidden><button id="open" class="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20V7H11L9 4H2v16m10-10v7m-3-3 3 3 3-3"/></svg><span data-zh="换素材">Open art</span></button><a id="repo" target="_blank" rel="noopener noreferrer" href="https://github.com/roamloop/creaseray">GitHub<span aria-hidden="true"> ↗</span></a><button id="lang" lang="zh">中文</button></div></header>
+<main><section class="studio" aria-label="Preview">
+<div class="stagehead"><div class="frameid"><i></i><span id="material"></span></div><span id="size"></span></div>
+<div id="board"><canvas id="paper" tabindex="0" aria-label="Projection. Use arrow keys to change viewpoint."></canvas></div>
+<div class="controls"><div id="hint" data-zh="拖动画面换视角，也可拖入图片或 OBJ。">Drag to look around. Drop an image or OBJ.</div>
+<div class="legend"><button id="play" class="icon"><span id="pa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></span><span id="pl" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8Z"/></svg></span></button>
+<div class="seg"><button id="flat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zM12 5v14"/></svg><span data-zh="展开">Flat</span></button><button id="fold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16l9-3 9 3V4l-9 3L3 4ZM12 7v10"/></svg><span data-zh="折起">Fold</span></button><button id="eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3"/></svg><span data-zh="视点">Eye view</span></button></div>
+<button class="icon" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2-5.3L20 9M20 3v6h-6"/></svg></button></div></div>
+</section>
+<aside>
+<div><p class="kicker" data-zh="双面透视">Corner projection</p><h1 data-zh="折出一片海">Fold an ocean</h1>
+<p class="sub" id="intro"></p></div>
+<div>
+<div class="tabs"><button id="card" data-zh="纸卡">Paper</button><button id="facade" data-zh="转角屏">LED wall</button><button id="custom" data-zh="自定">Custom</button></div>
+<div class="data"><p class="row"><span data-zh="折角">Bend</span><output id="bend"></output></p>
+<p class="row"><span data-zh="双面宽 × 高">Panels</span><output id="dimensions"></output></p>
+<p class="row"><span data-zh="视点 XYZ">Eye XYZ</span><output id="eyeData"></output></p>
+</div>
+<details id="advanced"><summary data-zh="编辑尺寸">Edit dimensions</summary>
+<p class="sub" data-zh="单位为毫米。折缝中点为原点，向右、向上、向观众为正。正折角把外缘折向观众。">Millimetres from the crease midpoint. Right, up and toward the viewer are positive. A positive bend brings the outside edges closer.</p>
+<form id="edit"><fieldset><label><span data-zh="左宽">Left width</span><input type="number" step="any" required data-field="left"></label><label><span data-zh="右宽">Right width</span><input type="number" step="any" required data-field="right"></label><label><span data-zh="高度">Height</span><input type="number" step="any" required data-field="height"></label><label><span data-zh="左留缝">Left gap</span><input type="number" step="any" required data-field="gap.0"></label><label><span data-zh="右留缝">Right gap</span><input type="number" step="any" required data-field="gap.1"></label><label><span data-zh="折角 °">Bend °</span><input type="number" step="any" required data-field="bend"></label><label><span data-zh="视点 X">Eye X</span><input type="number" step="any" required data-field="eye.0"></label><label><span data-zh="视点 Y">Eye Y</span><input type="number" step="any" required data-field="eye.1"></label><label><span data-zh="视点 Z">Eye Z</span><input type="number" step="any" required data-field="eye.2"></label><label><span data-zh="左像素">Left px</span><input type="number" step="any" required data-field="pixels.0"></label><label><span data-zh="右像素">Right px</span><input type="number" step="any" required data-field="pixels.1"></label><label><span data-zh="行数">Rows px</span><input type="number" step="any" required data-field="pixels.2"></label></fieldset>
+<div id="windowFields" hidden>
+<p class="sub" style="margin:16px 0 8px" data-zh="画面宽高（毫米）。留空自动居中。">Image plane in mm. Leave both blank for auto-fit.</p>
+<fieldset><label><span data-zh="画面宽">Width</span><input type="number" min=".1" step="any" id="winW"></label><label><span data-zh="画面高">Height</span><input type="number" min=".1" step="any" id="winH"></label><button type="button" id="fit" class="text" data-zh="自动">Auto</button></fieldset>
+</div>
+<div class="row"><button type="submit" class="action dark half" data-zh="应用">Apply</button><button class="text half" type="submit" id="saveRig" data-zh="导出参数">Save rig</button></div></form></details>
+</div>
+<div class="download">
+<div class="filelabel"><label for="format" data-zh="打样纸张">Proof size</label><select id="format"><option value="a4">A4</option><option value="letter">US Letter</option></select></div>
+<button id="pdf" class="action primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh="下载折纸 PDF">Print sheet · PDF</span></button>
+<button id="png" class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-zh="下载展开图 PNG">Flat strip · PNG</span></button>
+<button id="proof" class="text" data-zh="保存交互小样 · HTML">Save interactive proof · HTML</button>
+<button id="reset" class="text" data-zh="恢复原始场景" hidden>Reset scene</button>
+<p class="sub" id="status" role="status" aria-live="polite"></p>
+<a id="field" class="sub" hidden target="_blank" rel="noopener noreferrer" href="https://github.com/roamloop/creaseray/issues/new" data-zh="实折后对齐了吗？到 GitHub 留下标尺读数 ↗">Did the fold line up? Share the ruler reading on GitHub ↗</a></div></aside></main>
+<div id="split" hidden><canvas id="screen"></canvas><div id="panelBar"><button id="full" data-zh="全屏">Full screen</button><button id="close" data-zh="预览">Preview</button></div></div>
+<script id="seed" type="application/json">{"spec":{"left":127,"right":127,"height":138,"bend":90,"eye":[46,26,278],"pixels":[1200,1200,1304],"gap":[0,0]},"asset":null,"phase":0.716,"format":"a4"}</script><script>function opticalBench() {
+  const { PI, sin, cos, abs, sqrt, hypot, min, max, floor, ceil, round, pow, exp } = Math,
+    TAU = PI * 2,
+    deg = PI / 180;
+  const clamp = (n, a = 0, b = 1) => (n < a ? a : n > b ? b : n);
+  const mix = (a, b, t) => a + (b - a) * t;
+  const smooth = (a, b, v) => {
+    let f = clamp((v - a) / (b - a));
+    return f * f * (3 - 2 * f);
+  };
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const plus = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, k) => [k * a[0], k * a[1], k * a[2]];
+  const unit = (a) => mul(a, 1 / (hypot(...a) || 1));
+  const cross = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+  const pixel = (r, g, b) =>
+    0xff000000 | clamp(r, 0, 255) | (clamp(g, 0, 255) << 8) | (clamp(b, 0, 255) << 16);
+  const VOID = 0xff160d08;
+  const check = (ok, message) => {
+    if (!ok) throw new Error(message);
+  };
+  const card = Object.freeze({
+    left: 127,
+    right: 127,
+    height: 138,
+    bend: 90,
+    eye: [46, 26, 278],
+    pixels: [1200, 1200, 1304],
+    gap: [0, 0],
+  });
+  const facade = Object.freeze({
+    left: 6400,
+    right: 4000,
+    height: 3600,
+    bend: -90,
+    eye: [-2300, -3600, 12800],
+    pixels: [1536, 960, 864],
+    gap: [0, 0],
+  });
+  // File order is permanent. MCP callers use the named members instead.
+  const axes = Object.freeze({
+    pixels: Object.freeze(["left_width", "right_width", "height"]),
+    eye: Object.freeze(["right_mm", "up_mm", "forward_mm"]),
+    gap: Object.freeze(["left_mm", "right_mm"]),
+    window: Object.freeze(["width_mm", "height_mm"]),
+  });
+  function rig(input = {}, namedOnly = false) {
+    check(input && typeof input === "object" && !Array.isArray(input), "Expected a screen object");
+    const s = { ...card, ...input };
+    for (let k of Object.keys(s))
+      check(
+        ["left", "right", "height", "bend", "eye", "pixels", "gap", "window"].includes(k),
+        "Unknown rig field " + k,
+      );
+    function num(v, a, b, k) {
+      check(Number.isFinite(v) && a <= v && v <= b, k + " must be between " + a + " and " + b);
+    }
+    function vector(k, a, b) {
+      const v = s[k], names = axes[k];
+      if (Array.isArray(v) && !namedOnly) {
+        check(v.length === names.length, k + " needs " + names.length + " numbers");
+        s[k] = v.slice();
+      } else {
+        check(
+          v && typeof v === "object" && !Array.isArray(v) &&
+            Object.keys(v).length === names.length && names.every((key) => Object.hasOwn(v, key)),
+          k + " needs named fields: " + names.join(", "),
+        );
+        s[k] = names.map((key) => v[key]);
+      }
+      names.forEach((name, i) => num(s[k][i], a, b, k + "." + name));
+    }
+    for (let k of ["left", "right", "height"]) num(s[k], 1, 1e6, k);
+    num(s.bend, -150, 150, "bend");
+    vector("eye", -1e7, 1e7);
+    num(s.eye[2], 1, 1e7, "eye z");
+    vector("gap", 0, 1e5);
+    if (s.window === null) delete s.window;
+    if ("window" in s) vector("window", 0.1, 1e7);
+    vector("pixels", 8, 16384);
+    const [l, r, h] = s.pixels;
+    check(
+      [l, r, h].every(Number.isInteger) && l + r <= 16384 && (l + r) * h <= 33554432,
+      "Use integral pixel counts up to 16384 across and 32 MP total",
+    );
+    check(
+      max(s.height / (s.left + s.right), (s.left + s.right) / s.height) <= 50,
+      "Use a less extreme wall aspect ratio",
+    );
+    const A = (deg * s.bend) / 2;
+    check(s.eye[2] * cos(A) > abs(s.eye[0] * sin(A)) + 1e-6, "Viewer must see the front of both panels");
+    return s;
+  }
+  // Camera with unit optical scale at the hinge and a horizon aligned to the real vertical.
+  function lens(eye) {
+    const d = hypot(...eye),
+      forward = mul(eye, -1 / d);
+    const right = unit(cross(forward, [0, 1, 0])),
+      up = cross(right, forward);
+    return (p) => {
+      const z = d + dot(p, forward);
+      check(z > d * 0.001, "Panel too close to or behind the eye plane");
+      return [(d * dot(p, right)) / z, (d * dot(p, up)) / z, d / z];
+    };
+  }
+  function corners(s, bend = s.bend) {
+    const a = (bend * deg) / 2,
+      c = cos(a),
+      b = sin(a),
+      h = s.height / 2;
+    return [-1, 1].map((sign, i) => {
+      const edge = s.gap[i],
+        w = i ? s.right : s.left;
+      const p = (u, v) => {
+        const r = edge + (i ? u : 1 - u) * w;
+        return [sign * c * r, h - v * s.height, b * r];
+      };
+      return [p(0, 0), p(1, 0), p(1, 1), p(0, 1)];
+    });
+  }
+  function bounds(quads) {
+    let x0 = Infinity,
+      y0 = x0,
+      x1 = -x0,
+      y1 = x1;
+    for (let p of quads.flat(1)) {
+      x0 = min(p[0], x0);
+      x1 = max(p[0], x1);
+      y0 = min(p[1], y0);
+      y1 = max(p[1], y1);
+    }
+    return [x0, y0, x1 - x0, y1 - y0];
+  }
+  function geometry(input, imageAspect) {
+    const s = rig(input),
+      project = lens(s.eye),
+      panels = corners(s).map((q) => q.map(project));
+    const box = bounds(panels);
+    check(box[2] > 0 && box[3] > 0, "Empty panel");
+    let [x0, y0, w, h] = box;
+    if (s.window) {
+      [w, h] = s.window;
+      x0 = -w / 2;
+      y0 = -h / 2;
+    } else if (imageAspect) {
+      // The largest centred photograph inside both panel outlines. Inner bezels still mask the middle.
+      let half = Infinity;
+      for (let k = 0; k < 2; k++) {
+        const q = panels[k],
+          side = k ? 1 : -1;
+        for (const j of k ? [0, 1, 2] : [0, 2, 3]) {
+          const a = q[j],
+            b = q[(j + 1) % 4],
+            dx = b[0] - a[0],
+            dy = b[1] - a[1];
+          // Each half of the desired rectangle has horizontal support on just one side of x=0.
+          // Extending both half-planes across the seam would shrink a concave card unnecessarily.
+          const den = abs(dx) + imageAspect * max(0, -dy * side);
+          if (den > 1e-12) half = min(half, (dx * a[1] - dy * a[0]) / den);
+        }
+      }
+      check(half > 0 && Number.isFinite(half), "Cannot centre artwork on this pair of panels");
+      h = 1.94 * half;
+      w = h * imageAspect;
+      x0 = -w / 2;
+      y0 = -h / 2;
+    }
+    const uv = (q) => [(q[0] - x0) / w, (y0 + h - q[1]) / h, 1 / q[2]];
+    return { s, panels, box, aperture: [x0, y0, w, h], uvs: panels.map((q) => q.map(uv)) };
+  }
+  // Perspective-correct interpolation. The third entry is a homogeneous weight.
+  function transform(q) {
+    const [a, b, , d] = q.map(([u, v, z]) => [u * z, v * z, z]);
+    return [...sub(b, a), ...sub(d, a), ...a];
+  }
+  function at(m, u, v) {
+    const z = m[2] * u + m[5] * v + m[8];
+    return [(m[0] * u + m[3] * v + m[6]) / z, (m[1] * u + m[4] * v + m[7]) / z];
+  }
+  function image(w, h, bg) {
+    const data = new Uint32Array(w * h);
+    if (bg !== undefined) data.fill(bg);
+    return { w, h, data };
+  }
+  function bilinear(src, w, h, x, y) {
+    x = clamp(x, 0, w - 1);
+    y = clamp(y, 0, h - 1);
+    const i = x | 0,
+      j = y | 0,
+      l = min(i + 1, w - 1),
+      k = min(j + 1, h - 1),
+      u = x - i,
+      v = y - j;
+    const a = src[j * w + i],
+      b = src[j * w + l],
+      c = src[k * w + i],
+      d = src[k * w + l];
+    const f0 = (1 - u) * (1 - v),
+      f1 = u * (1 - v),
+      f2 = (1 - u) * v,
+      f3 = u * v;
+    return (
+      0xff000000 |
+      ((a & 255) * f0 + (b & 255) * f1 + (c & 255) * f2 + (d & 255) * f3 + 0.5) |
+      ((((a >> 8) & 255) * f0 +
+        ((b >> 8) & 255) * f1 +
+        ((c >> 8) & 255) * f2 +
+        ((d >> 8) & 255) * f3 +
+        0.5) <<
+        8) |
+      ((((a >> 16) & 255) * f0 +
+        ((b >> 16) & 255) * f1 +
+        ((c >> 16) & 255) * f2 +
+        ((d >> 16) & 255) * f3 +
+        0.5) <<
+        16)
+    );
+  }
+  function sample(art, u, v) {
+    if (u < 0 || v < 0 || u >= 1 || v >= 1) return VOID;
+    return bilinear(art.data, art.w, art.h, u * art.w - 0.5, v * art.h - 0.5);
+  }
+  function scaleRaster(g, width, rows) {
+    const [a, b, h] = g.s.pixels;
+    if (!width) return [a, b, h];
+    const l = clamp(round((width * a) / (a + b)), 1, width - 1);
+    return [l, width - l, rows || max(2, round((h * width) / (a + b)))];
+  }
+  function warp(art, g, dimensions = g.s.pixels) {
+    const [L, R, H] = dimensions,
+      t = image(L + R, H);
+    for (let side = 0; side < 2; side++) {
+      const off = side ? L : 0,
+        W = side ? R : L;
+      const m = transform(g.uvs[side]);
+      for (let y = 0; y < H; y++) {
+        const v = (y + 0.5) / H;
+        let a = m[6] + v * m[3],
+          b = m[7] + v * m[4],
+          c = m[8] + v * m[5],
+          id = y * t.w + off;
+        for (let x = 0; x < W; x++) {
+          const u = (x + 0.5) / W,
+            z = 1 / (c + m[2] * u);
+          t.data[id++] = sample(art, (a + m[0] * u) * z, (b + m[1] * u) * z);
+        }
+      }
+    }
+    return t;
+  }
+
+  // A portable software rasterizer, no browser or GPU needed.
+  function hash(x, y) {
+    let n = Math.imul(x, 1597334677) ^ Math.imul(y, 3812015801);
+    n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
+    n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+  }
+  function noise(x, y) {
+    const a = floor(x),
+      b = floor(y);
+    x -= a;
+    y -= b;
+    x *= x * (3 - 2 * x);
+    y *= y * (3 - 2 * y);
+    return mix(mix(hash(a, b), hash(a + 1, b), x), mix(hash(a, b + 1), hash(a + 1, b + 1), x), y);
+  }
+  function blend(c, v, f) {
+    f = clamp(f);
+    return pixel(
+      mix(c & 255, v & 255, f),
+      mix((c >> 8) & 255, (v >> 8) & 255, f),
+      mix((c >> 16) & 255, (v >> 16) & 255, f),
+    );
+  }
+  function ink(c, d) {
+    return pixel((c & 255) + d, ((c >> 8) & 255) + d, ((c >> 16) & 255) + d);
+  }
+  function tint(c, k) {
+    return pixel((c & 255) * k, ((c >> 8) & 255) * k, ((c >> 16) & 255) * k);
+  }
+  // Coloured triangles with a per-fragment Z buffer. Larger z is closer to the eye.
+  function triangle(out, zbuf, a, b, c) {
+    const { w, h, data } = out,
+      dx = b[0] - a[0],
+      ex = c[0] - a[0],
+      dy = b[1] - a[1],
+      ey = c[1] - a[1],
+      area = dx * ey - ex * dy;
+    if (abs(area) < 1e-7) return;
+    const x0 = max(0, ceil(min(a[0], b[0], c[0]) - 0.5)),
+      x1 = min(w - 1, floor(max(a[0], b[0], c[0]) - 0.5));
+    const y0 = max(0, ceil(min(a[1], b[1], c[1]) - 0.5)),
+      y1 = min(h - 1, floor(max(a[1], b[1], c[1]) - 0.5));
+    const r = a[3] & 255,
+      g = (a[3] >> 8) & 255,
+      bl = (a[3] >> 16) & 255;
+    const br = (b[3] & 255) - r,
+      bg = ((b[3] >> 8) & 255) - g,
+      bb = ((b[3] >> 16) & 255) - bl,
+      cr = (c[3] & 255) - r,
+      cg = ((c[3] >> 8) & 255) - g,
+      cb = ((c[3] >> 16) & 255) - bl;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0, id = y * w + x; x <= x1; x++, id++) {
+        const s = x + 0.5 - a[0],
+          t = y + 0.5 - a[1],
+          u = (s * ey - t * ex) / area,
+          v = (t * dx - s * dy) / area;
+        if (u < -1e-7 || v < -1e-7 || u + v > 1.0000001) continue;
+        const z = a[2] + (b[2] - a[2]) * u + (c[2] - a[2]) * v;
+        if (z > zbuf[id]) {
+          data[id] = pixel(r + br * u + cr * v, g + bg * u + cg * v, bl + bb * u + cb * v);
+          zbuf[id] = z;
+        }
+      }
+    }
+  }
+  function random(seed) {
+    return () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  }
+  function roundRect(x, y, w, h, r) {
+    let a = abs(x) - w + r,
+      b = abs(y) - h + r;
+    return sqrt(max(0, a) * max(0, a) + max(0, b) * max(0, b)) + min(0, max(a, b)) - r;
+  }
+  function dab(im, x, y, r, col, opacity = 1, bubble = false) {
+    const { w, h, data } = im;
+    for (let j = max(floor(y - r - 1), 0); j <= min(y + r + 1, h - 1); j++)
+      for (let i = max(floor(x - r - 1), 0); i <= min(x + r + 1, w - 1); i++) {
+        const dx = i + 0.5 - x,
+          dy = j + 0.5 - y,
+          d = sqrt(dx * dx + dy * dy);
+        if (d > r + 0.6) continue;
+        const a =
+          (bubble
+            ? 0.11 +
+              0.7 * smooth(0.68, 1, d / r) +
+              0.85 * smooth(0.4, 0, hypot(dx / r + 0.42, dy / r + 0.53))
+            : 1) * opacity;
+        const n = j * w + i;
+        data[n] = blend(data[n], col, a * clamp(r + 0.6 - d));
+      }
+  }
+  // A lit cutout in front of the sea. The ray casts its shadow on the paper border.
+  function sea(w, h, g) {
+    const o = image(w, h),
+      random01 = random(5031),
+      X = g.box[0],
+      Y = g.box[1],
+      W = g.box[2],
+      H = g.box[3],
+      unit = W / w;
+    const xs = -X / unit,
+      ys = ((Y + H) / H) * h;
+    const [l, r] = g.panels;
+    let top = min(...[...l, ...r].filter((_, i) => i % 4 < 2).map((q) => q[1]));
+    let bot = max(...[...l, ...r].filter((_, i) => i % 4 >= 2).map((q) => q[1]));
+    // Keep the inner window large. Bevels live in the same camera plane as the print.
+    let xmin = max(l[0][0], l[3][0]),
+      xmax = min(r[1][0], r[2][0]);
+    let w0 = ((xmax - xmin) / unit) * 0.406,
+      hh = ((top - bot) / unit) * 0.35;
+    const cx = xs + (xmax + xmin) / (2 * unit),
+      cy = ys - (top + bot) / (2 * unit);
+    const s = min(w0, hh * 2.3),
+      b = s * 0.028,
+      rad = min(w0, hh) * 0.16;
+    let edge = new Uint8Array(w * h);
+    for (let j = 0, id = 0; j < h; j++)
+      for (let i = 0; i < w; i++, id++) {
+        const ax = i - cx,
+          ay = j - cy,
+          x = ax / w0,
+          y = ay / hh;
+        const d = roundRect(ax, ay, w0, hh, rad);
+        let grain = (hash(i, j) - 0.5) * 5;
+        if (d > 0) {
+          const t = 1.019 - 0.035 * y - 0.005 * x - 0.005 * x * x - 0.007 * y * y;
+          let c = pixel(251 * t + grain, 241 * t + grain, 220 * t + grain);
+          if (d < b * 1.5) c = blend(c, pixel(176, 156, 129), 0.34 * smooth(b * 1.5, 0, d));
+          if (d < b * 0.7) c = blend(c, pixel(243, 238, 215), 0.9);
+          if (d < b * 0.49) c = ink(c, clamp(y * 1.4 - x * 0.4, -1, 1) * -10);
+          if (abs(d - b * 2.1) < max(0.5, s * 0.0024)) c = blend(c, pixel(35, 67, 72), 0.4);
+          if (d > 4 * b) {
+            // Two fine registration ticks at each compass point.
+            if (
+              (abs(ax) < max(0.5, s * 0.0025) && abs(ay) < hh + 6 * b) ||
+              (abs(ay) < max(0.5, s * 0.0025) && abs(ax) < w0 + 6 * b)
+            )
+              c = pixel(140, 141, 122);
+          }
+          o.data[id] = c;
+          edge[id] = 1;
+        } else {
+          const bevel = roundRect(ax - b * 0.4, ay - b * 0.8, w0 - 1.42 * b, hh - 1.4 * b, rad);
+          const rayX = x - 0.24 * y;
+          const air = clamp(1 - (y + 1) * 0.5),
+            light = air * air;
+          let rays =
+            0.22 * noise(rayX * 17, 3) + 0.52 * noise(rayX * 6, 1.7) + 0.26 * noise(rayX * 57, 1);
+          const patch = noise(x * 4, y * 4),
+            cloud = noise(x * 11 + 1, y * 12);
+          let lit = light * (0.6 + patch * 0.22 + cloud * 0.1) + air * rays * 0.73;
+          const shadow = 1 - 0.35 * smooth(-0.17 * s, 0, bevel);
+          let c = pixel(
+            (3 + lit * lit * 38) * shadow + grain,
+            (23 + lit * 142 + air * 18 + patch * 9) * shadow + grain,
+            (41 + lit * 145 + air * 18 + patch * 12) * shadow + grain,
+          );
+          if (air > 0.78) {
+            let spec = smooth(0.68, 0.97, noise(x * 18 + sin(36 * y), y * 75)) * (air - 0.78) * 2.4;
+            c = blend(c, pixel(167, 249, 246), spec);
+          }
+          if (y > 0.6) {
+            for (let layer = 0; layer < 3; layer++) {
+              const ridge =
+                0.79 +
+                layer * 0.115 -
+                0.28 * abs(x) +
+                (0.55 - noise(8 * x + 2 * layer, layer)) * 0.21 +
+                0.07 * noise(x * 66, layer * 19) +
+                0.025 * noise(x * 185, 7 + layer);
+              if (y > ridge) c = blend(c, pixel(3, 16 + 3 * layer, 30 + 7 * layer), 0.53);
+            }
+          }
+          if (bevel > 0) {
+            const q = clamp((-ay + ax * 0.24) / (2 * hh) + 0.5);
+            c = pixel(14 + 78 * q + grain, 30 + 80 * q + grain, 38 + 75 * q + grain);
+            if (d > -b * 0.18) c = pixel(15, 39, 51);
+            if (bevel < b * 0.2) c = pixel(37 + 55 * q, 66 + 54 * q, 70 + 50 * q);
+          }
+          o.data[id] = c;
+        }
+      }
+    for (let i = 0; i < 920; i++) {
+      let x = cx + (random01() - 0.5) * w0 * 1.83,
+        y = cy + (random01() - 0.5) * hh * 1.8;
+      dab(o, x, y, (0.0009 + random01() ** 4 * 0.0021) * s, pixel(127, 235, 218), random01() * 0.76);
+    }
+    return { o, edge, s, cx, cy, hh, w0, box: g.box, panels: g.panels };
+  }
+  // A school of amber reef fish. Curved body with a forked caudal fin and translucent dorsal.
+  function shoal(im, S, phase) {
+    let { cx, cy, hh, w0, s } = S;
+    const rand = random(486),
+      T = phase * TAU,
+      fields = [
+        [-0.648, 0.39, 0.088, 1],
+        [0.615, -0.32, 0.06, -1],
+        [0.81, -0.55, 0.035, -1],
+        [-0.41, 0.65, 0.032, 1],
+        [-0.84, 0.19, 0.033, 1],
+      ];
+    for (let i = 0; i < 27; i++) {
+      let [a, b, rr, dir] = fields[i] || [
+        -0.53 - 0.33 * rand(),
+        0.32 + 0.35 * rand(),
+        0.011 + 0.013 * rand(),
+        1,
+      ];
+      const r = s * rr,
+        xx = cx + w0 * a + s * 0.042 * sin(T + rand()),
+        yy = cy + hh * b + s * 0.019 * sin(2 * T + rand() * 4);
+      let ax = -0.26 + rand() * 0.13,
+        ca = cos(ax),
+        sa = sin(ax);
+      const H = im.h,
+        W = im.w;
+      for (let j = max(0, (yy - 1.2 * r) | 0); j < min(H, yy + r * 1.2); j++)
+        for (let k = max(0, (xx - 1.6 * r) | 0); k < min(W, xx + 1.6 * r); k++) {
+          const u = (dir * (k + 0.5 - xx)) / r,
+            v = (j + 0.5 - yy) / r,
+            x = u * ca + v * sa,
+            y = v * ca - u * sa;
+          if (S.edge[j * W + k]) continue;
+          let col,
+            ma = 1 - 0.67 * max(-x, 0),
+            d = 1 - x * x - (y / (0.463 * ma)) ** 2;
+          if (d > 0) {
+            const light = 0.52 * sqrt(d) - 1.3 * y;
+            const stripe = 11 * sin(x * 16 + y * 3) + 4 * sin(y * 23);
+            col = pixel(
+              243 + 29 * light,
+              103 + light * 95 + stripe,
+              22 + 85 * light * light + stripe * 0.23,
+            );
+            if (y > 0.2) col = blend(col, pixel(255, 205, 113), smooth(0.16, 0.44, y));
+            if (x > 0.15 && x < 0.21 - y * 0.067 + 1.3 * y * y && x > 0.143 + 1.3 * y * y)
+              col = ink(col, -36);
+            if ((x - 0.59) ** 2 + (y + 0.083) ** 2 < 0.009) col = pixel(17, 37, 41);
+            if ((x - 0.612) ** 2 + (y + 0.112) ** 2 < 0.0018) col = pixel(255, 246, 226);
+          } else if (
+            x < -0.82 &&
+            x > -1.28 - abs(y) * 0.68 &&
+            abs(y) < (-x - 0.72) * (0.72 + 0.15 * sin(T * 4 + i))
+          )
+            col = pixel(255, 158, 59);
+          else if (x > -0.62 && x < 0.43 && y < 0 && y > -0.64 + 0.84 * abs(x + 0.13))
+            col = pixel(239, 104, 27);
+          else continue;
+          im.data[j * W + k] = blend(im.data[j * W + k], col, i < 5 ? 0.98 : 0.53);
+        }
+    }
+  }
+  // Original parametric manta. Body, cephalic fins, spiracles, belly, tail and eyes are 3D surfaces.
+  function ocean(scene, phase = 0, measure = false) {
+    const { o, edge, s, cx, cy, hh, w0 } = scene;
+    const { w, h } = o;
+
+    const t = TAU * phase,
+      beat = cos(t * 2 + 0.6),
+      sinT = sin(t);
+    const sy = (k) => sin(t * 2 - 2.26 * k + 0.25);
+    const roll = 0.43 + 0.089 * sinT;
+    const pitch = 0.88 + 0.17 * cos(t + 0.16);
+    const F = [sin(roll) * sin(pitch), cos(roll) * sin(pitch), cos(pitch)];
+    const L = unit(cross(F, [-sin(roll) * cos(pitch) + 0.17, -cos(roll) * cos(pitch), sin(pitch)]));
+    const U = cross(L, F);
+    let S = min(0.916 * s, hh * 1.748),
+      dx = cx + s * (0.032 + 0.029 * sinT),
+      dy = cy - 0.016 * s * cos(t) - 0.01 * s;
+    const cv = (x, y, z) => [
+      L[0] * x + U[0] * y + F[0] * z,
+      L[1] * x + U[1] * y + F[1] * z,
+      L[2] * x + U[2] * y + F[2] * z,
+    ];
+    function project(v, c) {
+      const k = (S * 5.4) / (5.4 - v[2]);
+      return [dx + v[0] * k, dy - v[1] * k, v[2], c];
+    }
+    // Keep the moving wing tips on the actual trapezoids, even on the slim edges of a convex screen.
+    const { box, panels } = scene;
+    function contains(p) {
+      const x = (p[0] * box[2]) / w + box[0],
+        y = box[1] + box[3] - (p[1] * box[3]) / h;
+      const q = panels[x > 0 ? 1 : 0];
+      for (let j = 0; j < 4; j++) {
+        if (j === (x > 0 ? 3 : 1)) continue;
+        const a = q[j],
+          b = q[(j + 1) % 4],
+          ax = b[0] - a[0],
+          ay = b[1] - a[1];
+        if (ax * (y - a[1]) - ay * (x - a[0]) > -0.021 * box[2] * hypot(ax, ay)) return false;
+      }
+      return true;
+    }
+    // A single scale for the whole loop avoids pumping as a wing approaches a boundary.
+    const tail = (u) => [
+      -0.115 * sin(u * 6 - t) * u - 0.4 * u * u,
+      -0.03 * sin(7 * u - t) * u + 0.46 * u * u,
+      -0.415 - 0.72 * u,
+    ];
+    if (measure) {
+      const tips = [
+        [-1, 0],
+        [-1, 1],
+        [1, 0],
+        [1, 1],
+        [-0.91, 0.5],
+        [0.91, 0.5],
+        [0, 0],
+      ].map(([x, p]) => body(x, p, 1));
+      tips.push(tail(1), tail(0.85), tail(0.7), [-0.235, -0.092, 0.69], [0.235, -0.092, 0.69]);
+      for (let k = 0; k < 42; k++) {
+        if (tips.every((x) => contains(project(cv(...x))))) break;
+        S *= 0.968;
+      }
+      return S;
+    }
+    if (!scene.size) {
+      scene.size = min(...Array.from({ length: 32 }, (_, i) => ocean(scene, i / 32, true)));
+    }
+    S = scene.size;
+    const im = { ...o, data: o.data.slice() },
+      { data } = im,
+      zbuf = new Float32Array(w * h).fill(-1e4);
+    shoal(im, scene, phase);
+    function grid(N, M, fn, color) {
+      let rows = [];
+      for (let j = 0; j <= M; j++) {
+        let r = [];
+        for (let i = 0; i <= N; i++) {
+          const p = fn(i / N, j / M);
+          r.push(cv(...p));
+        }
+        rows.push(r);
+      }
+      let prev;
+      const key = unit([-0.4, 0.7, 0.69]);
+      for (let j = 0; j <= M; j++) {
+        const r = rows[j],
+          line = [];
+        for (let i = 0; i <= N; i++) {
+          let norm = unit(
+            cross(
+              sub(r[min(N, i + 1)], r[max(0, i - 1)]),
+              sub(rows[min(M, j + 1)][i], rows[max(0, j - 1)][i]),
+            ),
+          );
+          if (norm[2] < 0) norm = mul(norm, -1);
+          const l = dot(key, norm);
+          const c = color(i / N, j / M, l, norm, r[i]);
+          const p = project(r[i], c);
+          line.push(p);
+          if (j && i) {
+            triangle(im, zbuf, prev[i - 1], prev[i], p);
+            triangle(im, zbuf, prev[i - 1], line[i - 1], p);
+          }
+        }
+        prev = line;
+      }
+    }
+    const blue = (l, n, shine = 1) => {
+      const q = clamp(l),
+        rim = pow(1 - clamp(n[2]), 3),
+        glint = pow(clamp(-0.2 * n[0] + 0.38 * n[1] + 0.902 * n[2]), 32) * shine;
+      return pixel(
+        6 + 13 * q + 21 * rim + 51 * glint,
+        19 + 75 * q * q + 106 * rim + 79 * glint,
+        43 + 96 * q + 97 * rim + 73 * glint,
+      );
+    };
+    function silver(l, n) {
+      const f = clamp(0.65 + l * 0.4),
+        v = clamp(n[2]);
+      return pixel(226 * f * f, 249 * f, 248 * sqrt(f));
+    }
+    function tube(N, M, centre, thick, color) {
+      grid(
+        N,
+        M,
+        (u, v) => {
+          const p = centre(u),
+            tg = unit(sub(centre(clamp(u + 0.005)), centre(clamp(u - 0.005))));
+          const a = unit(cross(tg, [0, 1, 0])),
+            b = cross(tg, a);
+          return plus(p, mul(plus(mul(a, cos(TAU * v)), mul(b, sin(TAU * v))), thick(u)));
+        },
+        color,
+      );
+    }
+    tube(
+      56,
+      9,
+      tail,
+      (u) => 0.013 + 0.034 * (1 - u) ** 10 - 0.008 * u,
+      (u, v, l, n) => blue(l, n),
+    );
+    function body(x, p, side) {
+      const k = abs(x),
+        z0 = 0.595 - 0.82 * k ** 1.3 - 0.075 * smooth(0, 0.29, k);
+      const z1 = -0.542 + 0.209 * sin(k * PI * 0.95) + 0.196 * k;
+      const chord = z0 - z1;
+      const z = mix(z0, z1, p) - 0.07 * k ** 4;
+      const ripple = 0.026 * sin(k * 12 - t * 2) * k * p * p;
+      const mid = 0.024 * (1 - 2 * p) + 0.483 * k * k * sy(k) - 0.067 * pow(k, 3) + ripple;
+      const ht =
+        (0.026 + 0.157 * exp(-12 * k * k) + 0.03 * pow(1 - k, 3)) *
+        pow(max(0, sin(PI * pow(p, 0.74))), 0.72) *
+        (1 - 0.94 * k ** 3);
+      return [x * 1.238, mid + side * ht, z];
+    }
+    const fine = w >= 1650,
+      scale = fine ? 2 : 1;
+    for (const side of [-1, 1]) {
+      grid(
+        96 * scale,
+        40 * scale,
+        (u, p) => body(2 * u - 1, p, side),
+        (u, p, l, n, q) => {
+          const a = abs(u * 2 - 1),
+            v = clamp(0.5 + 0.5 * l);
+          if (side < 0 || p < 0.02 || p > 0.995) return silver(l, n);
+          const stripes = min(1, smooth(0.004, 0.073, p) * smooth(0.998, 0.955, p));
+          let c = blue(l, n);
+          c = tint(c, 0.67 + 0.41 * (1 - a) * smooth(0.97, 0.1, p));
+          const horn = exp(-((a - 0.217 - 0.21 * p) ** 2 / 0.005 + (p - 0.17) ** 2 / 0.012));
+          c = blend(c, silver(l, n), horn);
+          const shine = exp(-((p - 0.09) ** 2 / 0.0026)) * 0.8;
+          c = blend(c, pixel(38, 211, 224), clamp((shine + 0.34 * pow(a, 2)) * v));
+          const ridge = 0.26 + 0.088 * sin(PI * p * 1.84) - 0.09 * p;
+          const scallop =
+            exp(-((a - ridge) ** 2) / (0.012 * (1.06 - p))) *
+            smooth(0.805, 0.35, p) *
+            smooth(0.03, 0.26, p);
+          const dust = 0.53 + 0.24 * sin(p * 12 + u * 32) + 0.21 * cos(p * 48 + u * 14);
+          c = blend(c, pixel(100, 202, 220), scallop * dust * 0.74);
+          const band = 0.45 + 0.45 * sin(PI * (a * 3 + p * 0.7));
+          const lagoon = sin(12 * a + t + 7 * p) + cos(18 * u - 2 * t + 16 * p) + sin(19 * p - 7 * u);
+          c = blend(
+            c,
+            pixel(93, 239, 246),
+            (0.056 + 0.15 * smooth(1, 2.9, lagoon) + 0.086 * smooth(0.4, 0, abs(lagoon))) * (0.5 + v),
+          );
+          c = ink(c, 8 * band + cos(60 * p + sin(u * 63)) * 4 - 5);
+          return blend(silver(l, n), c, stripes);
+        },
+      );
+    }
+    // Two stingless pelvic fins.
+    for (const k of [-1, 1]) {
+      grid(
+        16,
+        12,
+        (u, v) => [k * (0.026 + u * 0.16), -0.025, u * 0.1 - 0.389 - 0.21 * sin(PI * u * 0.92) * v],
+        (u, v, l, n) => blue(l, n, 0.4),
+      );
+      // Rolled cephalic fins framing a wide, curved mouth.
+      grid(
+        24,
+        18,
+        (u, v) => {
+          const a = v * 4.7 - 1.05,
+            rad = 0.083 * (1 - u * 0.85);
+          return [
+            k * (0.164 + 0.067 * u + 0.013 * sin(u * PI) + cos(a) * rad),
+            -0.004 - 0.159 * sin(u * 1.85) + sin(a) * rad,
+            0.414 + 0.262 * u,
+          ];
+        },
+        (u, v, l, n) => (v < 0.35 || v > 0.91 ? silver(l, n) : blue(l, n)),
+      );
+      grid(
+        28,
+        18,
+        (u, v) => [
+          k * u * 0.179,
+          -0.093 + v * 0.158 - 0.008 * u * u,
+          0.587 - 0.052 * u * u + 0.016 * sin(v * PI),
+        ],
+        (u, v, l, n) => (v < 0.135 || v > 0.74 ? silver(l, n) : pixel(6, 14, 28)),
+      );
+      const globe = (pos, r, color) =>
+        grid(
+          32,
+          18,
+          (u, v) => {
+            const a = PI * (v - 0.5),
+              b = u * TAU;
+            return [
+              pos[0] + r[0] * cos(a) * cos(b),
+              pos[1] + r[1] * sin(a),
+              pos[2] + r[2] * cos(a) * sin(b),
+            ];
+          },
+          color,
+        );
+      globe([k * 0.194, 0.046, 0.412], [0.069, 0.058, 0.082], (u, v, l, n) => blue(l, n, 1.8));
+      globe([k * 0.225, 0.075, 0.445], [0.023, 0.025, 0.031], (u, v, l, n) =>
+        tint(pixel(253, 167, 48), 0.73 + 0.35 * l),
+      );
+      globe([k * 0.229, 0.081, 0.453], [0.018, 0.022, 0.025], (u, v, l, n) =>
+        ink(pixel(5, 16, 24), pow(clamp(l), 38) * 210),
+      );
+    }
+    // Place the characteristic rosettes on the moving skin, with a depth test.
+    const r = random(206);
+    for (let i = 0; i < 1230; i++) {
+      let u = (i % 2 ? 1 : -1) * (0.04 + 0.83 * r()),
+        p = 0.087 + r() * 0.745;
+      const v = cv(...body(u, p, 1)),
+        q = project(v, 0),
+        x = q[0] | 0,
+        y = q[1] | 0;
+      if (x < 1 || x >= w || y < 1 || y >= h || abs(zbuf[x + y * w] - v[2]) > 0.037) continue;
+      let radius = S * (0.0014 + r() ** 3 * 0.0068) * (1 - p * 0.5);
+      dab(im, q[0], q[1], radius, pixel(185, 244, 240), 0.34 + r() * 0.51);
+    }
+    // The shadow is the projected silhouette of this exact pose, not a second drawing.
+    let mask = new Float32Array(w * h);
+    const offX = (0.046 * S) | 0,
+      offY = (0.129 * S) | 0;
+    for (let j = offY; j < h; j++)
+      for (let i = offX; i < w; i++) {
+        let id = i + j * w,
+          source = id - offX - w * offY;
+        if (zbuf[source] > -1e3) mask[id] = 1;
+      }
+    const blur = max(1, round(S * 0.036));
+    for (let pass = 0; pass < 2; pass++) {
+      const stride = pass ? w : 1,
+        size = pass ? h : w,
+        rows = pass ? w : h;
+      let tmp = new Float32Array(size);
+      for (let j = 0; j < rows; j++) {
+        const start = pass ? j : j * w;
+        let sum = 0;
+        for (let i = -blur; i < size; i++) {
+          if (i + blur < size) sum += mask[start + (i + blur) * stride];
+          if (i > blur) sum -= mask[start + (i - blur - 1) * stride];
+          if (i >= 0) tmp[i] = sum / (2 * blur + 1);
+        }
+        for (let i = 0; i < size; i++) mask[start + i * stride] = tmp[i];
+      }
+    }
+    for (let i = 0; i < mask.length; i++)
+      if (mask[i] && zbuf[i] < -1e3)
+        data[i] = blend(data[i], pixel(4, 21, 35), mask[i] * (edge[i] ? 0.4 : 0.22));
+    for (let i = 0; i < 43; i++) {
+      const arm = i % 3;
+      const x = cx + s * ([-0.8, 0.7, 0.91][arm] + r() * 0.13 + 0.039 * sin(i * 18 + t * 2)),
+        y = cy + hh * (1.08 - 2.24 * ((r() + phase) % 1));
+      const area = s * (0.004 + r() ** 4 * 0.028);
+      dab(im, x, y, area, pixel(209, 255, 254), r() * 0.44 + 0.39, true);
+    }
+    return im;
+  }
+
+  // Render the two *actual strip textures* back into a pinhole camera. No substitution of the source.
+  function inverse(m) {
+    const [a, b, c, d, e, f, g, h, i] = m;
+    return [
+      e * i - f * h,
+      c * h - b * i,
+      b * f - c * e,
+      f * g - d * i,
+      a * i - c * g,
+      c * d - a * f,
+      d * h - e * g,
+      b * g - a * h,
+      a * e - b * d,
+    ];
+  }
+  function frame(s, view, w, h) {
+    const b = view.bend ?? s.bend;
+    const eye = view.eye || s.eye,
+      p = lens(eye);
+    const qs = corners(s, b).map((q) => q.map(p));
+    const [x, y, dx, dy] = bounds(qs),
+      k = min(w / dx, h / dy) * (view.fill || 0.92);
+    return qs.map((q) =>
+      q.map(([u, v, r]) => [w * 0.5 + (u - x - dx * 0.5) * k, h * 0.5 - (v - y - dy * 0.5) * k, 1 / r]),
+    );
+  }
+  function view(strip, dims, s, cam, w, h) {
+    const q = frame(s, cam, w, h),
+      out = image(w, h),
+      ink = out.data;
+    if (cam.shadow) {
+      for (let side = 0; side < 2; side++) {
+        const a = q[side][3],
+          b = q[side][2],
+          vx = b[0] - a[0],
+          vy = b[1] - a[1],
+          len2 = vx * vx + vy * vy;
+        const sz = h * 0.027,
+          r = ceil(3.8 * sz);
+        for (let j = max(0, floor(min(a[1], b[1]) - r)); j < min(h, ceil(max(a[1], b[1])) + r); j++) {
+          for (let i = max(0, floor(a[0] - r)); i < min(w, ceil(b[0] + r)); i++) {
+            const x = (i - a[0]) * 0.88,
+              y = j - a[1] - 2,
+              f = clamp(((x * vx) / 0.88 + y * vy) / len2);
+            const z = ((x - f * vx * 0.88) ** 2 + (y - f * vy) ** 2) / (sz * sz);
+            const a0 = ink[i + j * w] >>> 24;
+            ink[i + j * w] = (max(a0, 92 * exp(-4 * z) + 65 * exp(-0.29 * z)) << 24) | 0x00282013;
+          }
+        }
+      }
+    }
+    for (let side = 0; side < 2; side++) {
+      const [x0, y0, dx, dy] = bounds([q[side]]);
+      const m = inverse(transform(q[side])),
+        [xl, xr, H] = dims;
+      const xmin = max(floor(x0), 0),
+        xmax = min(w, ceil(x0 + dx));
+      const offset = side ? xl : 0,
+        W = side ? xr : xl;
+      const gain = cam.shade ? 1 + (side ? -1 : 1) * 0.098 * sin(cam.bend * deg) : 1;
+      for (let j = max(floor(y0), 0); j < min(h, ceil(y0 + dy)); j++) {
+        const y = j + 0.5,
+          c = m[5] * y + m[8],
+          a = m[3] * y + m[6],
+          b = m[4] * y + m[7];
+        for (let i = xmin; i < xmax; i++) {
+          const x = i + 0.5,
+            k = 1 / (m[2] * x + c),
+            u = (m[0] * x + a) * k,
+            v = (m[1] * x + b) * k;
+          if (u >= 0 && u < 1 && v >= 0 && v < 1) {
+            const col = bilinear(
+              strip.data,
+              strip.w,
+              H,
+              offset + clamp(u * W - 0.5, 0, W - 1),
+              v * H - 0.5,
+            );
+            ink[j * w + i] = gain === 1 ? col : tint(col, gain);
+          }
+        }
+      }
+    }
+    return out;
+  }
+  function tour(s, f) {
+    const camera = s.eye;
+    const t = smooth(0.09, 0.39, f) * (1 - smooth(0.74, 0.97, f)),
+      fold = smooth(0.035, 0.29, f) * (1 - smooth(0.76, 0.991, f)),
+      bend = s.bend * fold;
+    const back = 2.35 * (s.left + s.right);
+    const side =
+      smooth(0.04, 0.21, f) * (1 - smooth(0.22, 0.4, f)) -
+      smooth(0.72, 0.83, f) * (1 - smooth(0.86, 0.995, f));
+    const a = clamp(29 * side, -0.78 * (90 - abs(bend) * 0.5), 0.78 * (90 - abs(bend) * 0.5)) * deg;
+    const eye = [
+      mix(back * sin(a), camera[0], t),
+      mix(back * abs(side) * 0.2, camera[1], t),
+      mix(back * cos(a), camera[2], t),
+    ];
+    return { eye, bend, shadow: true, fill: 0.884, shade: t < 0.9 };
+  }
+
+  // A small untextured mesh viewer for an agent's own Wavefront output.
+  // OBJ n-gons are fan-triangulated. No material, URI or external file is fetched.
+  function parseOBJ(text) {
+    const vertices = [],
+      faces = [];
+    check(
+      typeof text === "string" && text.length <= 12 * 1024 * 1024,
+      "OBJ files are limited to 12 MiB",
+    );
+    for (const row of text.split("\n")) {
+      let line = row.split("#", 1)[0].trim();
+      if (!line) continue;
+      const [name, ...v] = line.split(/\s+/);
+      if (name === "v") {
+        const p = v.slice(0, 3).map(Number);
+        check(p.length === 3 && p.every((a) => Number.isFinite(a) && abs(a) < 1e12), "Bad OBJ vertex");
+        vertices.push(p);
+      } else if (name === "f") {
+        check(v.length >= 3 && v.length <= 8192, "Expected an OBJ face with 3 to 8192 vertices");
+        let idx = v.map((a) => {
+          const i = Number(a.split("/")[0]),
+            j = i < 0 ? vertices.length + i : i - 1;
+          check(Number.isInteger(j) && j >= 0 && j < vertices.length, "Bad OBJ face index");
+          return j;
+        });
+        for (let j = 1; j < idx.length - 1; j++) faces.push([idx[0], idx[j], idx[j + 1]]);
+      }
+      check(
+        faces.length <= 80000 && vertices.length <= 120000,
+        "Decimate to 80k triangles / 120k vertices first",
+      );
+    }
+    return packMesh(vertices, faces);
+  }
+  function packMesh(vertices, faces) {
+    check(faces.length && vertices.length, "Need a mesh with faces");
+    const lo = [Infinity, Infinity, Infinity],
+      hi = lo.map((n) => -n);
+    const used = new Set();
+    for (let face of faces) for (let i of face) used.add(i);
+    for (let i of used)
+      for (let j = 0; j < 3; j++) {
+        lo[j] = min(lo[j], vertices[i][j]);
+        hi[j] = max(hi[j], vertices[i][j]);
+      }
+    const mid = mul(plus(lo, hi), 0.5),
+      vs = vertices.map((p) => sub(p, mid));
+    let radius = 0;
+    for (let i of used) radius = max(radius, hypot(...vs[i]));
+    check(radius > 1e-12 && Number.isFinite(radius), "Empty mesh bounds");
+    let good = false;
+    for (const [a, b, c] of faces)
+      if (hypot(...cross(sub(vs[b], vs[a]), sub(vs[c], vs[a]))) > radius * radius * 1e-14) {
+        good = true;
+        break;
+      }
+    check(good, "Need at least one non-degenerate triangle");
+    return { vertices: vs.map((p) => mul(p, 1 / radius)), faces };
+  }
+  function gallery(w, h, geo) {
+    const left = max(...[geo.panels[0][0][0], geo.panels[0][3][0]]),
+      right = min(geo.panels[1][1][0], geo.panels[1][2][0]);
+    const top = min(...geo.panels.flatMap((q) => [q[0][1], q[1][1]])),
+      bottom = max(...geo.panels.flatMap((q) => [q[2][1], q[3][1]]));
+    const xs = ((0.5 * (left + right) - geo.box[0]) / geo.box[2]) * w,
+      ys = (1 - (0.5 * (top + bottom) - geo.box[1]) / geo.box[3]) * h;
+    const spanW = ((right - left) / geo.box[2]) * w,
+      spanH = ((top - bottom) / geo.box[3]) * h,
+      R = min(spanW, spanH) * 0.476;
+    let bg = image(w, h);
+    for (let y = 0, id = 0; y < h; y++)
+      for (let x = 0; x < w; x++, id++) {
+        const u = x - xs,
+          v = y - ys,
+          d = roundRect(u, v, 0.44 * spanW, 0.363 * spanH, 0.042 * spanH);
+        const t = clamp(0.38 - v / spanH),
+          n = (hash(x, y) - 0.5) * 4;
+        bg.data[id] =
+          d > 0
+            ? pixel(244 + n, 232 + n, 211 + n)
+            : pixel(12 + n + 12 * t, 18 + n + 45 * t, 33 + n + 50 * t);
+        if (d <= 0 && d > -R * 0.079) bg.data[id] = pixel(35, 43, 54);
+        if (d <= 0 && d > -R * 0.019) bg.data[id] = pixel(252, 155, 78);
+      }
+    return { bg, xs, ys, R };
+  }
+  function object(scene, mesh, phase) {
+    const { bg, xs, ys, R } = scene,
+      w = bg.w,
+      h = bg.h;
+    const out = { ...bg, data: bg.data.slice() },
+      zbuf = new Float32Array(w * h).fill(-1e4);
+    const a = phase * TAU,
+      c = cos(a),
+      s = sin(a),
+      b = deg * 17;
+    const pts = mesh.vertices.map(([x, y, z]) => {
+      const v = z * c - x * s;
+      return [x * c + z * s, y * cos(b) - v * sin(b), v * cos(b) + y * sin(b)];
+    });
+    const pv = pts.map(([x, y, z]) => [xs + (x * R * 5) / (5 - z), ys - (y * R * 5) / (5 - z), z, 0]);
+    for (let [ia, ib, ic, col] of mesh.faces) {
+      const va = pts[ia],
+        n = unit(cross(sub(pts[ib], va), sub(pts[ic], va)));
+      const N = n[2] > 0 ? n : mul(n, -1);
+      const glow = pow(clamp(dot(N, [-0.29, 0.38, 0.88])), 29),
+        br = 0.42 + 0.62 * clamp(dot(N, [-0.45, 0.62, 0.65]));
+      const rgb = ink(tint(col ?? pixel(255, 126, 51), br), glow * 107 + pow(1 - N[2], 3) * 37);
+      let x = pv[ia],
+        y = pv[ib],
+        z = pv[ic];
+      x[3] = y[3] = z[3] = rgb;
+      triangle(out, zbuf, x, y, z);
+    }
+    return out;
+  }
+  function prepare(g, asset, width) {
+    const aspect = g.box[3] / g.box[2];
+    const w = max(12, min(width, 4096, round(sqrt(7500000 / aspect)))),
+      h = max(12, min(4096, round(w * aspect)));
+    if (asset?.data) return () => asset;
+    const bg = asset ? gallery(w, h, g) : sea(w, h, g);
+    return asset ? (phase) => object(bg, asset, phase) : (phase) => ocean(bg, phase);
+  }
+  return {
+    axes,
+    rig,
+    card,
+    facade,
+    lens,
+    geometry,
+    at,
+    transform,
+    warp,
+    view,
+    tour,
+    frame,
+    prepare,
+    parseOBJ,
+    corners,
+    scaleRaster,
+    sample,
+    bilinear,
+    image,
+  };
+}
+function sheet(strip, s, format, compressed) {
+  const str = (v) => new TextEncoder().encode(v),
+    num = (v) => Number(v.toFixed(3));
+  function concat(arr) {
+    const out = new Uint8Array(arr.reduce((n, x) => n + x.length, 0));
+    let offset = 0;
+    for (let a of arr) {
+      out.set(a, offset);
+      offset += a.length;
+    }
+    return out;
+  }
+  const W = format === "letter" ? 279.4 : 297,
+    H = format === "letter" ? 215.9 : 210;
+  const k = Math.min(1, (W - 28) / (s.left + s.right + s.gap[0] + s.gap[1]), (H - 65) / s.height);
+  const [l, r, h] = s.pixels,
+    total = (s.left + s.right + s.gap[0] + s.gap[1]) * k;
+  const left = (W - total) * 0.5,
+    hinge = left + (s.left + s.gap[0]) * k,
+    right = left + total;
+  const y = (H - s.height * k) * 0.5 + 1,
+    top = y + s.height * k,
+    pt = 72 / 25.4;
+  const [ex, ey, ez] = s.eye.map((v) => num(v * k)),
+    fold = num(180 - Math.abs(s.bend));
+  const op = ["q", pt + " 0 0 " + pt + " 0 0 cm", "0.11 0.16 0.19 rg 0.11 0.16 0.19 RG .18 w"];
+  function label(x, y, size, msg, bold = false) {
+    op.push(
+      "BT /" +
+        (bold ? "B" : "F") +
+        " " +
+        size +
+        " Tf " +
+        num(x) +
+        " " +
+        num(y) +
+        " Td (" +
+        msg.replace(/([()\\])/g, "\\$1") +
+        ") Tj ET",
+    );
+  }
+  const line = (x, y, x2, y2) =>
+    op.push([x, y].map(num).join(" ") + " m " + [x2, y2].map(num).join(" ") + " l S");
+  for (let side = 0; side < 2; side++) {
+    const w = (side ? s.right : s.left) * k,
+      a = side ? right - w : left;
+    const width = (w * strip.w) / (side ? r : l),
+      x = side ? right - width : left;
+    op.push(
+      "q " +
+        [a, y, w, k * s.height].map(num).join(" ") +
+        " re W n " +
+        num(width) +
+        " 0 0 " +
+        num(k * s.height) +
+        " " +
+        num(x) +
+        " " +
+        num(y) +
+        " cm /I Do Q",
+    );
+  }
+  for (const x of [left, hinge, right]) {
+    line(x, top + 1, x, top + 5);
+    line(x, y - 1, x, y - 5);
+  }
+  for (let a of [y, top]) {
+    line(left - 4, a, left - 1, a);
+    line(right + 1, a, right + 4, a);
+  }
+  label(14, H - 14, 5.3, "CreaseRay", true);
+  label(
+    51,
+    H - 14,
+    3.4,
+    "/   FOLD PROOF     " +
+      (format === "letter" ? "US LETTER" : "A4") +
+      "     " +
+      num(k * 100) +
+      "% of rig",
+  );
+  label(W - 67, H - 14, 3.3, "Print at actual size   /   50 mm");
+  line(W - 64, H - 18, W - 14, H - 18);
+  for (let i = 0; i <= 10; i++) {
+    let x = W - 64 + 5 * i;
+    line(x, H - 18, x, H - (i % 5 ? 19 : 20));
+  }
+  const direction =
+    s.bend === 0 ? "Leave flat" : s.bend > 0 ? "Outer edges toward you" : "Outer edges away from you";
+  label(
+    14,
+    20,
+    3.7,
+    "1    Trim at outer ticks. " + direction + ". Inside angle " + fold + " deg.",
+    true,
+  );
+  label(
+    14,
+    12,
+    3.5,
+    "2    From the crease midpoint, place one eye " +
+      Math.abs(ex) +
+      " mm " +
+      (ex < 0 ? "left" : "right") +
+      ", " +
+      Math.abs(ey) +
+      " mm " +
+      (ey < 0 ? "below" : "above") +
+      ", " +
+      ez +
+      " mm forward.",
+  );
+  label(W - 71, 20, 3.5, "FOLD   " + num((s.left + s.gap[0]) * k) + " mm from left", true);
+  label(W - 71, 12, 3.25, "Follow the two inner ticks.");
+  op.push("Q");
+  const stream = (head, bytes) =>
+    concat([
+      str("<< " + head + " /Length " + bytes.length + " >>\nstream\n"),
+      bytes,
+      str("\nendstream"),
+    ]);
+  const objs = [
+    str("<< /Type /Catalog /Pages 2 0 R >>"),
+    str("<< /Type /Pages /Count 1 /Kids [3 0 R] >>"),
+    str(
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " +
+        num(W * pt) +
+        " " +
+        num(H * pt) +
+        "] /Resources << /XObject << /I 4 0 R >> /Font << /F 5 0 R /B 6 0 R >> >> /Contents 7 0 R >>",
+    ),
+    stream(
+      "/Type /XObject /Subtype /Image /Width " +
+        strip.w +
+        " /Height " +
+        strip.h +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode",
+      compressed,
+    ),
+    str("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"),
+    str("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"),
+    stream("", str(op.join("\n"))),
+  ];
+  const chunks = [str("%PDF-1.4\n")],
+    refs = ["0000000000 65535 f \n"];
+  let offset = chunks[0].length;
+  objs.forEach((obj, i) => {
+    refs.push(String(offset).padStart(10, "0") + " 00000 n \n");
+    const d = concat([str(i + 1 + " 0 obj\n"), obj, str("\nendobj\n")]);
+    chunks.push(d);
+    offset += d.length;
+  });
+  chunks.push(
+    str(
+      "xref\n0 " +
+        refs.length +
+        "\n" +
+        refs.join("") +
+        "trailer\n<< /Size " +
+        refs.length +
+        " /Root 1 0 R >>\nstartxref\n" +
+        offset +
+        "\n%%EOF\n",
+    ),
+  );
+  return concat(chunks);
+}
+function viewer(repack) {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const init = JSON.parse($("seed").textContent);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sideCanvas = $("screen"),
+    canvas = $("paper"),
+    pane = $("board");
+  const words = Array.from(document.querySelectorAll("[data-zh]")).map((el) => [el, el.textContent]);
+  const t = (en, zh) => (chinese ? zh : en);
+  let chinese = location.hash === "#zh" || (location.hash !== "#en" && /^zh/i.test(navigator.language));
+  let asset = null,
+    original = null,
+    name = "",
+    s = init.spec,
+    preset = "custom",
+    g,
+    phase = init.phase;
+  let makeFrame,
+    artWidth,
+    paused = reduce,
+    drag = null,
+    mode = "eye",
+    pos = 0,
+    angle = 0,
+    prev = null;
+  let part = null,
+    loopTime = 0,
+    next = 0,
+    dirty = true,
+    clockSkew = 0,
+    lastFrame;
+  const fields = Array.from(document.querySelectorAll("[data-field]"));
+  const canvasCtx = canvas.getContext("2d"),
+    sideCtx = sideCanvas.getContext("2d");
+  function message(text = "", error = false) {
+    $("status").textContent = text;
+    $("status").classList.toggle("bad", error);
+  }
+  function fail(e) {
+    message(e.message || String(e), true);
+    $("status").scrollIntoView({ block: "nearest" });
+  }
+  function switchText() {
+    document.documentElement.lang = chinese ? "zh-Hans" : "en";
+    for (let [el, en] of words) el.textContent = chinese ? el.dataset.zh : en;
+    $("lang").textContent = chinese ? "EN" : "中文";
+    $("lang").lang = chinese ? "en" : "zh";
+    $("open").title = t(
+      "PNG, JPG, WebP, OBJ or rig JSON · stays on this device",
+      "在本机打开 PNG、JPG、WebP、OBJ 或参数 JSON",
+    );
+    const names = {
+      again: t("Replay fold", "重播折叠"),
+      play: paused ? t("Play", "播放") : t("Pause", "暂停"),
+    };
+    for (const [k, a] of Object.entries(names)) {
+      $(k).title = a;
+      $(k).setAttribute("aria-label", a);
+    }
+    canvas.setAttribute(
+      "aria-label",
+      t("Projection. Arrow keys move the camera.", "透视预览。按方向键改变视角。"),
+    );
+    $("material").textContent =
+      name ||
+      (asset?.data
+        ? t("Artwork", "画面")
+        : asset
+          ? t("Mesh", "网格模型")
+          : t("Manta · 01", "蝠鲼 · 01"));
+    document.querySelector("h1").textContent = asset
+      ? t("Across the crease", "越过折缝")
+      : t("Fold an ocean", "折出一片海");
+    $("intro").textContent =
+      s.bend === 0
+        ? t(
+            "Leave the sheet flat. View it from the marked eye position.",
+            "保持纸张平整，在标注的视点单眼观看。",
+          )
+        : preset === "facade"
+          ? t(
+              "An outside corner. Use the flat strip for playback. Eye view shows what a camera sees from the street.",
+              "凸面街角屏。展开图用于播放，视点模式模拟行人在街面看到的画面。",
+            )
+          : t(
+              "Print at actual size. Fold the edges " +
+                (s.bend > 0 ? "toward" : "away from") +
+                " you, then look with one eye from the marked point.",
+              "按实际尺寸打印。沿折痕把两边" +
+                (s.bend > 0 ? "朝自己" : "向外") +
+                "折起，在标注的视点单眼观看。",
+            );
+    output();
+  }
+  function output() {
+    $("bend").textContent =
+      Math.abs(s.bend) +
+      "° " +
+      (s.bend > 0 ? t("inward", "内折") : s.bend < 0 ? t("outward", "外折") : t("flat", "平面"));
+    $("dimensions").textContent = s.left + " + " + s.right + " × " + s.height + " mm";
+    $("eyeData").textContent = s.eye.join(" / ") + " mm";
+    $("size").textContent = s.pixels[0] + s.pixels[1] + " × " + s.pixels[2] + " px";
+    for (let k of ["card", "facade", "custom"]) $(k).setAttribute("aria-pressed", String(preset === k));
+    for (let k of ["eye", "flat", "fold"]) $(k).setAttribute("aria-pressed", String(mode === k));
+    $("again").classList.toggle("active", mode === "tour");
+    $("pa").hidden = paused;
+    $("pl").hidden = !paused;
+    $("play").hidden = !!asset?.data && mode !== "tour";
+    const playLabel = paused ? t("Play", "播放") : t("Pause", "暂停");
+    $("play").title = playLabel;
+    $("play").setAttribute("aria-label", playLabel);
+  }
+  function formFill() {
+    $("windowFields").hidden = !asset?.data;
+    $("winW").value = s.window?.[0] ?? "";
+    $("winH").value = s.window?.[1] ?? "";
+    for (let el of fields) {
+      let [k, i] = el.dataset.field.split(".");
+      el.value = i ? s[k][i] : s[k];
+    }
+  }
+  const isRaster = () => !!asset?.data;
+  function install(spec, art = asset, fileName = name, which = "custom") {
+    if (spec.window && !art?.data)
+      throw Error(t("Set window only for a flat image.", "只有平面图可以指定虚拟窗口。"));
+    const geom = C.geometry(spec, art?.data ? art.w / art.h : undefined);
+    const ar = geom.box[3] / geom.box[2];
+    if (!art?.data && (ar < 0.08 || ar > 6))
+      throw Error(t("Use a PNG for this aspect ratio.", "这个宽高比请选择平面图。"));
+    asset = art;
+    name = fileName;
+    g = geom;
+    s = g.s;
+    preset = which;
+    makeFrame = null;
+    lastFrame = null;
+    mode = "eye";
+    angle = 0;
+    formFill();
+    switchText();
+    message();
+    dirty = true;
+  }
+  function set(which) {
+    try {
+      if (which === "custom") {
+        $("advanced").open = true;
+        fields[0].focus();
+        return;
+      }
+      install(C[which], asset, name, which);
+      $("advanced").open = false;
+    } catch (e) {
+      fail(e);
+    }
+  }
+  function panel(which) {
+    part = which;
+    $("split").hidden = !part;
+    if (part) {
+      paused = false;
+      makeFrame = null;
+      screenButtons();
+    } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    dirty = true;
+  }
+  let hide;
+  function screenButtons() {
+    $("panelBar").hidden = false;
+    clearTimeout(hide);
+    hide = setTimeout(() => ($("panelBar").hidden = true), 2500);
+  }
+  // Let controls respond while the first frame is on screen. Scale only live preview.
+  let motionPixels = 680000, expensive = 0;
+  function draw() {
+    if (!g) return;
+    const sizes = pane.getBoundingClientRect(),
+      dpr = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.round(sizes.width * dpr),
+      h = Math.round(sizes.height * dpr);
+    if (!part && (!w || !h)) return;
+    const q = Math.min(1, Math.sqrt((paused || isRaster() ? 1950000 : motionPixels) / (w * h)));
+    const W = Math.max(2, Math.round(w * q)),
+      H = Math.max(2, Math.round(h * q));
+    const preview = part ? 960 : Math.min(1800, Math.max(420, W));
+    if (!makeFrame || artWidth !== preview) {
+      artWidth = preview;
+      makeFrame = C.prepare(g, asset, Math.min(1900, Math.round(preview * 1.18)));
+    }
+    const dims = C.scaleRaster(
+      g,
+      preview,
+      Math.min(1400, Math.max(320, Math.round((preview * s.height) / (s.left + s.right)))),
+    );
+    if (!lastFrame || !isRaster() || lastFrame.w !== preview || lastFrame.h !== dims[2]) {
+      lastFrame = C.warp(makeFrame(phase), g, dims);
+    }
+    if (part) {
+      const left = part === "left",
+        pw = left ? dims[0] : dims[1];
+      if (sideCanvas.width !== pw || sideCanvas.height !== dims[2]) {
+        sideCanvas.width = pw;
+        sideCanvas.height = dims[2];
+      }
+      const bytes = new Uint8ClampedArray(lastFrame.data.buffer);
+      sideCtx.putImageData(new ImageData(bytes, lastFrame.w, lastFrame.h), left ? 0 : -dims[0], 0);
+      return;
+    }
+    let cam = { shadow: true, fill: 0.89, bend: s.bend };
+    if (mode === "tour") cam = C.tour(s, pos);
+    if (mode === "flat")
+      cam = { shadow: true, bend: 0, eye: [0, 0, 2 * (s.left + s.right)], fill: 0.89 };
+    if (mode === "fold") {
+      const d = 2.4 * (s.left + s.right + s.gap[0] + s.gap[1]);
+      const a = ((Math.min(62, 85 - Math.abs(s.bend) * 0.5) * Math.PI) / 180) * angle;
+      cam = { ...cam, eye: [Math.sin(a) * d, d * 0.18, Math.cos(a) * d], shade: true };
+    }
+    const z = C.view(lastFrame, dims, s, cam, W, H);
+    if (canvas.width !== W || canvas.height !== H) {
+      canvas.width = W;
+      canvas.height = H;
+    }
+    canvasCtx.putImageData(new ImageData(new Uint8ClampedArray(z.data.buffer), W, H), 0, 0);
+  }
+  function tick(now) {
+    const dt = prev === null ? 0 : Math.min(180, now - prev);
+    if (
+      !document.hidden &&
+      (dirty || (!paused && (mode === "tour" || !isRaster() || part) && now >= next))
+    ) {
+      if (!paused && mode === "tour") {
+        loopTime += dt;
+        pos = Math.min(1, loopTime / 5500);
+        if (pos >= 0.51) {
+          mode = "eye";
+          output();
+        }
+      }
+      if (!paused) phase = part ? ((Date.now() + clockSkew) / 7200) % 1 : (phase + dt / 7200) % 1;
+      const cold = !makeFrame, started = performance.now();
+      try {
+        draw();
+      } catch (e) {
+        paused = true;
+        fail(e);
+      }
+      prev = now;
+      const finished = performance.now(), slow = finished - started > 55;
+      if (!cold && !part && !paused && !isRaster() && motionPixels > 300000) {
+        expensive = slow ? expensive + 1 : 0;
+        if (expensive === 3) motionPixels = 290000;
+      }
+      next = now + 32;
+      if (!part && cold) next = finished + 90;
+      else if (!part && slow) next = finished + 12;
+      dirty = false;
+    } else if (paused || document.hidden) prev = null;
+    requestAnimationFrame(tick);
+  }
+  function viewMode(k) {
+    mode = k;
+    angle = k === "fold" ? 0.56 : 0;
+    output();
+    dirty = true;
+  }
+  function animate() {
+    mode = "tour";
+    loopTime = 0;
+    prev = null;
+    pos = 0;
+    paused = false;
+    output();
+    dirty = true;
+  }
+  function download(blob, file) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = file;
+    a.click();
+    document.getElementById('field')?.removeAttribute('hidden');
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }
+  function imageData(img) {
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    if (c.width * c.height > 33554432 || c.width > 16384 || c.height > 16384)
+      throw Error(t("Choose a smaller image (32 MP max).", "图片上限为 3200 万像素。"));
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#080d16";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, c.width, c.height).data;
+    return { w: c.width, h: c.height, data: new Uint32Array(data.buffer) };
+  }
+  async function readArt(src) {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return imageData(img);
+  }
+  async function load(file) {
+    if (!file) return;
+    try {
+      if (file.size > 48 * 1024 * 1024)
+        throw Error(t("Choose a file under 48 MiB.", "文件不得超过 48 MiB。"));
+      const ext = file.name.toLowerCase().split(".").pop();
+      if (ext === "json") {
+        if (file.size > 65536)
+          throw Error(t("Choose a rig.json under 64 KiB.", "请使用 64 KiB 以下的参数文件。"));
+        const rig = JSON.parse(await file.text());
+        if (!rig || !Object.keys(C.card).every((k) => Object.hasOwn(rig, k)))
+          throw Error(t("Choose a complete rig.json.", "请选择完整的参数文件。"));
+        install(rig);
+      } else {
+        let nextArt;
+        if (ext === "obj") nextArt = C.parseOBJ(await file.text());
+        else {
+          if (
+            !["jpg", "png", "jpeg", "webp"].includes(ext) ||
+            !["image/png", "image/jpeg", "image/webp"].includes(file.type)
+          )
+            throw Error(
+              t("Open a PNG, JPG, WebP, OBJ or rig JSON.", "请使用 PNG、JPG、WebP、OBJ 或参数 JSON。"),
+            );
+          const ref = URL.createObjectURL(file);
+          try {
+            nextArt = await readArt(ref);
+          } finally {
+            URL.revokeObjectURL(ref);
+          }
+        }
+        const fresh = { ...s };
+        if (!nextArt?.data) delete fresh.window;
+        install(fresh, nextArt, file.name, preset);
+      }
+      $("reset").hidden = false;
+    } catch (e) {
+      fail(e);
+    }
+  }
+  async function save(pdf) {
+    const el = pdf ? $("pdf") : $("png");
+    el.disabled = true;
+    const current = phase,
+      geo = g,
+      art = asset,
+      format = $("format").value;
+    try {
+      message(t("Rendering…", "正在渲染…"));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const target = C.prepare(
+        geo,
+        art,
+        Math.min(3100, Math.max(1200, geo.s.pixels[0] + geo.s.pixels[1])),
+      )(current);
+      const strip = C.warp(target, geo);
+      if (pdf) {
+        if (!globalThis.CompressionStream)
+          throw Error(t("Use the CLI for PDF on this browser.", "当前浏览器请改用命令行输出 PDF。"));
+        const rgb = new Uint8Array(strip.data.length * 3);
+        for (let k = 0, i = 0; k < strip.data.length; k++) {
+          const c = strip.data[k];
+          rgb[i++] = c;
+          rgb[i++] = c >>> 8;
+          rgb[i++] = c >>> 16;
+        }
+        const stream = new Blob([rgb]).stream().pipeThrough(new CompressionStream("deflate"));
+        const z = new Uint8Array(await new Response(stream).arrayBuffer());
+        download(
+          new Blob([sheet(strip, geo.s, format, z)], { type: "application/pdf" }),
+          format === "a4" ? "fold.pdf" : "fold-letter.pdf",
+        );
+      } else {
+        const c = document.createElement("canvas");
+        c.width = strip.w;
+        c.height = strip.h;
+        c.getContext("2d").putImageData(
+          new ImageData(new Uint8ClampedArray(strip.data.buffer), c.width, c.height),
+          0,
+          0,
+        );
+        const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+        if (!blob)
+          throw Error(t("Image too large for this browser. Use the CLI.", "请改用命令行导出大图。"));
+        download(blob, "crease-strip.png");
+      }
+      message(
+        pdf
+          ? t("Check the 50 mm scale before folding.", "折叠前核对 50 毫米标尺。")
+          : t(
+              "Split after column " + geo.s.pixels[0] + ".",
+              "从左起第 " + geo.s.pixels[0] + " 列右侧分开。",
+            ),
+      );
+    } catch (e) {
+      fail(e);
+    } finally {
+      el.disabled = false;
+    }
+  }
+  $("lang").onclick = () => {
+    chinese = !chinese;
+    switchText();
+    message();
+  };
+  $("edit").onsubmit = (e) => {
+    e.preventDefault();
+    try {
+      const next = JSON.parse(JSON.stringify(s));
+      for (let el of fields) {
+        const [k, i] = el.dataset.field.split(".");
+        if (i) next[k][i] = el.valueAsNumber;
+        else next[k] = el.valueAsNumber;
+      }
+      if (asset?.data && ($("winW").value || $("winH").value))
+        next.window = [$("winW").valueAsNumber, $("winH").valueAsNumber];
+      else delete next.window;
+      install(next);
+      $("reset").hidden = false;
+      if (e.submitter?.id === "saveRig") {
+        download(
+          new Blob([JSON.stringify(s, null, 2) + "\n"], { type: "application/json" }),
+          "rig.json",
+        );
+        return;
+      }
+      $("advanced").open = false;
+      if (matchMedia("(max-width:860px)").matches) pane.scrollIntoView({ block: "center" });
+    } catch (e) {
+      fail(e);
+    }
+  };
+  $("open").onclick = () => $("file").click();
+  $("file").onchange = (e) => {
+    load(e.target.files[0]);
+    e.target.value = "";
+  };
+  $("reset").onclick = () => {
+    start();
+    $("reset").hidden = true;
+  };
+  for (let k of ["card", "facade", "custom"]) $(k).onclick = () => set(k);
+  for (let k of ["eye", "fold", "flat"]) $(k).onclick = () => viewMode(k);
+  $("play").onclick = () => {
+    paused = !paused;
+    output();
+    dirty = true;
+  };
+  $("again").onclick = animate;
+  $("pdf").onclick = () => save(true);
+  $("png").onclick = () => save(false);
+  $("format").value = init.format;
+  $("fit").onclick = () => {
+    $("winW").value = $("winH").value = "";
+  };
+  $("proof").onclick = () => {
+    try {
+      let art = asset;
+      if (art?.data) {
+        const c = document.createElement("canvas");
+        c.width = art.w;
+        c.height = art.h;
+        c.getContext("2d").putImageData(
+          new ImageData(new Uint8ClampedArray(art.data.buffer), c.width, c.height),
+          0,
+          0,
+        );
+        const src = c.toDataURL("image/png");
+        if (!src.startsWith("data:image/png;"))
+          throw Error(t("Choose a smaller image.", "请缩小图片。"));
+        art = { src };
+      }
+      const html = repack({ spec: s, asset: art, phase, format: $("format").value });
+      download(new Blob([html], { type: "text/html;charset=utf-8" }), "crease-proof.html");
+      message(t("This file contains the art and screen dimensions.", "小样内嵌素材与屏幕参数。"));
+    } catch (e) {
+      fail(e);
+    }
+  };
+  for (let type of ["dragover", "dragleave", "drop"])
+    document.addEventListener(type, (e) => {
+      e.preventDefault();
+      pane.classList.toggle("over", type === "dragover");
+      if (type === "drop") load(e.dataTransfer.files[0]);
+    });
+  canvas.onpointerdown = (e) => {
+    drag = [e.clientX, angle];
+    canvas.setPointerCapture(e.pointerId);
+  };
+  canvas.onpointermove = (e) => {
+    if (!drag) return;
+    mode = "fold";
+    angle = Math.max(-1, Math.min(1, drag[1] - ((e.clientX - drag[0]) * 3) / canvas.clientWidth));
+    output();
+    dirty = true;
+  };
+  canvas.onpointercancel = canvas.onlostpointercapture = canvas.onpointerup = () => (drag = null);
+  canvas.onkeydown = (e) => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      mode = "fold";
+      angle = Math.min(1, Math.max(-1, angle + (e.key === "ArrowLeft" ? -0.12 : 0.12)));
+      output();
+      dirty = true;
+    }
+    if (e.key === "Home" || e.key === "Enter") {
+      e.preventDefault();
+      viewMode("eye");
+    }
+  };
+  window.addEventListener("resize", () => (dirty = true));
+  document.addEventListener("visibilitychange", () => (dirty = true));
+  $("full").onclick = async () => {
+    try {
+      await $("split").requestFullscreen();
+    } catch {}
+    $("panelBar").hidden = true;
+  };
+  $("close").onclick = () => {
+    location.hash = "";
+    panel(null);
+  };
+  sideCanvas.onclick = screenButtons;
+  const side = () => (["#left", "#right"].includes(location.hash) ? location.hash.slice(1) : null);
+  addEventListener("hashchange", () => panel(side()));
+  function start() {
+    const preset =
+      JSON.stringify(init.spec) === JSON.stringify(C.card)
+        ? "card"
+        : JSON.stringify(init.spec) === JSON.stringify(C.facade)
+          ? "facade"
+          : "custom";
+    phase = init.phase;
+    install(init.spec, original, "", preset);
+  }
+  async function boot() {
+    original = init.asset?.src ? await readArt(init.asset.src) : init.asset;
+    start();
+    panel(side());
+    if (part) dirty = true;
+    else if (!reduce) animate();
+    requestAnimationFrame(tick);
+  }
+  boot().catch(fail);
+}
+function packHTML(layout, state, lensEngine, pdfEngine, app) {
+  const safe = (value) =>
+    JSON.stringify(value)
+      .replaceAll("<", "\\u003c")
+      .replaceAll(">", "\\u003e")
+      .replaceAll("&", "\\u0026");
+  const body = [lensEngine, pdfEngine, app, packHTML].map((f) => f.toString()).join("\n");
+  const run =
+    "const C=opticalBench();viewer(state=>packHTML(" +
+    safe(layout) +
+    ",state,opticalBench,sheet,viewer));";
+  const end = "</" + "script>";
+  return (
+    layout +
+    '<script id="seed" type="application/json">' +
+    safe(state) +
+    end +
+    "<script>" +
+    body +
+    "\n" +
+    run +
+    end +
+    "</body></html>"
+  );
+}
+const C=opticalBench();viewer(state=>packHTML("\u003c!doctype html\u003e\n\u003chtml lang=\"en\"\u003e\u003chead\u003e\n\u003cmeta charset=\"utf-8\"\u003e\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"\u003e\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'\"\u003e\n\u003ctitle\u003eCreaseRay · Pocket billboard\u003c/title\u003e\n\u003cstyle\u003e\n*{box-sizing:border-box} :root{font:17px/1.45 -apple-system,BlinkMacSystemFont,\"Segoe UI\",system-ui,sans-serif;color:#172929;background:#f7f6ef;--warm:#fd733e;--ink:#152929;--border:#c9ccc3;--teal:#006a66}\nbody{margin:0}h1,p{margin:0}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0;line-height:1.25}\nbutton,button span,.row,.tabs,.seg,.brand,.tools,header{display:flex;align-items:center;justify-content:center;gap:9px}\nbutton{transition:background .14s,color .14s}button:disabled{opacity:.52;cursor:progress}\nbutton:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #ef7431;outline-offset:4px}svg{width:21px;height:21px;flex-shrink:0}\nheader{justify-content:space-between;min-height:76px;padding:12px clamp(22px,3.2vw,72px);border-bottom:1px solid var(--border)}\n.brand{font-size:26px;font-weight:760;letter-spacing:-1.5px;gap:10px}.brand svg{width:34px;height:34px}\n.tools{gap:20px}.tools button{font-size:15px;font-weight:580}#lang{padding:9px}.text:hover,#lang:hover{color:var(--teal)}\nmain{display:grid;grid-template-columns:minmax(0,1fr) clamp(342px,28vw,422px);margin:auto;min-height:calc(100svh - 76px)}\n.studio{position:sticky;top:0;align-self:start;min-height:610px;height:calc(100svh - 76px);display:flex;flex-direction:column;gap:12px;justify-content:space-between;\n color:#eef8f3;background:radial-gradient(ellipse at 52% 36%,#366665 0,#1c4144 50%,#102e33 84%);overflow:hidden}\n.studio:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.27;background-size:28px 28px;background-position:center;\n background-image:radial-gradient(circle,rgba(231,255,251,.42) .8px,transparent 1px)}\n.stagehead{position:relative;display:flex;align-items:center;justify-content:space-between;padding:26px 32px 0;gap:10px}\n.stagehead span,.frameid{font-family:ui-monospace,\"SFMono-Regular\",Consolas,monospace;font-size:14px;letter-spacing:.012em}\n.frameid{display:flex;align-items:center;gap:9px;min-width:0}.frameid i{background:#76eaba;display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}\n#material{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n#size{color:#cae0d9;white-space:nowrap}\n#board{position:relative;flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:0}\ncanvas{display:block;max-width:100%}#paper{position:absolute;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}\n#board.over{box-shadow:inset 0 0 0 5px var(--warm)}\n#hint{text-align:center;display:block;font-size:15px;color:#d2e7e3;margin-top:-6px}\n.controls{position:relative;padding:0 24px 28px;display:flex;gap:16px;align-items:center;flex-direction:column}\n.seg{background:rgba(8,30,34,.62);border:1px solid #618082;padding:5px;border-radius:32px;gap:3px;max-width:100%}\n.seg button,.icon{min-height:43px;line-height:1.1;padding:0 19px;color:#e5efec;font-size:16px;border-radius:30px;font-weight:530;white-space:nowrap}\n.seg button:hover,.icon:hover{background:#315057}\n.seg button[aria-pressed=true]{background:#fbf7ed;color:var(--ink)}.seg button.active{color:#ffc3a1}\n.icon{padding:0;width:43px;border:1px solid #618082;background:rgba(8,30,34,.62)}\n.seg svg{width:19px;height:19px}.legend{display:flex;gap:8px;align-items:center}\naside{padding:clamp(24px,3vw,43px) clamp(23px,2.45vw,44px) 24px;display:flex;flex-direction:column;gap:24px}\n.kicker{font-size:14px;font-weight:660;letter-spacing:.075em;color:var(--teal);text-transform:uppercase;margin:0 0 7px}\nh1{font-family:ui-serif,Georgia,serif;letter-spacing:-1.4px;font-weight:500;line-height:1.05;font-size:clamp(37px,3.25vw,48px)}\nh1:lang(zh){font:650 35px/1.18 system-ui,sans-serif}\n.sub{color:#445857;font-size:16px;margin-top:12px;line-height:1.54;text-wrap:pretty}\n.tabs{padding:3px;background:#e5e6dd;border-radius:10px;gap:2px}.tabs button{flex:1;padding:11px 6px;border-radius:8px;font-size:15px;font-weight:600;white-space:nowrap}\n.tabs button:hover{background:#d3ddd6}.tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #22313321}\n.data{border-bottom:1px solid var(--border);padding-bottom:16px}\n.data .row{justify-content:space-between;margin-top:15px;gap:4px;font-size:15px;line-height:1.4;color:#455451}\n#proof{padding:6px;font-size:15px;color:var(--teal)} output{overflow-wrap:anywhere;min-width:0;font-variant-numeric:tabular-nums;color:#102b2b;text-align:right;font-weight:620}\nsummary{cursor:pointer;padding:15px 0;list-style:none;font-size:16px;font-weight:600}\nsummary::-webkit-details-marker{display:none}summary:after{content:'+';float:right;font-size:20px;line-height:1}\ndetails[open] summary:after{content:'−'}details{border-bottom:1px solid var(--border)}\nfieldset{padding:0;margin:0;border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}\nlabel{min-width:0;display:block;font-size:14px}input[type=number],select{padding:8px 6px;font-size:16px;background:white;border:1px solid var(--border);border-radius:5px;min-width:0;width:100%;margin-top:4px}\ndetails .sub{font-size:15px;margin:0 0 16px}details .row{margin:14px 0} .half{flex:1}\n.action{width:100%;min-height:49px;padding:11px 15px;border-radius:8px;font-weight:620;font-size:16px;line-height:1.25;border:1px solid #899b96}\n.action:hover{background:#dee7db}.primary{background:#fd713e;color:#131f20;border-color:#fd713e}.primary:hover{background:#f85c21}\n.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.dark:hover{background:#245052}\n.download{display:grid;gap:10px;margin-top:auto}\n.filelabel{display:flex;justify-content:space-between;align-items:center;gap:12px}.filelabel label{font-size:16px}.filelabel select{width:auto;padding:6px 10px;font-size:15px;margin:0}\n#status{font-size:15px;margin:0;color:var(--teal);overflow-wrap:anywhere}#status:empty{display:none}#status.bad{color:#99310c}\n.toast{background:#163838;padding:8px 16px;border-radius:10px}\n[hidden]{display:none!important}\n#split{position:fixed;inset:0;width:100vw;height:100dvh;background:#000;z-index:3}\n#screen{width:100%;height:100%;touch-action:none}\n#panelBar{position:absolute;display:flex;gap:12px;bottom:12px;left:50%;transform:translateX(-50%);background:#143537;color:#fff;border-radius:10px;padding:12px;font-size:16px;white-space:nowrap}\n#panelBar button{padding:5px 12px;min-height:40px}\n@media (max-width:1100px){.seg button{padding:0 13px}.stagehead{padding:25px 22px 0}.seg svg{display:none}}\n@media (max-width:860px){\n header{min-height:62px;padding:10px 18px}.brand{font-size:23px}.brand svg{width:29px;height:29px}\n main{display:block}.studio{min-height:420px;height:60svh;max-height:670px;position:relative;gap:5px}\n .stagehead{padding:18px 18px 0}.controls{padding:0 11px 17px;gap:11px}\n .tools{gap:6px}aside{padding:25px 22px 38px;max-width:630px;margin:auto;gap:21px}\n .seg button{padding:0 16px}#hint{font-size:14px}.sub{font-size:16px}\n}\n@media (max-width:520px){\n .studio{height:53svh;min-height:372px}.legend{gap:6px}.seg{padding:4px;gap:0}.seg button{padding:0 12px;font-size:14px;min-height:40px}\n .icon{width:40px;min-height:40px}.frameid span,.stagehead span{font-size:14px}\n #open{font-size:14px;gap:6px}#lang{font-size:14px}.tools{gap:3px}.brand{gap:6px}\n .stagehead{padding:15px 14px 0}.filelabel label{font-size:15px}\n}\n@media(max-width:360px){.seg button{padding:0 8px}.tools{gap:0}.brand{font-size:20px}#open svg{display:none}.controls{padding:0 5px 15px}}\n@media (prefers-reduced-motion:reduce){*{transition:none!important}}\n\u003c/style\u003e\u003c/head\u003e\n\u003cbody\u003e\n\u003cheader\u003e\u003cdiv class=\"brand\"\u003e\u003csvg viewBox=\"0 0 40 40\" aria-hidden=\"true\"\u003e\u003cpath d=\"M2 4 20 12V36L2 28Z\" fill=\"#173e3f\"/\u003e\u003cpath d=\"M20 12 38 4 38 28 20 36Z\" fill=\"#ff713c\"/\u003e\u003cpath d=\"M7 16Q20 26 34 14L22 25 18 26Z\" fill=\"#fff\"/\u003e\u003c/svg\u003eCreaseRay\u003c/div\u003e\n\u003cdiv class=\"tools\"\u003e\u003cinput type=\"file\" accept=\".png,.jpg,.jpeg,.webp,.obj,.json\" id=\"file\" hidden\u003e\u003cbutton id=\"open\" class=\"text\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M2 20h20V7H11L9 4H2v16m10-10v7m-3-3 3 3 3-3\"/\u003e\u003c/svg\u003e\u003cspan data-zh=\"换素材\"\u003eOpen art\u003c/span\u003e\u003c/button\u003e\u003cbutton id=\"lang\" lang=\"zh\"\u003e中文\u003c/button\u003e\u003c/div\u003e\u003c/header\u003e\n\u003cmain\u003e\u003csection class=\"studio\" aria-label=\"Preview\"\u003e\n\u003cdiv class=\"stagehead\"\u003e\u003cdiv class=\"frameid\"\u003e\u003ci\u003e\u003c/i\u003e\u003cspan id=\"material\"\u003e\u003c/span\u003e\u003c/div\u003e\u003cspan id=\"size\"\u003e\u003c/span\u003e\u003c/div\u003e\n\u003cdiv id=\"board\"\u003e\u003ccanvas id=\"paper\" tabindex=\"0\" aria-label=\"Projection. Use arrow keys to change viewpoint.\"\u003e\u003c/canvas\u003e\u003c/div\u003e\n\u003cdiv class=\"controls\"\u003e\u003cdiv id=\"hint\" data-zh=\"左右拖动，换个角度看。\"\u003eDrag sideways to move off the viewing mark.\u003c/div\u003e\n\u003cdiv class=\"legend\"\u003e\u003cbutton id=\"play\" class=\"icon\"\u003e\u003cspan id=\"pa\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M8 5v14M16 5v14\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003cspan id=\"pl\" hidden\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M6 4v16l13-8Z\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003c/button\u003e\n\u003cdiv class=\"seg\"\u003e\u003cbutton id=\"flat\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M2 5h20v14H2zM12 5v14\"/\u003e\u003c/svg\u003e\u003cspan data-zh=\"展开\"\u003eFlat\u003c/span\u003e\u003c/button\u003e\u003cbutton id=\"fold\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M3 4v16l9-3 9 3V4l-9 3L3 4ZM12 7v10\"/\u003e\u003c/svg\u003e\u003cspan data-zh=\"折起\"\u003eFold\u003c/span\u003e\u003c/button\u003e\u003cbutton id=\"eye\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M2 12q10-15 20 0-10 15-20 0Z\"/\u003e\u003ccircle cx=\"12\" cy=\"12\" r=\"3\"/\u003e\u003c/svg\u003e\u003cspan data-zh=\"视点\"\u003eEye view\u003c/span\u003e\u003c/button\u003e\u003c/div\u003e\n\u003cbutton class=\"icon\" id=\"again\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M20 12a8 8 0 1 1-2-5.3L20 9M20 3v6h-6\"/\u003e\u003c/svg\u003e\u003c/button\u003e\u003c/div\u003e\u003c/div\u003e\n\u003c/section\u003e\n\u003caside\u003e\n\u003cdiv\u003e\u003cp class=\"kicker\" data-zh=\"双面透视\"\u003eCorner projection\u003c/p\u003e\u003ch1 data-zh=\"折出一片海\"\u003eFold an ocean\u003c/h1\u003e\n\u003cp class=\"sub\" id=\"intro\"\u003e\u003c/p\u003e\u003c/div\u003e\n\u003cdiv\u003e\n\u003cdiv class=\"tabs\"\u003e\u003cbutton id=\"card\" data-zh=\"纸卡\"\u003ePaper\u003c/button\u003e\u003cbutton id=\"facade\" data-zh=\"转角屏\"\u003eLED wall\u003c/button\u003e\u003cbutton id=\"custom\" data-zh=\"自定\"\u003eCustom\u003c/button\u003e\u003c/div\u003e\n\u003cdiv class=\"data\"\u003e\u003cp class=\"row\"\u003e\u003cspan data-zh=\"折角\"\u003eBend\u003c/span\u003e\u003coutput id=\"bend\"\u003e\u003c/output\u003e\u003c/p\u003e\n\u003cp class=\"row\"\u003e\u003cspan data-zh=\"双面宽 × 高\"\u003ePanels\u003c/span\u003e\u003coutput id=\"dimensions\"\u003e\u003c/output\u003e\u003c/p\u003e\n\u003cp class=\"row\"\u003e\u003cspan data-zh=\"视点 XYZ\"\u003eEye XYZ\u003c/span\u003e\u003coutput id=\"eyeData\"\u003e\u003c/output\u003e\u003c/p\u003e\n\u003c/div\u003e\n\u003cdetails id=\"advanced\"\u003e\u003csummary data-zh=\"编辑尺寸\"\u003eEdit dimensions\u003c/summary\u003e\n\u003cp class=\"sub\" data-zh=\"单位为毫米。折缝中点为原点，向右、向上、向观众为正。正折角把外缘折向观众。\"\u003eMillimetres from the crease midpoint. Right, up and toward the viewer are positive. A positive bend brings the outside edges closer.\u003c/p\u003e\n\u003cform id=\"edit\"\u003e\u003cfieldset\u003e\u003clabel\u003e\u003cspan data-zh=\"左宽\"\u003eLeft width\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"left\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"右宽\"\u003eRight width\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"right\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"高度\"\u003eHeight\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"height\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"左留缝\"\u003eLeft gap\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"gap.0\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"右留缝\"\u003eRight gap\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"gap.1\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"折角 °\"\u003eBend °\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"bend\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"视点 X\"\u003eEye X\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"eye.0\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"视点 Y\"\u003eEye Y\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"eye.1\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"视点 Z\"\u003eEye Z\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"eye.2\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"左像素\"\u003eLeft px\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"pixels.0\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"右像素\"\u003eRight px\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"pixels.1\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"行数\"\u003eRows px\u003c/span\u003e\u003cinput type=\"number\" step=\"any\" required data-field=\"pixels.2\"\u003e\u003c/label\u003e\u003c/fieldset\u003e\n\u003cdiv id=\"windowFields\" hidden\u003e\n\u003cp class=\"sub\" style=\"margin:16px 0 8px\" data-zh=\"画面宽高（毫米）。留空自动居中。\"\u003eImage plane in mm. Leave both blank for auto-fit.\u003c/p\u003e\n\u003cfieldset\u003e\u003clabel\u003e\u003cspan data-zh=\"画面宽\"\u003eWidth\u003c/span\u003e\u003cinput type=\"number\" min=\".1\" step=\"any\" id=\"winW\"\u003e\u003c/label\u003e\u003clabel\u003e\u003cspan data-zh=\"画面高\"\u003eHeight\u003c/span\u003e\u003cinput type=\"number\" min=\".1\" step=\"any\" id=\"winH\"\u003e\u003c/label\u003e\u003cbutton type=\"button\" id=\"fit\" class=\"text\" data-zh=\"自动\"\u003eAuto\u003c/button\u003e\u003c/fieldset\u003e\n\u003c/div\u003e\n\u003cdiv class=\"row\"\u003e\u003cbutton type=\"submit\" class=\"action dark half\" data-zh=\"应用\"\u003eApply\u003c/button\u003e\u003cbutton class=\"text half\" type=\"submit\" id=\"saveRig\" data-zh=\"导出参数\"\u003eSave rig\u003c/button\u003e\u003c/div\u003e\u003c/form\u003e\u003c/details\u003e\n\u003c/div\u003e\n\u003cdiv class=\"download\"\u003e\n\u003cdiv class=\"filelabel\"\u003e\u003clabel for=\"format\" data-zh=\"打样纸张\"\u003eProof size\u003c/label\u003e\u003cselect id=\"format\"\u003e\u003coption value=\"a4\"\u003eA4\u003c/option\u003e\u003coption value=\"letter\"\u003eUS Letter\u003c/option\u003e\u003c/select\u003e\u003c/div\u003e\n\u003cbutton id=\"pdf\" class=\"action primary\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4\"/\u003e\u003c/svg\u003e\u003cspan data-zh=\"下载折纸 PDF\"\u003ePrint sheet · PDF\u003c/span\u003e\u003c/button\u003e\n\u003cbutton id=\"png\" class=\"action\"\u003e\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"\u003e\u003cpath d=\"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4\"/\u003e\u003c/svg\u003e\u003cspan data-zh=\"下载展开图 PNG\"\u003eFlat strip · PNG\u003c/span\u003e\u003c/button\u003e\n\u003cbutton id=\"proof\" class=\"text\" data-zh=\"保存交互小样 · HTML\"\u003eSave interactive proof · HTML\u003c/button\u003e\n\u003cbutton id=\"reset\" class=\"text\" data-zh=\"恢复原始场景\" hidden\u003eReset scene\u003c/button\u003e\n\u003cp class=\"sub\" id=\"status\" role=\"status\" aria-live=\"polite\"\u003e\u003c/p\u003e\n\u003c/div\u003e\u003c/aside\u003e\u003c/main\u003e\n\u003cdiv id=\"split\" hidden\u003e\u003ccanvas id=\"screen\"\u003e\u003c/canvas\u003e\u003cdiv id=\"panelBar\"\u003e\u003cbutton id=\"full\" data-zh=\"全屏\"\u003eFull screen\u003c/button\u003e\u003cbutton id=\"close\" data-zh=\"预览\"\u003ePreview\u003c/button\u003e\u003c/div\u003e\u003c/div\u003e\n",state,opticalBench,sheet,viewer));</script></body></html>

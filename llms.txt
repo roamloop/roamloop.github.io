@@ -1,8 +1,10 @@
 # RoamLoop · 漫游回路
 
-> Local, open-source checks for the results of agent tools. Start from a source checkout unless the item specifies a standalone download. No paid models are needed for these exercises.
+> Local, open-source tools for making pictures and checking agent output. Start from a source checkout unless the item specifies a standalone download. No paid models are needed for these exercises.
 
 ## Start here
+
+- [CreaseRay](https://roamloop.github.io/creaseray/) · [Source](https://github.com/roamloop/creaseray) · [Skill](https://github.com/roamloop/creaseray/blob/main/SKILL.md). Project a picture or OBJ across a 2-panel corner. Drop files locally in the browser. In the checkout use Node 22+ and `node creaseray.mjs --try` to write a paper PDF, PNG strip, rig and offline HTML proof. MCP stdio: `node creaseray.mjs --mcp --rig rig.json --assets art --out proofs`. The tool `creaseray_render` takes just an asset basename when pinned. Omit --rig to supply a named rig or try the built-in ray.
 
 - [Meter reader](https://roamloop.github.io/meter/). Save [meter.cjs](https://roamloop.github.io/meter/meter.js) as meter.cjs. Run `node meter.cjs --demo` or `node meter.cjs 229.80 V < reads.txt`. Input is a Modbus read request and response in hex on separate lines. A single compatible layout yields a read-only TCP template. No device is contacted.
 - [Replay](https://roamloop.github.io/replay/). Compare saved Excel MCP, LeRobot, Memory MCP and DevTools outputs. The first three link to upstream reports.
