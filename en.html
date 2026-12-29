@@ -1,92 +1,461 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Replay a Memory MCP search, pick a Filesystem version from a sample and compare two Shopify and ShipBob cancellation workflows locally.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src 'self' file:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>MCP regression tests for tool output and release changes · RoamLoop</title>
-<link rel="alternate" type="application/rss+xml" href="feed.en.xml" title="MCP regression tests for tool output and release changes · RoamLoop">
-<meta property="og:title" content="MCP regression tests for tool output and release changes · RoamLoop">
-<meta property="og:description" content="Replay a Memory MCP search, pick a Filesystem version from a sample and compare two Shopify and ShipBob cancellation workflows locally.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://roamloop.github.io/en.html">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="RoamLoop builds open-source real-world tools and browser studios for AI agents: Agent Storefront (UCP/ACP/MCP), Hardware-Anything (MCP/OpenMHS), and CreaseRay (3D corner display).">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>RoamLoop · Real-World Tools for AI Agents</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="https://roamloop.github.io/en.html"><link rel="alternate" hreflang="zh-CN" href="https://roamloop.github.io/index.html">
-<link rel="stylesheet" href="desk.css">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-soft: #f2f4ee;
+    --ink: #141a17;
+    --muted: #546058;
+    --line: #dfe4da;
+    --accent: #0b5d47;
+    --accent-hover: #084836;
+    --accent-tint: #e6f0ec;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap {
+    width: min(1040px, calc(100% - 40px));
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .nav {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand img { display: block; width: 32px; height: 24px; flex-shrink: 0; }
+  .brand span { color: var(--muted); font-weight: 500; font-size: 15px; }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .nav-link { color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .nav-link:hover { color: var(--ink); }
+  .lang-group {
+    display: flex;
+    gap: 2px;
+    background: var(--surface-soft);
+    padding: 3px;
+    border-radius: 7px;
+    flex-shrink: 0;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .lang-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(20, 26, 23, 0.08);
+  }
+  .hero {
+    padding: 54px 0 38px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  :lang(zh) .hero h1 {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(28px, 6.2vw, 48px);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    max-width: 16em;
+  }
+  .hero p {
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 58ch;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding-bottom: 44px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: #b7c4ba; }
+  .card.featured {
+    border-color: rgba(11, 93, 71, 0.35);
+    box-shadow: 0 2px 14px rgba(11, 93, 71, 0.06);
+  }
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--surface-soft);
+    color: var(--muted);
+  }
+  .card.featured .tag {
+    background: var(--accent-tint);
+    color: var(--accent);
+  }
+  .card h2 {
+    margin: 12px 0 8px;
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--muted);
+  }
+  .meta-line {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #6b766f;
+  }
+  .meta-line a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--accent-hover); }
+  .btn.secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+  .btn.secondary:hover { background: #e5eae0; }
+  .text-link {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .text-link:hover { color: var(--ink); }
+  .strip {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 42px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .mini h3 {
+    margin: 0 0 5px;
+    font-size: 14.5px;
+    font-weight: 650;
+  }
+  .mini p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .mini a:hover h3 { color: var(--accent); }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 20px 0 34px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .wrap { width: calc(100% - 28px); }
+    .nav { height: 58px; gap: 8px; }
+    .brand { font-size: 16px; gap: 7px; }
+    .brand img { width: 26px; height: 20px; }
+    .brand span { display: none; }
+    .nav-right { gap: 8px; font-size: 13px; }
+    .lang-btn { font-size: 12px; padding: 4px 8px; }
+    .hero { padding: 30px 0 22px; }
+    .hero p { font-size: 15px; }
+    .card { padding: 18px; }
+    .actions { flex-wrap: wrap; }
+    .strip { grid-template-columns: 1fr; gap: 14px; }
+  }
+</style>
 </head>
 <body>
 <header>
-<a class="logo" href="en.html"><img width="43" height="33" src="mark.svg" alt="">RoamLoop</a>
-<nav aria-label="Main"><a href="#cases">Projects</a><a href="https://github.com/roamloop">GitHub ↗</a><a class="lang" href="index.html" lang="zh-CN">中文</a></nav>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="mark.svg" alt="" width="32" height="24">
+      RoamLoop <span>漫游回路</span>
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="https://github.com/roamloop">GitHub ↗</a>
+      <div class="lang-group" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-en">EN</button>
+        <button type="button" class="lang-btn" id="btn-zh">中文</button>
+      </div>
+    </div>
+  </div>
 </header>
-<main>
-<div class="old" id="tools"><a href="archive.en.html#tools">Open the original section →</a></div><div class="old" id="work"><a href="archive.en.html#work">Open the original section →</a></div><div class="old" id="body"><a href="archive.en.html#body">Open the original section →</a></div><div class="old" id="people"><a href="archive.en.html#people">Open the original section →</a></div><div class="old" id="experiments"><a href="archive.en.html#experiments">Open the original section →</a></div><div class="old" id="study"><a href="archive.en.html#study">Open the original section →</a></div><div class="old" id="check"><a href="archive.en.html#check">Open the original section →</a></div><div class="old" id="all"><a href="archive.en.html#all">Open the original section →</a></div>
-<div class="play-pair"><a class="to-crease" href="creaseray/index.html#en"><span class="ray-thumb"><img alt="" width="1200" height="630" src="creaseray/cover.jpg"></span><span><b>CreaseRay</b>Put a photo on a corner screen</span><strong>Try it →</strong></a><a class="to-meter" href="meter/index.html#en"><span><b>Modbus</b> Show one reading. Decode the next.</span><strong>Try the meter →</strong></a></div>
-<article id="lead">
-<div class="intro">
-<p class="eyebrow"><i></i> MCP field notes　/　01</p>
-<h1>One match.<br><em>Wrong city.</em></h1>
-<p class="story">Store Oslo first, then Volos. Both Greek names contain <b lang="el">ΟΣ</b>. Ask for the first match. Memory MCP 2.2.4 returns Volos.</p>
-<div class="links"><a class="cta" id="open" href="check/index.html?lang=en">Replay the call <span>→</span></a><a id="own" href="check/index.html?lang=en&amp;case=own">Test my files</a></div>
-</div>
-<div class="slip">
-<div class="switch" role="group" aria-label="Compare results"><button data-side="before" aria-pressed="true">Memory 2.2.4</button><button data-side="after" aria-pressed="false">Local edit</button></div>
-<div class="query"><span>search_nodes</span>(<b>“ΟΣ”</b>, limit = 1)</div>
-<ol lang="el" id="matches">
-<li><b><mark>ΟΣ</mark>ΛΟ</b> <span>Oslo</span></li>
-<li class="chosen"><b>ΒΟΛ<mark>ΟΣ</mark></b> <span>Volos</span></li>
-</ol>
-<div class="meter" aria-live="polite"><span>Count <b id="count">PASS</b></span><span>Exact match <b id="exact">FAIL</b></span></div>
-<p class="diagnosis" id="note">When lowercased, the last letter of the query becomes ς. Inside Oslo the same letter becomes σ.</p>
-</div>
-</article>
-<div class="source"><a href="cases/receipts.json" download>22 recorded calls ↓</a> <span>Local servers · synthetic inputs · no live calls on this page</span></div>
-<section id="cases">
-<h2>What else can slip through?</h2>
-<div class="row">
-<div class="num">02</div>
-<div><h3><a href="release-test/index.html?view=versions#en">Both scored 7/8. Which order got worse?</a></h3>
-<p>Shopify says cancelled. ShipBob marks the second parcel Completed. Can support close the ticket? Try eight synthetic cases. <a id="guide" href="split-orders/index.html">When to close the ticket</a> · <a id="orders" href="orders/index.html#en">Check two CSVs locally</a></p></div>
-<a id="release" class="line-link" href="release-test/index.html#en">Try the first order →</a></div>
-<div class="row">
-<div class="num">03</div>
-<div><h3><a href="check/index.html?lang=en&amp;case=filesystem">A trailing newline cost us a line</a></h3>
-<p>On 22 follow-up texts, Filesystem MCP 2.0.1 read the last two lines correctly 10 times. Versions 2.1.0 and 2.6.0 both passed all 22. <a id="tailStudy" href="downloads/roamloop-last-two.zip" download>Recount with Python ↓</a></p></div>
-<a id="files" class="line-link" href="check/index.html?lang=en&amp;case=filesystem">Compare versions →</a></div>
-<div class="row">
-<div class="num">04</div>
-<div><h3><a href="mcp/index.html?lang=en#shortlist">Read a sheet. Three tools. No reader.</a></h3>
-<p>Inspect a proposed deletion when search missed the right tool. No worksheet was touched. Explore the 205-tool catalog study.</p></div>
-<a id="catalog" class="line-link" href="mcp/index.html?lang=en#shortlist">Inspect C19 →</a></div>
-<div class="row">
-<div class="num">05</div>
-<div><h3><a href="replay/index.html#en/excel">Why did 1234 become 234 after Weiß?</a></h3>
-<p>Compare the saved calls with their upstream reports. <a href="replay/index.html#en/excel">Excel MCP</a> · <a href="replay/index.html#en/robot">LeRobot</a> · <a href="replay/index.html#en/memory">Memory MCP</a></p></div>
-<a class="line-link" href="replay/index.html#en/robot">Step through →</a></div>
-</section>
-<section id="build">
-<h2>Run a case with your agent</h2>
-<p>From the <a href="https://github.com/roamloop/roamloop">CLI source</a> with Node.js 22+. This command exits 1 on the recorded mismatch.</p>
-<div class="run"><code id="cmd">node cli.mjs verify examples/memory.case.v1.json examples/memory.observed.json --json</code><button id="copy">Copy</button></div>
-<p id="copied" role="status"></p>
-<p><a id="skillZip" href="downloads/roamloop-skill.zip" download>Get the standalone Agent Skill ↓</a> · Unzip it. Run <code>node roamloop/scripts/pick.mjs --demo</code> to see which version read both lines. Try <code>--orders</code> for a case where neither passes.</p>
-<div class="mini"><a href="cases/memory.case.v1.json" download>Test file ↓</a><a href="cases/memory.observed.json" download>Result ↓</a><a href="llms.txt">Agent guide</a><a href="https://github.com/roamloop/roamloop/issues">Discuss a synthetic case ↗</a></div>
-</section>
-<section id="more"><h2>More from RoamLoop</h2>
-<dl>
-<dt><a href="https://github.com/roamloop/roamloop/tree/main/skills/roamloop">Passport ↗</a></dt><dd>Preview project rules for Claude Code, Codex and Cursor before syncing. Keep personal instructions out of the repository.</dd>
-<dt id="hardware"><a href="https://github.com/roamloop/hardware-anything">Hardware-Anything ↗</a></dt><dd>Use MCP to read a Modbus TCP meter or subscribe to an MQTT sensor. Query an SCPI instrument from the CLI.
-<details id="switch-run">
-<summary>Five moves completed. Did the switch click?</summary>
-<p>Try the same virtual switch twice with uvx and Python 3.11+. No device scan.</p>
-<div class="run"><code id="rig-cmd">uvx hardware-anything==0.4.0 openenv-demo --seed 7
-uvx hardware-anything==0.4.0 openenv-demo --seed 2594</code><button type="button" id="rig-copy">Copy both</button></div>
-<p id="rig-status" role="status"></p><p>Check <code>target_triggered</code>. In the first run the motor travels 21.4 mm, but slip leaves the load at 2.14 mm. In the second, the load travels 13.1 mm and trips the switch.</p>
-</details></dd>
-<dt><a href="https://github.com/roamloop/roamloop-reconcile">Reconcile ↗</a></dt><dd>Read-only checks for split orders across a store and a warehouse.</dd>
-<dt><a href="https://github.com/roamloop/roamloop-lab">Lab ↗</a></dt><dd>Run 32 synthetic tickets. Find the 15 where a correct action can still overpay.</dd>
-<dt><a href="b2a/index.html">B2A Bench8</a></dt><dd>32 cases, two routes. One more hint gave two gains and four losses. Inspect every pair.</dd>
-</dl>
-</section>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 id="hero-title">Real-world tools for AI agents.</h1>
+    <p id="hero-sub">Zero-dependency open-source software connecting agents to storefront catalogs, physical hardware buses, and 3D displays — try directly in your browser or run locally over MCP.</p>
+  </section>
+
+  <section class="grid" aria-label="Flagship projects">
+    <article class="card featured">
+      <div>
+        <span class="tag" id="c1-tag">LIVE STUDIO · v0.2.0</span>
+        <h2>Agent Storefront</h2>
+        <p id="c1-desc">Give shopping agents exact variant prices, stock, shipping, and tax across UCP, ACP preview, and an 8-tool MCP server. Import up to 5,000 SKUs from CSV or JSON with zero runtime dependencies.</p>
+        <div class="meta-line">Python 3.11+ · Apache-2.0 · <a id="c1-study" href="https://github.com/roamloop/agent-storefront/blob/main/BENCHMARK_2026_12.md">6-shop study ↗</a></div>
+      </div>
+      <div class="actions">
+        <a class="btn" id="c1-cta" href="storefront/">Open Quote Studio →</a>
+        <a class="text-link" href="https://github.com/roamloop/agent-storefront">GitHub</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag" id="c2-tag">CLI · MCP · OPENMHS</span>
+        <h2>Hardware-Anything</h2>
+        <p id="c2-desc">Give Claude Code, Codex, and Cursor direct read/act tools for cameras, USB serial/ESP32, SCPI lab instruments, Modbus TCP, MQTT 3.1.1, and STS3215 servos.</p>
+        <div class="meta-line">Pure Python · OpenMHS 0.9 · Apache-2.0</div>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" id="c2-cta" href="meter/">Try Modbus Decoder →</a>
+        <a class="text-link" href="https://github.com/roamloop/hardware-anything">GitHub</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div>
+        <span class="tag" id="c3-tag">3D CORNER DISPLAY</span>
+        <h2>CreaseRay</h2>
+        <p id="c3-desc">Turn any photograph or OBJ mesh into an L-corner 3D display strip, printable A4 fold proof, or offline shareable studio in one zero-dependency Node.js file.</p>
+        <div class="meta-line">Single-file Node.js · stdio MCP · MIT</div>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" id="c3-cta" href="creaseray/#en">Open Corner Studio →</a>
+        <a class="text-link" href="https://github.com/roamloop/creaseray">GitHub</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="strip" aria-label="More repositories">
+    <div class="mini">
+      <a href="https://github.com/roamloop/roamloop">
+        <h3 id="m1-t">RoamLoop Skills &amp; UCP ↗</h3>
+        <p id="m1-d">Portable Agent Skills and Shopify UCP per-variant offer quoting.</p>
+      </a>
+    </div>
+    <div class="mini">
+      <a href="https://github.com/roamloop/roamloop-reconcile">
+        <h3 id="m2-t">Order Sync (Reconcile) ↗</h3>
+        <p id="m2-d">Cross-system order and fulfillment synchronization for Shopify and 3PL.</p>
+      </a>
+    </div>
+    <div class="mini">
+      <a href="https://github.com/roamloop/roamloop-lab">
+        <h3 id="m3-t">RoamLoop Lab ↗</h3>
+        <p id="m3-d">Stateful physical calibration environments for OpenEnv and verifiers.</p>
+      </a>
+    </div>
+    <div class="mini">
+      <a href="archive.html">
+        <h3 id="m4-t">Protocol Replay Archive →</h3>
+        <p id="m4-d">Earlier MCP tool output studies and offline verification pages.</p>
+      </a>
+    </div>
+  </section>
 </main>
-<footer><a class="logo" href="https://github.com/roamloop"><img src="mark.svg" width="35" height="27" alt="">RoamLoop</a><a href="archive.en.html">Archive</a><a href="LICENSE">Apache-2.0</a></footer>
-<script src="check/engine.js"></script><script src="check/samples.js"></script><script src="desk.js"></script><script src="downloads/local.js"></script></body></html>
+
+<footer class="wrap">
+  <span>RoamLoop · 漫游回路 · Open-source real-world infrastructure for AI</span>
+  <span><a href="https://github.com/roamloop">github.com/roamloop</a> · <a href="SHA256SUMS">SHA256SUMS</a></span>
+</footer>
+
+<script>
+(() => {
+  const T = {
+    en: {
+      title: "RoamLoop · Real-World Tools for AI Agents",
+      heroTitle: "Real-world tools for AI agents.",
+      heroSub: "Zero-dependency open-source software connecting agents to storefront catalogs, physical hardware buses, and 3D displays — try directly in your browser or run locally over MCP.",
+      c1Tag: "LIVE STUDIO · v0.2.0",
+      c1Desc: "Give shopping agents exact variant prices, stock, shipping, and tax across UCP, ACP preview, and an 8-tool MCP server. Import up to 5,000 SKUs from CSV or JSON with zero runtime dependencies.",
+      c1Cta: "Open Quote Studio →",
+      c1Href: "storefront/",
+      c1Study: "6-shop study ↗",
+      c2Tag: "CLI · MCP · OPENMHS",
+      c2Desc: "Give Claude Code, Codex, and Cursor direct read/act tools for cameras, USB serial/ESP32, SCPI lab instruments, Modbus TCP, MQTT 3.1.1, and STS3215 servos.",
+      c2Cta: "Try Modbus Decoder →",
+      c2Href: "meter/",
+      c3Tag: "3D CORNER DISPLAY",
+      c3Desc: "Turn any photograph or OBJ mesh into an L-corner 3D display strip, printable A4 fold proof, or offline shareable studio in one zero-dependency Node.js file.",
+      c3Cta: "Open Corner Studio →",
+      c3Href: "creaseray/#en",
+      m1T: "RoamLoop Skills & UCP ↗",
+      m1D: "Portable Agent Skills and Shopify UCP per-variant offer quoting.",
+      m2T: "Order Sync (Reconcile) ↗",
+      m2D: "Cross-system order and fulfillment synchronization for Shopify and 3PL.",
+      m3T: "RoamLoop Lab ↗",
+      m3D: "Stateful physical calibration environments for OpenEnv and verifiers.",
+      m4T: "Protocol Replay Archive →",
+      m4D: "Earlier MCP tool output studies and offline verification pages.",
+    },
+    zh: {
+      title: "漫游回路 RoamLoop · 面向 AI 智能体的现实世界工具",
+      heroTitle: "让 AI 智能体直连真实世界。",
+      heroSub: "零依赖开源工具与浏览器实操台，帮助智能体直接接入电商商品目录、物理硬件总线与裸眼 3D 转角屏——点开即试，或本地一键接入 MCP。",
+      c1Tag: "在线可用 · v0.2.0",
+      c1Desc: "让购物 Agent 跨 UCP、ACP 预览与 8 工具 MCP 精准读取规格价格、库存、运费与税费。支持导入最高 5,000 个 SKU 的 CSV/JSON，零第三方运行时依赖。",
+      c1Cta: "打开报价试算台 →",
+      c1Href: "storefront/#zh",
+      c1Study: "六站实测报告 ↗",
+      c2Tag: "CLI · MCP · OPENMHS",
+      c2Desc: "让 Claude Code、Codex 与 Cursor 直接读写摄像头、USB 串口/ESP32、SCPI 仪器、Modbus TCP、MQTT 3.1.1 与 STS3215 舵机。",
+      c2Cta: "试用 Modbus 解码器 →",
+      c2Href: "meter/#zh",
+      c3Tag: "裸眼 3D 转角巨幕",
+      c3Desc: "单文件零依赖 Node.js，把照片或 OBJ 模型直接转为转角巨幕双屏片源、A4 折纸卡或离线分享影棚。",
+      c3Cta: "打开转角影棚 →",
+      c3Href: "creaseray/#zh",
+      m1T: "RoamLoop Skills 与 UCP ↗",
+      m1D: "跨客户端 Agent Skill 市场与 Shopify UCP 按规格实时报价。",
+      m2T: "跨系统履约同步 (Reconcile) ↗",
+      m2D: "面向 AI 电商代理的 Shopify 与 3PL 仓储订单状态同步。",
+      m3T: "RoamLoop Lab ↗",
+      m3D: "适配 OpenEnv 与 verifiers 的物理标定强化学习环境。",
+      m4T: "历史协议回放归档 →",
+      m4D: "早期 MCP 工具输出研究与离线核对页面归档。",
+    },
+  };
+  const $ = (id) => document.getElementById(id);
+  let lang = location.hash === "#zh" ? "zh" : "en";
+  function render() {
+    const d = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = d.title;
+    $("hero-title").textContent = d.heroTitle;
+    $("hero-sub").textContent = d.heroSub;
+    $("c1-tag").textContent = d.c1Tag;
+    $("c1-desc").textContent = d.c1Desc;
+    $("c1-cta").textContent = d.c1Cta;
+    $("c1-cta").href = d.c1Href;
+    $("c1-study").textContent = d.c1Study;
+    $("c2-tag").textContent = d.c2Tag;
+    $("c2-desc").textContent = d.c2Desc;
+    $("c2-cta").textContent = d.c2Cta;
+    $("c2-cta").href = d.c2Href;
+    $("c3-tag").textContent = d.c3Tag;
+    $("c3-desc").textContent = d.c3Desc;
+    $("c3-cta").textContent = d.c3Cta;
+    $("c3-cta").href = d.c3Href;
+    $("m1-t").textContent = d.m1T;
+    $("m1-d").textContent = d.m1D;
+    $("m2-t").textContent = d.m2T;
+    $("m2-d").textContent = d.m2D;
+    $("m3-t").textContent = d.m3T;
+    $("m3-d").textContent = d.m3D;
+    $("m4-t").textContent = d.m4T;
+    $("m4-d").textContent = d.m4D;
+    $("btn-en").classList.toggle("active", lang === "en");
+    $("btn-zh").classList.toggle("active", lang === "zh");
+  }
+  $("btn-en").onclick = () => { lang = "en"; try { history.replaceState(null, "", "#en"); } catch {} render(); };
+  $("btn-zh").onclick = () => { lang = "zh"; try { history.replaceState(null, "", "#zh"); } catch {} render(); };
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#zh") { lang = "zh"; render(); }
+    else if (location.hash === "#en") { lang = "en"; render(); }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,10 +1,16 @@
 # RoamLoop · 漫游回路
 
-> Local, open-source tools for making pictures and checking agent output. Start from a source checkout unless the item specifies a standalone download. No paid models are needed for these exercises.
+> Zero-dependency open-source software and offline browser studios connecting AI agents to storefront catalogs, physical hardware buses, and 3D corner displays.
 
-## Start here
+## Flagship tools
 
-- [CreaseRay](https://roamloop.github.io/creaseray/) · [Source](https://github.com/roamloop/creaseray) · [Skill](https://github.com/roamloop/creaseray/blob/main/SKILL.md). Drop a photo or OBJ into the local editor to make a pop-out print or relief panorama. Save a short film or choose Strip for native panel resolution. Try `node creaseray.mjs --wall --open` for the screen preset. In the checkout use Node 22+ and `node creaseray.mjs --try` to write a paper PDF, PNG strip, rig and offline HTML proof. MCP stdio: `node creaseray.mjs --mcp --rig rig.json --assets art --out proofs`. The tool `creaseray_render` takes just an asset basename when pinned. Omit --rig to supply a named rig or try the built-in ray.
+- [Agent Storefront](https://roamloop.github.io/storefront/) · [Source](https://github.com/roamloop/agent-storefront) · [Six-shop study](https://github.com/roamloop/agent-storefront/blob/main/BENCHMARK_2026_12.md). Price any storefront catalog across UCP, ACP preview, and an 8-tool stdio/HTTP MCP server with zero third-party runtime dependencies. Import up to 5,000 SKUs from CSV or JSON in the offline browser studio or CLI (`agent-storefront demo`, `agent-storefront mcp`).
+
+- [Hardware-Anything](https://github.com/roamloop/hardware-anything) · [Meter Decoder](https://roamloop.github.io/meter/) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.roamloop%2Fhardware-anything/versions/0.4.0). Direct read/act CLI, stdio MCP server, and OpenMHS bridge for cameras, USB serial/ESP32, SCPI lab instruments, Modbus TCP registers, MQTT 3.1.1 sensors, and STS3215 servos. Pure Python 3.11+.
+
+- [CreaseRay](https://roamloop.github.io/creaseray/) · [Source](https://github.com/roamloop/creaseray) · [Skill](https://github.com/roamloop/creaseray/blob/main/SKILL.md). Drop a photo or OBJ into the local editor to make a pop-out print or relief panorama. Save a short film or choose Strip for native panel resolution. Try `node creaseray.mjs --wall --open` for the screen preset. In the checkout use Node 22+ and `node creaseray.mjs --try` to write a paper PDF, PNG strip, rig and offline HTML proof. MCP stdio: `node creaseray.mjs --mcp --rig rig.json --assets art --out proofs`.
+
+## Additional repositories & archives
 
 - [Meter reader](https://roamloop.github.io/meter/). Save [meter.cjs](https://roamloop.github.io/meter/meter.js) as meter.cjs. Run `node meter.cjs --demo` or `node meter.cjs 229.80 V < reads.txt`. Input is a Modbus read request and response in hex on separate lines. A single compatible layout yields a read-only TCP template. No device is contacted.
 - [Replay](https://roamloop.github.io/replay/). Compare saved Excel MCP, LeRobot, Memory MCP and DevTools outputs. The first three link to upstream reports.
