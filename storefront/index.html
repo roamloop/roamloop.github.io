@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Agent Storefront · RoamLoop</title>
+<style>
+:root{--ink:#142f29;--muted:#51665f;--rust:#ac351d;--line:#d1d6ca;--accent:#07594a;--paper:#f7f7f1;--white:#fffefa;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.44 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-rendering:optimizeLegibility}
+button,input,select{font:inherit;color:inherit;min-width:0;max-width:100%}
+button,select,summary,label[for]{cursor:pointer}
+button{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:9px 15px;background:none;border:0;line-height:1.32;font-weight:600;min-height:43px}
+button:hover:not(:disabled){color:var(--accent);background:#e3ebe1}
+button:disabled{cursor:not-allowed;opacity:.65}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #cc5025;outline-offset:3px}
+select{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:9px;min-height:44px;width:100%}
+input[type=checkbox]{height:19px;width:19px;accent-color:var(--accent);margin:0 6px 0 0}
+h1,h2,p,h3{margin:0}
+h1,h2{line-height:1.1;letter-spacing:-.035em;font-weight:650}
+h1{font-family:Georgia,'Songti SC',serif;font-weight:500;font-size:clamp(38px,4vw,54px);letter-spacing:-.047em}
+:lang(zh) h1{font-family:inherit;font-weight:650;font-size:clamp(32px,3.4vw,46px);letter-spacing:-.04em}
+h2{font-size:26px}h3{font-size:18px}
+a{color:var(--accent);text-underline-offset:4px} svg{flex:none;display:block}
+[hidden]{display:none!important}
+main,header>div{width:min(1180px,92%);margin:0 auto}
+main{padding:0 0 32px}
+header{border-bottom:1px solid var(--line)}
+header>div,.row,nav,.controls,.brand,.langs,.bar,.choice,.quantity,.pulses,.openfile,.line,.btns{display:flex;align-items:center}
+.row,.line{justify-content:space-between;gap:12px}
+header>div{justify-content:space-between;gap:20px;min-height:78px}
+.brand{gap:11px;font-size:22px;font-weight:740;letter-spacing:-.045em}
+.brand svg{width:38px;height:38px}
+nav{gap:20px;align-self:stretch}
+nav button{font-size:16px;font-weight:520;padding:0 5px;position:relative;letter-spacing:-.02em;color:var(--muted);border-radius:0}
+nav button.act{color:var(--ink);font-weight:680}
+nav button.act:after{content:"";height:3px;background:var(--accent);position:absolute;inset:auto 0 -1px}
+.langs{gap:3px}
+.langs button{font-size:15px;padding:6px 10px;border-radius:5px;color:var(--muted)}
+.langs button.act{background:#e2e7dd;color:var(--ink)}
+.head{padding:31px 0 24px;align-items:end;gap:20px}
+.head p,.desc{color:var(--muted);margin-top:11px}
+.outline{border:1px solid #96a79a;border-radius:7px;font-size:16px;background:var(--white);min-height:46px}
+.primary{background:var(--accent);color:white;border-radius:7px;min-height:52px}
+.primary:hover:not(:disabled){background:#0a453b;color:white}
+.openfile{gap:12px;flex-wrap:wrap}
+.notice{color:var(--rust);margin-bottom:14px;padding:12px 16px;border:1px solid #e5bbad;background:#fff6f0;border-radius:7px}
+.shop{display:grid;grid-template-columns:1.47fr 1fr;gap:28px;align-items:start}
+.shop>*{min-width:0}
+.poster{margin:0;position:relative;border-radius:12px;background:#e6ece2;border:1px solid #dbe0d4;padding:18px 21px 10px;display:flex;flex-direction:column}
+.kicker,.code,.small,.desc2,dt,dd,.flag{font-size:14px;line-height:1.5}
+.kicker,.code,.mono,.amount,.signal{font-family:var(--mono);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.kicker{letter-spacing:.045em;text-transform:uppercase;font-weight:600}
+.kicker,.small,.desc2,dd{color:var(--muted)}
+.kicker b{font-size:16px;font-weight:500;letter-spacing:0}
+#artist{margin:-12px 0;height:274px;display:grid;place-items:center}
+#artist svg{height:100%;width:100%;max-height:274px}
+.figtitle{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;margin-bottom:5px}
+.figtitle .code{font-size:14px;color:var(--muted)}
+.bar{gap:6px;justify-content:center} .bar button{font-size:15px}
+.figtitle .bar button{font-size:14px;min-height:40px;padding:6px 10px;border-radius:6px}
+.bar button[aria-pressed=true]{background:var(--ink);color:white}
+.bar button:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--ink)}
+.choices{margin-top:17px;display:grid;gap:11px}
+.choice{gap:10px} .choice select{flex:1 1 0}
+.labels{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px}
+.labels label{display:block;font-size:14px;font-weight:580;color:var(--muted);padding-bottom:6px}
+.quantity{background:var(--white);border:1px solid var(--line);border-radius:6px;height:46px}
+.quantity button{font-size:20px;width:42px;padding:0;line-height:1}
+.quantity output{font:17px var(--mono);width:29px;text-align:center}
+.stock{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:600}
+.stock:before{content:"";background:#157a57;border-radius:50%;height:9px;width:9px}
+.stock.bad{color:var(--rust)}
+.stock.bad:before{background:var(--rust)}
+.invoice{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:24px 26px 21px;box-shadow:0 4px 0 #dae0d259}
+.invoice .title{padding-bottom:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.invoice h2{font-family:Georgia,'Songti SC',serif;font-weight:500;font-size:29px}
+:lang(zh) .invoice h2{font-family:inherit;font-size:23px;font-weight:650}
+.flag{padding:4px 9px;border-radius:5px;color:#7b370f;background:#fbe5cb;font-weight:650}
+.order{margin:17px 0}
+.order strong{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.32}
+.order .code{margin-top:5px;color:var(--muted)}
+.line{font-size:16px;line-height:1.4;margin-top:12px}
+.line .amount,.total .amount{white-space:nowrap;font-size:17px;text-align:right}
+.line label{display:flex;align-items:center}
+#delivery{width:11.25em;max-width:72%;border-color:var(--line);background:#fbfcf7;padding:6px 9px;font-size:16px}
+.sep{height:1px;border-top:1px dashed #a8b7ac;margin:19px 0 16px}
+.total{flex-wrap:wrap;font-weight:600;row-gap:2px;line-height:1.28}
+.total .amount{font-size:clamp(24px,2.3vw,32px);font-weight:550;letter-spacing:-.07em}
+#pay{width:100%;justify-content:space-between;padding:12px 18px;margin-top:17px}
+.invoice .small{margin-top:11px;text-align:center}
+#revise{margin:12px 0 0;width:100%;font-size:16px}
+#quote-source{margin:12px 0 0;color:var(--accent);font-size:15px}
+#editor .inputGroup{margin-top:13px;display:grid;grid-template-columns:1fr minmax(98px,36%);gap:12px}
+#editor label{display:block;font-size:15px;margin:0 0 4px}
+#editor select,#editor input{background:#fff;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:8px;min-height:44px;width:100%}
+#editor .item-hint{font-size:16px;line-height:1.35}
+#editor .est{font-size:14px;color:var(--muted);line-height:1.45}
+#editor .stockrow{margin-top:12px}
+#longproduct,#longvariant{font-size:15px;color:var(--muted)}
+#longvariant{margin-top:6px}
+.line{flex-wrap:wrap}
+#blocked{margin-top:12px;color:var(--rust);font-size:16px}
+.fieldnote{margin:27px 0 0;padding:18px 0; border-block:1px solid var(--line);display:flex;align-items:center;gap:18px;justify-content:space-between}
+.fieldnote button{font-size:15px;padding-inline:0;flex-shrink:0}
+.fieldnote strong{font-weight:650;font-size:17px}
+.fieldnote .code{font-weight:620;padding:4px 10px;border:1px solid #a4b3a6;border-radius:30px}
+.fieldnote>div{display:flex;gap:16px;align-items:center}
+footer{margin-top:14px;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer button{font-size:14px;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+section{min-width:0}button,div,span,p,h1,h2,strong,dt,dd,output,pre,a{overflow-wrap:anywhere}
+legend{padding:0}
+dialog{width:min(94%,540px);max-width:none;border:1px solid var(--line);border-radius:11px;padding:24px;background:var(--white);color:var(--ink)}
+dialog::backdrop{background:#0c302960}
+dialog p{margin-top:12px}
+dialog h2{font-size:26px}dialog form{margin:0}dialog form button{font-size:28px;padding:4px 8px}
+dialog .primary{margin-top:16px;width:100%}
+.btns{gap:9px;flex-wrap:wrap}
+.btns>*{font-size:15px}
+.widebtn{display:none}
+#proofs{display:grid;grid-template-columns:1.65fr 1fr;gap:23px}
+#proofs>*{min-width:0}
+.matrix{display:grid;gap:1px;border:1px solid var(--line);background:var(--line);border-radius:8px}
+.readout{display:grid;grid-template-columns:1.8fr repeat(4,1fr);padding:18px 14px;gap:5px;border-radius:0;background:var(--white);font-size:15px;min-height:64px;text-align:left}
+.readout>span:not(:first-child){font-family:var(--mono);text-align:center}
+.readout:first-child{border-radius:8px 8px 0 0}
+.readout:last-child{border-radius:0 0 8px 8px}
+.readout.picked{background:#e5eee4;box-shadow:inset 4px 0 var(--accent)}
+.readout.legend{min-height:0;background:var(--paper);font-size:14px;padding-block:13px}
+.plus{color:var(--accent);font-weight:650}
+.gray{color:var(--muted);font-weight:500}
+#detail{padding:22px;background:#eceee4;border-radius:8px}
+.detailrow{padding:11px 0;border-bottom:1px solid var(--line)}
+.detailrow span{font-size:15px}
+.fieldcopy{padding-top:23px}
+#docList{display:flex;gap:9px;flex-wrap:wrap;padding:0 0 10px}
+#docList button{border:1px solid var(--line);border-radius:7px;background:var(--white);font-size:16px}
+#docList .act{background:var(--ink);color:white}
+pre{padding:22px;border-radius:9px;background:#163631;color:#f1f7e6;white-space:pre-wrap;font:15px/1.52 var(--mono);tab-size:2}
+.beforecode{margin-top:20px;flex-wrap:wrap}
+#payload{display:none}
+@media(max-width:1050px){.shop{gap:19px;grid-template-columns:1.2fr 1fr}nav{gap:10px}.invoice{padding:20px}.fieldnote .code{display:none}}
+@media(max-width:870px){header>div{flex-wrap:wrap;gap:0;min-height:0}.brand{height:63px;font-size:21px}nav{order:3;flex-basis:100%;gap:18px}nav button{min-height:46px}.shop,#proofs{grid-template-columns:1fr}.shop{max-width:660px;margin:auto}.head{padding:24px 0 20px}.invoice{margin-top:0}.head p{font-size:16px}.fieldnote{align-items:flex-start;gap:7px;flex-direction:column}.head{align-items:start}h1{font-size:37px}#artist{height:240px}#artist svg{max-height:240px}}
+@media(max-width:640px){body{font-size:16px}main,header>div{width:calc(100% - 32px)}.brand{font-size:18px;height:56px;gap:7px}.brand svg{width:31px;height:31px}.langs{gap:0}.langs button{min-height:42px;padding:6px 9px;font-size:14px}nav{justify-content:space-between;gap:4px}nav button{padding:0 4px;font-size:15px;min-height:42px}.head{padding:19px 0 16px;gap:8px;align-items:center;flex-wrap:wrap}h1,:lang(zh) h1{font-size:31px}.head p{margin-top:8px;font-size:15px}.head .outline{font-size:14px;min-height:39px;padding:6px 10px}.head .outline svg{display:none}.openfile{gap:6px}#orderhead p{display:none}#orderhead{display:grid;grid-template-columns:minmax(0,1fr) auto}.poster{padding:12px 12px 9px}.poster .kicker{letter-spacing:0;text-transform:none;font-size:14px}.poster .row{flex-wrap:wrap;gap:3px}.bar{gap:1px}#artist{height:190px;margin:0}#artist svg{max-height:190px}.figtitle .bar button{padding:7px 8px}.figtitle{gap:5px;margin:0}.figtitle>.code{display:none}.stock{font-size:14px}.choices{margin-top:12px;gap:8px}.labels{gap:8px}.choice select,.labels select{font-size:15px}#variant option{font-size:15px}.quantity button{width:34px}.quantity output{width:23px;font-size:16px}.labels label{padding-bottom:4px}.labels select{height:46px}.shop{gap:14px}.invoice{padding:17px} .invoice h2{font-size:25px}.invoice .title{padding-bottom:11px}.order{margin:13px 0}.line{font-size:16px;margin-top:9px}.line .amount{font-size:16px}.total .amount{font-size:25px}#detail{padding:16px}.readout{grid-template-columns:1.7fr repeat(4,1fr);padding:14px 7px;gap:1px;font-size:14px}.readout.legend{font-size:14px}.readout>span:first-child{font-weight:550;letter-spacing:-.03em}.readout>span:not(:first-child){letter-spacing:-.08em}.fieldnote>div{display:block}.fieldnote{margin-top:18px}.fieldnote strong{font-size:16px}.fieldnote .small{margin-top:4px}.widebtn{display:flex;justify-content:space-between;width:100%;font-size:16px;padding:9px 13px;min-height:45px;margin-top:3px}dialog{padding:15px}pre{font-size:14px;padding:14px}#docList{gap:5px}#docList button{font-size:14px;padding-inline:9px}.btns button{font-size:14px}#orderhead h1{font-size:27px}.desc{margin-top:10px}#sample{font-size:14px}}
+@media(max-width:365px){main,header>div{width:calc(100% - 24px)}.brand{font-size:17px}.langs button{padding-inline:7px}nav button{font-size:14px;padding:0 2px}.head .outline{padding-inline:8px}#orderhead h1{font-size:23px}.figtitle .bar button{min-height:39px}#artist{height:132px}#artist svg{max-height:132px}.head{padding:13px 0}.poster{padding:10px}.bar{gap:2px}.figtitle .bar button{min-height:36px;font-size:14px;padding-inline:6px}.quantity button{width:32px}.quantity{height:44px}.labels select{height:44px}.row{gap:7px}.line{font-size:15px}.line .amount{font-size:15px}.readout{padding-inline:6px}.choices{gap:7px}.stock{font-size:14px}#delivery{font-size:15px}.quantity output{width:20px}.invoice{padding:14px}.kicker{font-size:14px}#sample{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#0b5a4a"/><path fill="none" stroke="#fcfaf1" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" d="M10 30V14l11-5 11 5v14l-11 5-7-3V18l11-5m-11 5 7 3 11-6m-11 6v12"/><path d="M27 25v-4" stroke="#fbb078" stroke-width="3" stroke-linecap="round"/></svg>Agent Storefront</div>
+<nav aria-label="Studio"><button class="act" data-tab="order" id="tn1"></button><button data-tab="field" id="tn2"></button><button data-tab="files" id="tn3"></button></nav>
+<div class="langs"><button lang="en" id="lang-en">EN</button><button lang="zh" id="lang-zh">中文</button></div>
+</div></header>
+<main>
+<section id="order">
+<div class="row head" id="orderhead"><div><h1 id="heading"></h1><p id="sub"></p></div>
+<div class="openfile"><button class="outline" id="open"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11v5h14v-5M10 13V2M5 7l5-5 5 5"/></svg><span id="openlabel"></span></button></div>
+</div>
+<p id="notice" role="alert" class="notice" hidden></p>
+<div class="shop">
+<div>
+<figure class="poster">
+<div class="row"><span id="sample" class="kicker"></span><span class="stock" id="stock"></span></div>
+<div id="artist" aria-hidden="true"></div>
+<figcaption class="figtitle"><div id="categories" class="bar"></div><span class="code" id="sku"></span></figcaption>
+</figure>
+<div class="choices">
+<div class="choice"><select id="product"></select></div>
+<div id="longproduct" hidden></div>
+<div class="labels">
+<div><label for="variant" id="vlabel"></label><select id="variant"></select><div id="longvariant" hidden></div></div>
+<div><label id="qlabel" for="qty"></label>
+<div class="quantity"><button id="minus" aria-label="−">−</button><output id="qty">1</output><button id="plus" aria-label="+">+</button></div></div>
+</div>
+<button class="primary widebtn" id="jump"><span id="jumptext"></span><span id="jumpamt"></span></button>
+</div>
+</div>
+<aside class="invoice" id="invoice" tabindex="-1">
+<div class="row title"><h2 id="receipt"></h2><span class="flag" id="mode"></span></div>
+<div class="order"><strong id="item"></strong><div class="code" id="info"></div></div>
+<div class="line"><span id="subtot"></span><span id="base" class="amount"></span></div>
+<div class="line"><label for="delivery" id="dlabel"></label><select id="delivery"><option value="standard"></option><option value="express"></option></select></div>
+<div class="line"><label><input type="checkbox" id="code"><span id="coupon"></span></label><span class="amount" id="discount"></span></div>
+<div class="line"><span id="taxlabel"></span><span class="amount" id="tax"></span></div>
+<div class="sep"></div>
+<div class="row total"><span id="totalLabel"></span><output class="amount" id="total" aria-live="polite"></output></div>
+<div id="blocked" role="status" hidden></div>
+<p id="quote-source" hidden></p>
+<button class="outline" id="revise" hidden></button>
+<button class="primary" id="pay"><span id="paytext"></span><span aria-hidden="true">→</span></button>
+<p class="small" id="terms"></p>
+</aside>
+</div>
+<div class="fieldnote"><div><span id="fieldtag" class="code"></span><div><strong id="finding"></strong><p class="small" id="fielddesc"></p></div></div><button id="jumpfield"></button></div>
+</section>
+<section id="field" hidden>
+<div class="head"><h1 id="fieldtitle"></h1><p id="fieldsub"></p></div>
+<div id="proofs"><div><div class="matrix" id="matrix"></div><p class="small fieldcopy" id="score"></p></div><aside id="detail"></aside></div>
+<div class="fieldnote"><div><div><strong id="fieldmore"></strong><p class="small" id="ownscan"></p></div></div><button id="savefield"></button></div>
+</section>
+<section id="files" hidden>
+<div class="row head"><div><h1 id="filetitle"></h1><p id="filesub"></p></div><button class="primary" id="build"></button></div>
+<div id="docList"></div>
+<div class="row beforecode"><h3 id="filetitle2"></h3><div class="btns"><button class="outline" id="copy"></button><button class="outline" id="saveone"></button></div></div>
+<p class="desc2" role="status" id="feedback"></p>
+<pre id="pretty"></pre>
+</section>
+<footer><span id="foot"></span><button id="reset"></button></footer>
+</main>
+<dialog id="done">
+<form method="dialog" class="row"><h2 id="donetitle"></h2><button aria-label="Close">×</button></form>
+<div id="result"></div>
+<button class="primary" id="save"></button>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+<form method="dialog" class="row"><h2 id="editTitle"></h2><button aria-label="Close">×</button></form>
+<p class="item-hint" id="editVariant"></p>
+<div class="inputGroup">
+<div><label id="editUnit" for="unitPrice"></label><input type="text" inputmode="decimal" id="unitPrice" maxlength="12" autocomplete="off"></div>
+<div><label id="editISO" for="iso"></label><select id="iso"></select></div>
+</div>
+<div class="stockrow"><label id="editState" for="supply"></label><select id="supply"></select></div>
+<p id="editHelp" class="est"></p>
+<button class="primary" id="applySKU" disabled></button>
+</dialog>
+<dialog id="importer">
+<form method="dialog" class="row"><h2 id="impTitle"></h2><button aria-label="Close">×</button></form>
+<p id="impnote"></p><p class="small" id="impprivacy"></p>
+<button class="primary" id="choose"></button><input type="file" accept=".json,.csv" id="load" hidden>
+<div class="row"><button id="template"></button><button id="demo"></button></div>
+<p role="alert" id="loaderror" class="notice" hidden></p>
+</dialog>
+<script type="application/json" id="payload">{"catalog":{"store_name":"Kestrel Robotics Supply","base_url":"https://kestrel-supply.example.com","currency":"USD","source_type":"sample_catalog","products":[{"product_id":"prod-so101-kit","handle":"so101-6dof-arm-kit","title":"SO-101 6-DOF Follower Arm Kit (STS3215)","vendor":"Kestrel Robotics","category":"Actuators \u0026 Arms","description":"Pre-flashed 6-servo Feetech STS3215 desktop manipulator with USB-TTL controller and calibrated zero stops.","url":"https://kestrel-supply.example.com/products/so101-6dof-arm-kit","image":"","variants":[{"variant_id":"so101-12v-us","sku":"KRS-SO101-12V","title":"12V Bus · US PSU","price_cents":24900,"currency":"USD","in_stock":true,"requires_shipping":true,"grams":1150},{"variant_id":"so101-12v-eu","sku":"KRS-SO101-12V-EU","title":"12V Bus · EU/UK PSU","price_cents":25400,"currency":"USD","in_stock":true,"requires_shipping":true,"grams":1180},{"variant_id":"so101-dual","sku":"KRS-SO101-DUAL","title":"Leader + Follower Pair","price_cents":46900,"currency":"USD","in_stock":true,"requires_shipping":true,"grams":2200}]},{"product_id":"prod-sts3215-6pk","handle":"feetech-sts3215-servo-6pack","title":"Feetech STS3215 12V 30kg·cm Serial Bus Servo (6-Pack)","vendor":"Kestrel Robotics","category":"Servos","description":"Matched 6-piece batch with 12-bit magnetic encoder feedback and pre-assigned bus IDs 1–6.","url":"https://kestrel-supply.example.com/products/feetech-sts3215-servo-6pack","image":"","variants":[{"variant_id":"sts3215-12v-6pk","sku":"KRS-STS-12V-6","title":"12V 30kg·cm · IDs 1-6","price_cents":11900,"currency":"USD","in_stock":true,"requires_shipping":true,"grams":420},{"variant_id":"sts3215-7v-6pk","sku":"KRS-STS-7V-6","title":"7.4V 19kg·cm · IDs 1-6","price_cents":9900,"currency":"USD","in_stock":false,"requires_shipping":true,"grams":410}]},{"product_id":"prod-depth-cam","handle":"global-shutter-wrist-cam","title":"120fps Global-Shutter USB-C Wrist Camera","vendor":"Kestrel Robotics","category":"Vision","description":"Low-latency UVC wrist camera with hardware frame timestamps and 110° low-distortion M12 lens.","url":"https://kestrel-supply.example.com/products/global-shutter-wrist-cam","image":"","variants":[{"variant_id":"cam-110-usb","sku":"KRS-CAM-110","title":"110° Lens · 1m Braided USB-C","price_cents":8900,"currency":"USD","in_stock":true,"requires_shipping":true,"grams":95}]}]},"field":[{"store_name":"www.allbirds.com","base_url":"https://www.allbirds.com","scanned_at_utc":"2026-12-29T05:34:00+00:00","user_agent":"RoamLoopStorefront/0.2 (+https://roamloop.github.io/)","robots":{"path":"/robots.txt","http_status":200,"ms":1223,"media":"text/plain","outcome":"matched","size":2301,"sha256":"8cad5d1b947e20d43ae684342acda0b56d5cbfabd9c45f10687caae8213c590b"},"documents":{"ucp":{"path":"/.well-known/ucp","http_status":200,"ms":1890,"media":"application/json","outcome":"matched","size":6485,"sha256":"5ea803e025185c55778a20e1f018d8221ff20cef581aab8be9bcc85c7f3604ac"},"acp":{"path":"/.well-known/acp.json","http_status":404,"ms":1384,"media":"application/json","outcome":"not_found"},"mcp_index":{"path":"/.well-known/mcp.json","http_status":404,"ms":1470,"media":"application/json","outcome":"not_found"},"llms":{"path":"/llms.txt","http_status":200,"ms":2880,"media":"text/markdown","outcome":"matched","size":5793,"sha256":"395540becefdea073dd165a413b1ad2845fff0157c8abe6260ba8ebd3747e8fd"},"products":{"path":"/products.json?limit=5","http_status":200,"ms":3873,"media":"application/json","outcome":"matched","size":34946,"sha256":"79d3197eb5cc9f8150d30be859297a7037bbd51e12cf62b7a6092fa1906eab3d"}},"source_type":"shopify_products_json","ucp_transports":["mcp"],"ucp_version":"2026-08-25","live_probe":true,"products_found":5,"variants_found":59,"stock_and_price":59,"priced_available_with_currency":0,"currency":null,"evidence":{"ucp":true,"acp_draft":false,"mcp":true,"catalog":true,"llms":true,"inventory":true},"weights":{"ucp":30,"acp_draft":25,"mcp":20,"catalog":15,"llms":5,"inventory":5},"confirmed_points":75,"elapsed_ms":18010},{"store_name":"www.gymshark.com","base_url":"https://www.gymshark.com","scanned_at_utc":"2026-12-29T05:34:00+00:00","user_agent":"RoamLoopStorefront/0.2 (+https://roamloop.github.io/)","robots":{"path":"/robots.txt","http_status":200,"ms":1991,"media":"text/plain","outcome":"matched","size":3123,"sha256":"8b1027003bcdd5e1bb392d057f6cb818939c109df42b6270ca03a9384c29fe82"},"documents":{"ucp":{"path":"/.well-known/ucp","http_status":404,"ms":2326,"media":"text/html","outcome":"not_found"},"acp":{"path":"/.well-known/acp.json","http_status":404,"ms":2241,"media":"text/html","outcome":"not_found"},"mcp_index":{"path":"/.well-known/mcp.json","http_status":404,"ms":1636,"media":"text/html","outcome":"not_found"},"llms":{"path":"/llms.txt","http_status":404,"ms":3009,"media":"text/html","outcome":"not_found"},"products":{"path":"/products.json?limit=5","http_status":403,"ms":1624,"media":"text/html","outcome":"blocked"},"home":{"path":"/","http_status":null,"ms":0,"media":"","outcome":"stopped"}},"source_type":"none","ucp_transports":[],"live_probe":true,"products_found":0,"variants_found":0,"stock_and_price":0,"priced_available_with_currency":0,"currency":null,"evidence":{"ucp":false,"acp_draft":false,"mcp":false,"catalog":false,"llms":false,"inventory":false},"weights":{"ucp":30,"acp_draft":25,"mcp":20,"catalog":15,"llms":5,"inventory":5},"confirmed_points":0,"elapsed_ms":18435},{"store_name":"www.brooklinen.com","base_url":"https://www.brooklinen.com","scanned_at_utc":"2026-12-29T05:34:00+00:00","user_agent":"RoamLoopStorefront/0.2 (+https://roamloop.github.io/)","robots":{"path":"/robots.txt","http_status":200,"ms":3815,"media":"text/plain","outcome":"matched","size":3716,"sha256":"2ffd5dcf7176e103664ad3b66f85704267d269d2a532dedd431f515259f919ea"},"documents":{"ucp":{"path":"/.well-known/ucp","http_status":200,"ms":1809,"media":"application/json","outcome":"matched","size":6480,"sha256":"1ff009197f1602ef77e1ad4a6b294425cbe0dc9bac514958bcac8502a80d560d"},"acp":{"path":"/.well-known/acp.json","http_status":404,"ms":1281,"media":"application/json","outcome":"not_found"},"mcp_index":{"path":"/.well-known/mcp.json","http_status":404,"ms":1660,"media":"application/json","outcome":"not_found"},"llms":{"path":"/llms.txt","http_status":200,"ms":1576,"media":"text/markdown","outcome":"matched","size":5736,"sha256":"c2dace605d5f98b0bbdb7eded74407c4c3145acb86c38ceb50e4193e1ebc29c5"},"products":{"path":"/products.json?limit=5","http_status":200,"ms":1321,"media":"application/json","outcome":"matched","size":32672,"sha256":"34ceee44ae71034f44b92896c8a181b39acc8d433933501bda9286824b52d011"}},"source_type":"shopify_products_json","ucp_transports":["mcp"],"ucp_version":"2026-08-25","live_probe":true,"products_found":5,"variants_found":11,"stock_and_price":11,"priced_available_with_currency":0,"currency":null,"evidence":{"ucp":true,"acp_draft":false,"mcp":true,"catalog":true,"llms":true,"inventory":true},"weights":{"ucp":30,"acp_draft":25,"mcp":20,"catalog":15,"llms":5,"inventory":5},"confirmed_points":75,"elapsed_ms":16670},{"store_name":"www.glossier.com","base_url":"https://www.glossier.com","scanned_at_utc":"2026-12-29T05:34:17+00:00","user_agent":"RoamLoopStorefront/0.2 (+https://roamloop.github.io/)","robots":{"path":"/robots.txt","http_status":200,"ms":2391,"media":"text/plain","outcome":"matched","size":3714,"sha256":"6cdd0ab87e344bfab2318e14061ef97f5b8833f7927c504307012abb079afc27"},"documents":{"ucp":{"path":"/.well-known/ucp","http_status":200,"ms":1049,"media":"application/json","outcome":"matched","size":6494,"sha256":"d8152e4d3aee8b048068fe2110d677537d536e624d6cc90854e49f481b2e6224"},"acp":{"path":"/.well-known/acp.json","http_status":404,"ms":1471,"media":"application/json","outcome":"not_found"},"mcp_index":{"path":"/.well-known/mcp.json","http_status":404,"ms":1296,"media":"application/json","outcome":"not_found"},"llms":{"path":"/llms.txt","http_status":200,"ms":1189,"media":"text/markdown","outcome":"matched","size":5720,"sha256":"81f2d7ec2e00f5068b848ebfbf9eff9ba1d3485d8663f608754fa78fb4999c63"},"products":{"path":"/products.json?limit=5","http_status":200,"ms":1496,"media":"application/json","outcome":"matched","size":14113,"sha256":"f8f40a2927080b9a60a5332d114f0acf6d40b9542a32155e0b914ce4a4d7b2f2"}},"source_type":"shopify_products_json","ucp_transports":["mcp"],"ucp_version":"2026-08-25","live_probe":true,"products_found":5,"variants_found":6,"stock_and_price":6,"priced_available_with_currency":0,"currency":null,"evidence":{"ucp":true,"acp_draft":false,"mcp":true,"catalog":true,"llms":true,"inventory":true},"weights":{"ucp":30,"acp_draft":25,"mcp":20,"catalog":15,"llms":5,"inventory":5},"confirmed_points":75,"elapsed_ms":14024},{"store_name":"ruggable.com","base_url":"https://ruggable.com","scanned_at_utc":"2026-12-29T05:34:18+00:00","user_agent":"RoamLoopStorefront/0.2 (+https://roamloop.github.io/)","robots":{"path":"/robots.txt","http_status":200,"ms":2038,"media":"text/plain","outcome":"matched","size":3206,"sha256":"744cb999842e52126ffb00ae19afa04893eb81671e8a304ca75e5589756d3de1"},"documents":{"ucp":{"path":"/.well-known/ucp","http_status":404,"ms":1433,"media":"text/html","outcome":"not_found"},"acp":{"path":"/.well-known/acp.json","http_status":404,"ms":2041,"media":"text/html","outcome":"not_found"},"mcp_index":{"path":"/.well-known/mcp.json","http_status":404,"ms":1897,"media":"text/html","outcome":"not_found"},"llms":{"path":"/llms.txt","http_status":404,"ms":1438,"media":"text/html","outcome":"not_found"},"products":{"path":"/products.json?limit=5","http_status":404,"ms":2280,"media":"text/html","outcome":"not_found"},"home":{"path":"/","http_status":200,"ms":835,"media":"text/markdown","outcome":"other_content","size":3105,"sha256":"e47d18fa44be6e0c2c539fb40bfae381d1745f754381effd643e2bfdc98aa06f"}},"source_type":"none","ucp_transports":[],"live_probe":true,"products_found":0,"variants_found":0,"stock_and_price":0,"priced_available_with_currency":0,"currency":null,"evidence":{"ucp":false,"acp_draft":false,"mcp":false,"catalog":false,"llms":false,"inventory":false},"weights":{"ucp":30,"acp_draft":25,"mcp":20,"catalog":15,"llms":5,"inventory":5},"confirmed_points":0,"elapsed_ms":18106},{"store_name":"bombas.com","base_url":"https://bombas.com","scanned_at_utc":"2026-12-29T05:34:18+00:00","user_agent":"RoamLoopStorefront/0.2 (+https://roamloop.github.io/)","robots":{"path":"/robots.txt","http_status":429,"ms":1326,"media":"text/html","outcome":"blocked"},"documents":{"ucp":{"path":"/.well-known/ucp","http_status":null,"ms":0,"media":"","outcome":"robots_unconfirmed"},"acp":{"path":"/.well-known/acp.json","http_status":null,"ms":0,"media":"","outcome":"robots_unconfirmed"},"mcp_index":{"path":"/.well-known/mcp.json","http_status":null,"ms":0,"media":"","outcome":"robots_unconfirmed"},"llms":{"path":"/llms.txt","http_status":null,"ms":0,"media":"","outcome":"robots_unconfirmed"},"products":{"path":"/products.json?limit=5","http_status":null,"ms":0,"media":"","outcome":"robots_unconfirmed"},"home":{"path":"/","http_status":null,"ms":0,"media":"","outcome":"robots_unconfirmed"}},"source_type":"none","ucp_transports":[],"live_probe":true,"products_found":0,"variants_found":0,"stock_and_price":0,"priced_available_with_currency":0,"currency":null,"evidence":{"ucp":false,"acp_draft":false,"mcp":false,"catalog":false,"llms":false,"inventory":false},"weights":{"ucp":30,"acp_draft":25,"mcp":20,"catalog":15,"llms":5,"inventory":5},"confirmed_points":0,"elapsed_ms":1505}],"served":false,"currency":["AUD","CAD","CHF","CNY","EUR","GBP","HKD","INR","NOK","NZD","SEK","SGD","USD"],"terms":{"promo":{"AGENT10":1000,"LAUNCH15":1500},"shipping":{"standard":900,"express":2400},"tax":825},"ucp":{"ucp":{"version":"2026-08-25","services":{"dev.ucp.shopping":[{"version":"2026-08-25","transport":"rest","endpoint":"http://127.0.0.1:7430/ucp","spec":"https://ucp.dev/2026-08-25/specification/overview/","schema":"https://ucp.dev/2026-08-25/services/shopping/rest.openapi.json"}]},"capabilities":{"dev.ucp.shopping.catalog.search":[{"version":"2026-08-25","schema":"https://ucp.dev/2026-08-25/schemas/shopping/catalog_search.json"}]},"payment_handlers":{}}},"tools":{"sandbox":true,"tools":[{"name":"store_search_catalog","description":"Find exact variant IDs and minor-unit prices. Only explicit stock passes in_stock_only. No order is created.","inputSchema":{"type":"object","properties":{"query":{"type":"string","maxLength":180},"in_stock_only":{"type":"boolean"},"max_price_cents":{"type":"integer","minimum":0},"currency":{"type":"string","enum":["AUD","CAD","CHF","CNY","EUR","GBP","HKD","INR","NOK","NZD","SEK","SGD","USD"]}},"required":[],"additionalProperties":false},"annotations":{"readOnlyHint":true,"openWorldHint":false}},{"name":"store_get_ucp_manifest","description":"Read the local shop's UCP catalog-search profile without creating a checkout.","inputSchema":{"type":"object","properties":{},"required":[],"additionalProperties":false},"annotations":{"readOnlyHint":true,"openWorldHint":false}},{"name":"store_create_checkout","description":"Quote exact variant IDs, shipping, simulated tax and total in one currency. No real order or charge.","inputSchema":{"type":"object","properties":{"items":{"type":"array","minItems":1,"maxItems":50,"items":{"type":"object","properties":{"variant_id":{"type":"string","minLength":1},"quantity":{"type":"integer","minimum":1,"maximum":99}},"required":["variant_id","quantity"],"additionalProperties":false}},"shipping_tier":{"type":"string","enum":["standard","express"]},"promo_code":{"type":"string","description":"AGENT10 or LAUNCH15. Send an empty string to clear."},"idempotency_key":{"type":"string","minLength":1,"maxLength":80}},"required":["items"],"additionalProperties":false},"annotations":{"readOnlyHint":false,"openWorldHint":false}},{"name":"store_get_checkout","description":"Read one local quote, its revision, currency and total.","inputSchema":{"type":"object","properties":{"session_id":{"type":"string","minLength":1}},"required":["session_id"],"additionalProperties":false},"annotations":{"readOnlyHint":true,"openWorldHint":false}},{"name":"store_update_checkout","description":"Change a local quote. Any edit voids earlier approvals. Send the full item list when replacing items.","inputSchema":{"type":"object","properties":{"session_id":{"type":"string","minLength":1},"items":{"type":"array","minItems":1,"maxItems":50,"items":{"type":"object","properties":{"variant_id":{"type":"string","minLength":1},"quantity":{"type":"integer","minimum":1,"maximum":99}},"required":["variant_id","quantity"],"additionalProperties":false}},"shipping_tier":{"type":"string","enum":["standard","express"]},"promo_code":{"type":"string","description":"AGENT10 or LAUNCH15. Send an empty string to clear."}},"required":["session_id"],"additionalProperties":false},"annotations":{"readOnlyHint":false,"openWorldHint":false}},{"name":"store_issue_test_token","description":"Simulate approval for the current exact total and currency. Sandbox only. Never pass buyer or card details.","inputSchema":{"type":"object","properties":{"session_id":{"type":"string","minLength":1},"amount_cents":{"type":"integer","minimum":0},"currency":{"type":"string","enum":["AUD","CAD","CHF","CNY","EUR","GBP","HKD","INR","NOK","NZD","SEK","SGD","USD"]}},"required":["session_id","amount_cents","currency"],"additionalProperties":false},"annotations":{"readOnlyHint":false,"openWorldHint":false}},{"name":"store_complete_checkout","description":"Produce a local receipt with a one-use test grant. No funds or orders leave this computer.","inputSchema":{"type":"object","properties":{"session_id":{"type":"string","minLength":1},"payment_token":{"type":"string","pattern":"^spt_test_[A-Za-z0-9_-]{32}$","description":"One local test grant. Never pass a real token or card."}},"required":["session_id","payment_token"],"additionalProperties":false},"annotations":{"readOnlyHint":false,"openWorldHint":false}},{"name":"store_cancel_checkout","description":"Close an uncompleted local quote. Cannot cancel a real order.","inputSchema":{"type":"object","properties":{"session_id":{"type":"string","minLength":1}},"required":["session_id"],"additionalProperties":false},"annotations":{"readOnlyHint":false,"openWorldHint":false}}]},"checkout":{"openapi":"3.1.0","info":{"title":"Agent Storefront · ACP-style checkout sandbox","description":"Local training interface. No Stripe integration or live orders.","version":"0.2.0"},"servers":[{"url":"http://127.0.0.1:7430/acp"}],"paths":{"/2026-04-17/checkout_sessions":{"post":{"operationId":"createPreview","description":"ACP 2026-04-17 message subset. Local estimate only, one unit per variant.","responses":{"201":{"description":"CheckoutSession. Payment is unavailable."},"400":{"description":"Unsupported request"}},"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"line_items":{"type":"array","minItems":1,"maxItems":50,"uniqueItems":true,"items":{"type":"object","properties":{"id":{"type":"string","minLength":1}},"required":["id"],"additionalProperties":false}},"currency":{"type":"string","pattern":"^[A-Za-z]{3}$"},"capabilities":{"type":"object","maxProperties":0}},"additionalProperties":false,"required":["line_items","currency","capabilities"]}}}}}},"/2026-04-17/checkout_sessions/{session_id}":{"post":{"operationId":"replacePreview","description":"ACP 2026-04-17 message subset. Local estimate only, one unit per variant.","responses":{"200":{"description":"CheckoutSession. Payment is unavailable."},"400":{"description":"Unsupported request"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"line_items":{"type":"array","minItems":1,"maxItems":50,"uniqueItems":true,"items":{"type":"object","properties":{"id":{"type":"string","minLength":1}},"required":["id"],"additionalProperties":false}}},"additionalProperties":false,"required":["line_items"]}}}}},"get":{"operationId":"getPreview","description":"ACP 2026-04-17 message subset. Local estimate only, one unit per variant.","responses":{"200":{"description":"CheckoutSession. Payment is unavailable."},"400":{"description":"Unsupported request"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}]}},"/2026-04-17/checkout_sessions/{session_id}/cancel":{"post":{"operationId":"cancelPreview","description":"ACP 2026-04-17 message subset. Local estimate only, one unit per variant.","responses":{"200":{"description":"CheckoutSession. Payment is unavailable."},"400":{"description":"Unsupported request"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{},"additionalProperties":false}}}}}},"/checkout_sessions":{"post":{"operationId":"create_checkout","responses":{"201":{"description":"Sandbox result. No charge."},"400":{"description":"Rejected request or closed quote"}},"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"items":{"type":"array","minItems":1,"maxItems":50,"items":{"type":"object","properties":{"variant_id":{"type":"string","minLength":1},"quantity":{"type":"integer","minimum":1,"maximum":99}},"required":["variant_id","quantity"],"additionalProperties":false}},"shipping_tier":{"type":"string","enum":["standard","express"]},"promo_code":{"type":"string","description":"AGENT10 or LAUNCH15. Send an empty string to clear."},"idempotency_key":{"type":"string","minLength":1,"maxLength":80}},"required":["items"],"additionalProperties":false}}}}}},"/checkout_sessions/{session_id}":{"get":{"operationId":"get_checkout","responses":{"200":{"description":"Sandbox result. No charge."},"400":{"description":"Rejected request or closed quote"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}]},"patch":{"operationId":"update_checkout","responses":{"200":{"description":"Sandbox result. No charge."},"400":{"description":"Rejected request or closed quote"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"items":{"type":"array","minItems":1,"maxItems":50,"items":{"type":"object","properties":{"variant_id":{"type":"string","minLength":1},"quantity":{"type":"integer","minimum":1,"maximum":99}},"required":["variant_id","quantity"],"additionalProperties":false}},"shipping_tier":{"type":"string","enum":["standard","express"]},"promo_code":{"type":"string","description":"AGENT10 or LAUNCH15. Send an empty string to clear."}},"required":[],"additionalProperties":false}}}}}},"/checkout_sessions/{session_id}/test-grants":{"post":{"operationId":"issue_test_token","responses":{"200":{"description":"Sandbox result. No charge."},"400":{"description":"Rejected request or closed quote"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"amount_cents":{"type":"integer","minimum":0},"currency":{"type":"string","enum":["AUD","CAD","CHF","CNY","EUR","GBP","HKD","INR","NOK","NZD","SEK","SGD","USD"]}},"required":["amount_cents","currency"],"additionalProperties":false}}}}}},"/checkout_sessions/{session_id}/complete":{"post":{"operationId":"complete_checkout","responses":{"200":{"description":"Sandbox result. No charge."},"400":{"description":"Rejected request or closed quote"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{"payment_token":{"type":"string","pattern":"^spt_test_[A-Za-z0-9_-]{32}$","description":"One local test grant. Never pass a real token or card."}},"required":["payment_token"],"additionalProperties":false}}}}}},"/checkout_sessions/{session_id}/cancel":{"post":{"operationId":"cancel_checkout","responses":{"200":{"description":"Sandbox result. No charge."},"400":{"description":"Rejected request or closed quote"}},"parameters":[{"name":"session_id","in":"path","required":true,"schema":{"type":"string"}}],"requestBody":{"required":true,"content":{"application/json":{"schema":{"type":"object","properties":{},"required":[],"additionalProperties":false}}}}}}}}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('payload').textContent);
+const text=(id,value)=>$(id).textContent=value;
+const node=(tag,txt,cls)=>{let n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n};
+const on=(id,handler)=>$(id).addEventListener('click',handler);
+const set=(id,obj)=>Object.assign($(id),obj);
+const txt=(en,zh)=>lang==='zh'?zh:en;
+
+let lang=location.hash==='#zh'?'zh':'en',catalog=data.catalog,tab='order',i=0,j=0,qty=1,reportIndex=0,fileIndex=0,receipt=null,quote=null;
+const isSample=()=>catalog.source_type==='sample_catalog'&&catalog===data.catalog;
+const current=()=>catalog.products[i].variants[j];
+
+
+function drawing(kind){
+const joint=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#172f2c" stroke="#102722" stroke-width="2"/><circle r="${r*.78}" fill="url(#cap)" stroke="#aac2ae"/><circle r="${r*.51}" fill="#20423e"/><circle r="${r*.28}" fill="#c5cfc0"/><path d="M-3 0H3" stroke="#27443c" stroke-width="2"/></g>`;
+const block=(x,y,w,c)=>`<g transform="translate(${x} ${y}) scale(${w/54})"><path d="M0 0 27 -13 54 0 27 13Z" fill="${c[0]}"/><path d="M0 0 27 13V45L0 32Z" fill="${c[1]}"/><path d="M54 0 27 13V45L54 32Z" fill="${c[2]}"/></g>`;
+const arm=`<ellipse cx="261" cy="240" rx="121" ry="16" fill="#49665c" opacity=".19" filter="url(#blur)"/>
+<path d="M111 218l65-22 82 20v15l-72 23-75-21Z" fill="#112c25"/><path d="M111 218l65-22 82 20-72 23Z" fill="#73897e"/>
+<ellipse cx="183" cy="216" rx="54" ry="15" fill="#273d37"/><path d="M130 191v23c2 19 104 21 106 0v-23" fill="url(#stand-metal)"/><ellipse cx="183" cy="191" rx="53" ry="14" fill="#8ca79a"/>
+<path d="M139 187v-23q7-46 48-31l25 21v42q-39 14-73-9" fill="#a43816"/><path d="M154 199v-46q10-32 38-24l28 17v47q-34 16-66 6" fill="url(#paint)"/>
+<path d="M149 179Q94 147 130 102L201 37Q235 3 291 42L355 91" fill="none" stroke="#243d35" stroke-width="9"/>
+<path d="M149 177Q94 145 130 100L201 35Q235 1 291 40L355 89" fill="none" stroke="#a0b3a5" stroke-width="2"/>
+<path d="M152 156l46-109q9-23 34-21l24 5-57 139Z" fill="#a13b16" stroke="#89310e" stroke-width="2"/>
+<path d="M163 151l48-107q17-35 49-16t8 49l-52 101Z" fill="url(#paint)" stroke="#b85129" stroke-width="2"/>
+<path d="M181 134l32-71" stroke="#ffc495" stroke-width="4" stroke-linecap="round"/>
+<path d="M196 128l22-47" stroke="#ae401b" stroke-width="9" stroke-linecap="round"/>
+<path d="M230 16l110 26q15 3 26 16l27 36L247 81Z" fill="#ffb77d"/>
+<path d="M236 19l99 26q17 4 25 16l31 37-21 29-140-50Z" fill="url(#paint)" stroke="#b85129" stroke-width="2"/>
+<path d="M255 80l112 43 23-12-112-38" fill="#a23815"/>
+<path d="M274 48l53 15" stroke="#ffbe8d" stroke-width="3"/>
+<g fill="#743322"><path d="M281 56l-5 11 4 1 5-11zm9 3-5 11 4 1 5-11zm9 3-5 11 4 1 5-11z"/></g>
+<path d="M255 32q102-8 127 52l10 15" fill="none" stroke="#223b35" stroke-width="7"/>
+<path d="M255 30q102-8 127 52l10 15" fill="none" stroke="#768e80" stroke-width="2"/>
+<path d="M355 64l48 23 24 21-19 32-57-24Z" fill="#19362d"/>
+<path d="M371 65l31 17 33 24-17 28-24 3-27-22Z" fill="url(#paint)"/>
+<path d="M408 121l12-18 31 20-7 22-18-1Z" fill="#526c62"/>
+<path d="M433 125l17-5 18 13v18l-21 9-17-11Z" fill="#142e29"/><path d="M434 125l16-6 19 13-20 7Z" fill="#879f8e"/>
+<ellipse cx="448" cy="239" rx="34" ry="8" fill="#274237" opacity=".16" filter="url(#blur)"/>
+${block(425,184,46,['#ffdf80','#eea634','#ca6e25'])}
+<path d="M437 148l-19 18v27h8m31-43 20 16v27h-7" fill="none" stroke="#19382f" stroke-width="8" stroke-linejoin="round"/>
+<path d="M436 148l-20 17v23m39-37 19 16v21" fill="none" stroke="#839b8e" stroke-width="2"/>
+${joint(239,50,27)}${joint(188,164,26)}${joint(365,92,23)}${joint(449,149,10)}
+<path d="M166 194l17 1" stroke="#472c1e" stroke-width="4"/>`;
+const servo=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 5 49 -8 85 4 85 53 34 69 0 56Z" fill="#112822"/><path d="M0 5 49 -8 85 4 34 19Z" fill="#91a394"/><path d="M0 5 34 19v50L0 56Z" fill="#456257"/><path d="M37 25l44-13v12L37 39Z" fill="url(#paint)"/><ellipse cx="34" cy="4" rx="17" ry="7" fill="#233b32"/><ellipse cx="34" cy="-2" rx="13" ry="5" fill="#ced8bf"/><path d="M28 0v-7h13v7" fill="url(#stand-metal)"/><ellipse cx="34" cy="-7" rx="7" ry="3" fill="#f1f1d8"/><path d="M40 51l30-10m-30 16 19-6" stroke="#d1d6c4" stroke-width="2"/></g>`;
+const motors=`<ellipse cx="310" cy="215" rx="182" ry="30" opacity=".15" filter="url(#blur)"/>${[0,1].map(k=>[0,1,2].map(q=>servo(192+q*98-k*51,65+q*10+k*74)).join('')).join('')}`;
+const camera=`<ellipse cx="300" cy="221" rx="163" ry="22" fill="#516659" opacity=".26" filter="url(#blur)"/><path d="M365 129c86 15 138 3 123 45s-16 52-102 31" fill="none" stroke="#132f27" stroke-width="10"/>
+<path d="M173 77l71-32 162 25v100l-62 46-171-34Z" fill="#18362c"/><path d="M173 77l71-32 162 25-66 35Z" fill="#627e72"/><path d="M174 76l167 28 2 112-170-34Z" fill="#2d5147"/><path d="M344 111l56-31v26l-56 32Z" fill="url(#paint)"/>
+<path d="M206 88l-25 12v98l53 7 29-9V98Z" fill="#152f2a"/>
+<g transform="translate(197,153) skewY(8)"><ellipse cx="0" rx="48" ry="56" fill="url(#stand-metal)"/><ellipse cx="0" rx="40" ry="49" fill="#0a2726"/><ellipse cx="-4" rx="33" ry="39" stroke="#6e9683" fill="#152c37"/><ellipse cx="-9" cy="-4" rx="21" ry="29" fill="#326279"/><ellipse cx="-11" rx="12" ry="20" fill="#0c2021"/><ellipse cx="-19" cy="-18" rx="9" ry="13" fill="#d9fff8" opacity=".6"/></g><circle cx="315" cy="122" r="5" fill="#ff9e4b"/>`;
+const parcel=`<ellipse cx="301" cy="219" rx="135" ry="19" opacity=".13" filter="url(#blur)"/>${block(203,72,194,['#fac088','#ee8b42','#b75123'])}<path d="M249 50l99 48v114l17-8V90L265 42Z" fill="#fff3ce" opacity=".9"/><path d="m220 125 40 20v32l-40-20Z" fill="#faf6e8"/><path d="m225 138 30 15m-30-8 20 10" stroke="#415345" stroke-width="3"/>`;
+return `<svg viewBox="0 0 600 276" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="paint" x1="15%" y1="15%" x2="85%" y2="77%"><stop stop-color="#ffa466"/><stop offset=".34" stop-color="#fc7229"/><stop offset="1" stop-color="#df4d1c"/></linearGradient>
+<linearGradient id="cap" x2="0" y2="1"><stop stop-color="#eef0ca"/><stop offset="1" stop-color="#527269"/></linearGradient>
+<linearGradient id="stand-metal"><stop stop-color="#203d31"/><stop offset=".38" stop-color="#567468"/><stop offset=".7" stop-color="#19372d"/><stop offset="1" stop-color="#0d2e27"/></linearGradient>
+<pattern id="grid" width="76" height="28" patternUnits="userSpaceOnUse"><path d="M0 14 38 0 76 14 38 28Z" stroke="#bfd0c2" stroke-width="1" fill="none"/></pattern>
+<filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+</defs><path d="M12 202 285 126 583 200 312 274Z" fill="url(#grid)"/>${[arm,motors,camera,parcel][kind]}</svg>`;
+}
+
+
+const names=[['SO-101 arm kit','SO-101 机械臂套件'],['STS3215 servo pack','STS3215 舵机六件套'],['USB-C wrist camera','USB-C 腕部相机']];
+const options=[
+ [['12V · US plug','12V · 美规'],['12V · EU/UK plug','12V · 欧英规'],['Leader + follower','主从双臂']],
+ [['12V · 6 pack','12V · 6 个'],['7.4V · 6 pack','7.4V · 6 个']],
+ [['110° · 1 m cable','110° · 1 米线']]
+];
+const words={
+tn1:['Try a quote','试算订单'],tn2:['Six shops','六站实测'],tn3:['Export','接入文件'],
+heading:['Price an order','试算一笔订单'],sub:['Choose a variant. See the total a shopping agent would return.','选一个规格，看看购物助手报出的含税运总价。'],
+openlabel:['Open catalog','打开商品表'],vlabel:['Variant','规格'],qlabel:['Quantity','数量'],
+receipt:['Order summary','订单明细'],mode:['Sandbox','本地模拟'],dlabel:['Delivery','配送'],coupon:['10% off','九折优惠'],taxlabel:['Tax · 8.25%','模拟税 · 8.25%'],
+totalLabel:['Total','应付总额'],terms:['Test rates only. No payment or shipment.','仅供试算，不扣款、不发货。'],
+jumptext:['View quote','看明细'],paytext:['Get test receipt','生成模拟收据'],
+fieldtag:['29 DEC 2026','2026 年 12 月 29 日'],finding:['Three shops list MCP in UCP. A separate MCP lookup returned 404.','三家店的独立文件返回 404，UCP 里却都写了 MCP。'],
+fielddesc:['Six shops, three UCP profiles, one rate limit.','实测六个公开站点，五个返回 UCP 路径状态，一个限流。'],
+jumpfield:['See the six shops →','查看六站记录 →'],fieldtitle:['Where the catalog lives','购物助手能从哪里找到商品'],fieldsub:['29 Dec 2026 · Select a shop to inspect the public documents we received.','2026 年 12 月 29 日 · 选一家店，查看当时实际收到的公开文档。'],
+fieldmore:['Try your own shop','换成自己的店'],
+ownscan:['Replace the domain in agent-storefront scan https://shop.example.com > shop.json. Open shop.json under Try a quote if it includes products.','替换为自家域名，运行 agent-storefront scan https://shop.example.com > shop.json。若有商品，回到「试算订单」打开这份文件。'],
+savefield:['Save field data ↓','下载实测记录 ↓'],filetitle:['Take the files','带走接入文件'],
+build:['Download all · ZIP','全部下载 · ZIP'],saveone:['Save file','下载文件'],copy:['Copy','复制'],
+foot:['RoamLoop  /  Agent Storefront  0.2','漫游回路  /  Agent Storefront  0.2'],reset:['Reset workspace','重置工作区'],
+donetitle:['Test receipt','模拟收据'],save:['Download receipt · JSON','下载收据 · JSON'],
+editTitle:['Confirm this variant','确认这个规格'],editState:['Stock','库存'],editUnit:['Unit price','单价'],editISO:['Currency','币种'],
+editHelp:['Use your price list. Changes stay in this tab until you export. They apply to this variant only.','请对照自己的价目表。只更新这个规格，导出前仅在本页保留。'],
+applySKU:['Use these details','按此试算'],
+impTitle:['Open a catalog','打开商品表'],impnote:['Open a CSV with one row per SKU, catalog.json or the full JSON from a shop scan.','可以使用 CSV 模板、catalog.json 或门店扫描的完整 JSON。每个规格单独一行。'],
+impprivacy:['Read on this device only. Use product data only, with no customer or payment details.','文件仅读到本机。请只放商品资料，别带客户或支付信息。'],
+choose:['Choose a file','选择文件'],template:['CSV template ↓','下载 CSV 模板 ↓'],demo:['Use sample shop','使用示例店铺'],
+score:['UCP, ACP and MCP columns show responses at three distinct file paths. ACP discovery is a proposal. The separate MCP file is optional. The last column shows an MCP binding inside UCP. A dash means no read or no observed binding.','前三列是不同文件的 HTTP 状态。ACP 发现文件仍属提案，单独的 MCP 文件是可选项。末列显示 UCP 是否写明 MCP。横线表示未读或未看到声明。']
+};
+const amount=(v,cur)=>v==null?'—':(cur==='USD'?'$':cur+' ')+(v/100).toFixed(2);
+const count=()=>catalog.products.reduce((n,p)=>n+p.variants.length,0);
+const nameFor=k=>isSample()?txt(...names[k]):catalog.products[k].title;
+const variantFor=k=>isSample()?txt(...options[i][k]):(catalog.products[i].variants[k].title||catalog.products[i].variants[k].variant_id);
+function render(){
+ document.documentElement.lang=lang;
+ document.title=txt('Agent Storefront · Quote studio','Agent Storefront · 订单试算');
+ for(const [id,pair] of Object.entries(words))text(id,txt(...pair));
+ for(const id of ['en','zh']){$('lang-'+id).classList.toggle('act',lang===id);$('lang-'+id).setAttribute('aria-pressed',lang===id)}
+ for(const el of document.querySelectorAll('dialog form button'))el.setAttribute('aria-label',txt('Close','关闭'));
+ $('minus').setAttribute('aria-label',txt('Subtract one','少一件'));$('plus').setAttribute('aria-label',txt('Add one','多一件'));
+ $('product').setAttribute('aria-label',txt('Product','商品'));
+ if(data.catalog.source_type!=='sample_catalog')text('demo',txt('Original catalog','原始商品表'));
+ for(const button of document.querySelectorAll('nav button')){
+  const isActive=tab===button.dataset.tab;
+  button.classList.toggle('act',isActive);button.setAttribute('aria-pressed',isActive);
+  $(button.dataset.tab).hidden=!isActive
+ }
+ renderCatalog();renderField();renderFiles();
+}
+function fitChoice(id,full){
+ const el=$(id),long=$('long'+id),option=el.selectedOptions[0];
+ if(!option||!el.clientWidth)return;
+ const cs=getComputedStyle(el),context=document.createElement('canvas').getContext('2d');
+ context.font=cs.font;
+ const w=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-22;
+ const split=context.measureText(full).width>w;
+ // Keep the entire selected label on screen, also when it won't fit a native select.
+ long.hidden=!split;text(long.id,split?full:'');
+ option.textContent=split?txt('Selected ','已选 ')+(el.selectedIndex+1)+' / '+el.options.length:full;
+ if(split && context.measureText(option.textContent).width>w)option.textContent=(el.selectedIndex+1)+' / '+el.options.length;
+ option.title=full;
+}
+function fitCurrent(){
+ fitChoice('product',nameFor(i));fitChoice('variant',variantFor(j))
+}
+window.addEventListener('resize',fitCurrent);
+function renderCatalog(){
+ $('categories').replaceChildren();$('product').replaceChildren();
+ const sample=isSample();
+ text('sample',sample?txt('Kestrel · Sample shop','Kestrel · 示例商店'):catalog.store_name);
+ $('artist').innerHTML=drawing(sample?i:3);
+ catalog.products.forEach((p,k)=>{
+  if(sample){
+   const label=[['Arm','机械臂'],['Servos','舵机'],['Camera','相机']][k];
+   const button=node('button',txt(...label));
+   button.setAttribute('aria-pressed',k===i);
+   button.onclick=()=>{i=k;j=0;qty=1;renderCatalog()};
+   $('categories').append(button);
+  }
+  $('product').add(new Option(nameFor(k),k,false,k===i))
+ });
+ $('variant').replaceChildren();
+ catalog.products[i].variants.forEach((v,k)=>$('variant').add(new Option(variantFor(k),k,false,k===j)));
+ const v=current();
+ text('sku',v.sku||v.variant_id);
+ $('stock').classList.toggle('bad',v.in_stock!==true);
+ text('stock',v.in_stock===true?txt('In stock','有货'):v.in_stock===false?txt('Sold out','缺货'):txt('Check stock','库存待确认'));
+ renderQuote();
+}
+function renderQuote(){
+ const v=current(),cur=v.currency;
+ const ok=v.in_stock===true && data.currency.includes(cur) && Number.isSafeInteger(v.price_cents) && v.price_cents>=0;
+ const goods=ok?v.price_cents*qty:0;
+ const basis=(x,b)=>Math.floor((x*b+5000)/10000);
+ const promo=$('code').checked?'AGENT10':'',tier=$('delivery').value;
+ const discount=promo?basis(goods,data.terms.promo[promo]):0, tax=basis(goods-discount,data.terms.tax);
+ const fee=key=>v.requires_shipping===false?0:data.terms.shipping[key];
+ const shipping=fee(tier),total=goods-discount+shipping+tax;
+ const price=x=>ok?amount(x,cur):'—';
+ text('item',nameFor(i));text('info',variantFor(j)+'  /  '+(v.sku||v.variant_id));
+ text('subtot',ok?qty+' × '+price(v.price_cents):txt('Subtotal','商品小计'));
+ text('base',price(goods));
+ $('delivery').options[0].textContent=txt('Standard','标准')+'  '+price(fee('standard'));
+ $('delivery').options[1].textContent=txt('Express','加急')+'  '+price(fee('express'));
+ text('discount',(discount?'−':'')+price(discount));text('tax',price(tax));
+ text('total',ok?cur+' '+(total/100).toFixed(2):'—');
+ text('jumpamt',ok?price(total)+'  ↓':txt('See why ↓','查看原因 ↓'));
+ text('qty',qty);$('plus').disabled=qty===99;$('minus').disabled=qty===1;
+ $('delivery').disabled=!ok||v.requires_shipping===false;$('code').disabled=!ok;
+ $('pay').disabled=!ok;
+ $('blocked').hidden=ok;
+ text('blocked',ok?'':v.in_stock===false?txt('Sold out. Pick an available variant.','这款已售罄，可选择其他规格。'):v.in_stock!==true?txt('No stock figure. Check your inventory first.','商品表里缺库存信息，请先核对。'):txt('Confirm a price and a supported two-decimal currency.','请确认价格和支持两位小数的币种。'));
+ quote=ok?{sandbox:true,charged:false,variant_id:v.variant_id,sku:v.sku,product:catalog.products[i].title,
+  variant:v.title,quantity:qty,shipping_tier:tier,promo_code:promo,currency:cur,
+  totals:{subtotal_cents:goods,discount_cents:discount,tax_cents:tax,shipping_cents:shipping,total_cents:total}}:null;
+ $('product').title=nameFor(i);
+ $('variant').title=variantFor(j);
+ fitCurrent();
+ const revised=v.confirmed_locally===true;
+ $('revise').hidden=isSample();
+ text('revise',ok?txt('Edit this SKU','修改本规格'):txt('Confirm price and stock','确认单价与库存'));
+ $('quote-source').hidden=!revised;
+ text('quote-source',txt('Locally confirmed for this SKU.','已在本机确认此规格。'));
+ if(quote)quote.terms_source=revised?'confirmed_in_tab':isSample()?'sample_catalog':'imported_catalog'
+}
+
+function unitCents(){
+ const raw=$('unitPrice').value.trim();
+ if(!/^\d{1,9}(?:\.\d{1,2})?$/.test(raw))return null;
+ const [whole,fraction='']=raw.split('.'),c=Number(whole)*100+Number(fraction.padEnd(2,'0'));
+ return c<=1e10?c:null
+}
+function checkInput(){
+ const bad=unitCents()===null||!data.currency.includes($('iso').value)||!$('supply').value;
+ $('applySKU').disabled=bad;
+ return !bad
+}
+for(const id of ['unitPrice','iso','supply'])$(id).oninput=checkInput;
+on('revise',()=>{
+ if(isSample())return;
+ const v=current();
+ text('editVariant',nameFor(i)+' · '+variantFor(j)+' / '+v.variant_id);
+ $('unitPrice').value=v.price_cents==null?'':(v.price_cents/100).toFixed(2);
+ $('iso').replaceChildren(new Option('—',''),...data.currency.map(c=>new Option(c,c)));
+ $('iso').value=data.currency.includes(v.currency)?v.currency:'';
+ $('supply').replaceChildren(new Option('—',''),new Option(txt('In stock','有货'),'yes'),new Option(txt('Sold out','缺货'),'no'));
+ $('supply').value=v.in_stock===true?'yes':v.in_stock===false?'no':'';
+ checkInput();$('editor').showModal()
+});
+on('applySKU',()=>{
+ if(!checkInput()||isSample())return;
+ const next=structuredClone(catalog);
+ Object.assign(next.products[i].variants[j],{price_cents:unitCents(),currency:$('iso').value,
+   in_stock:$('supply').value==='yes',confirmed_locally:true});
+ const units=new Set(next.products.flatMap(p=>p.variants.map(v=>v.currency)));
+ next.currency=units.size===1?[...units][0]:null;
+ // Local edits cannot change the CLI server, or reuse a server approval.
+ catalog=next;receipt=null;$('editor').close();showNotice('');render()
+});
+function displayTab(key){
+ tab=key;render();window.scrollTo({top:0,behavior:'instant'})
+}
+document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>displayTab(el.dataset.tab));
+for(const id of ['en','zh'])on('lang-'+id,()=>{lang=id;render()});
+$('product').onchange=e=>{i=Number(e.target.value);j=0;qty=1;renderCatalog()};
+$('variant').onchange=e=>{j=Number(e.target.value);renderCatalog()};
+for(const id of ['delivery','code'])$(id).onchange=renderQuote;
+on('plus',()=>{qty=Math.min(99,qty+1);renderQuote()});
+on('minus',()=>{qty=Math.max(1,qty-1);renderQuote()});
+on('jump',()=>{$('invoice').focus({preventScroll:true});$('invoice').scrollIntoView({block:'center'})});
+on('jumpfield',()=>displayTab('field'));
+function showNotice(s){text('notice',s);$('notice').hidden=!s}
+async function post(path,input){
+ const res=await fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(input),credentials:'omit'});
+ if(!res.ok)throw Error('checkout');return res.json()
+}
+function showReceipt(){
+ const r=receipt;
+ $('result').replaceChildren(node('p',r.product),node('div',r.quantity+' × '+r.variant+' / '+r.variant_id,'code'));
+ const rows=[['Items','商品','subtotal'],['Delivery','配送','shipping'],['Discount','优惠','discount'],['Tax','税','tax'],['Total','总价','total']];
+ for(const [en,zh,k] of rows){
+   const line=node('div','',k==='total'?'row total':'line');
+   if(k==='total')$('result').append(node('div','','sep'));
+   line.append(node('span',txt(en,zh)),node('span',(k==='discount'&&r.totals.discount_cents?'−':'')+amount(r.totals[k+'_cents'],r.currency),'amount'));
+   $('result').append(line)
+ }
+ $('result').append(node('p',r.order_id?txt('Local service · simulated. No charge.','本机服务模拟，无扣款。'):txt('Offline calculation · no order or charge.','离线试算，没有下单或扣款。'),'small'));
+ $('done').showModal()
+}
+on('pay',async()=>{
+ if(!quote)return;
+ const q=structuredClone(quote);
+ $('pay').disabled=true;
+ try{
+  if(data.served&&catalog===data.catalog){
+   const root='/acp/checkout_sessions';
+   const s=await post(root,{items:[{variant_id:q.variant_id,quantity:q.quantity}],promo_code:q.promo_code,shipping_tier:q.shipping_tier});
+   if(s.currency!==q.currency||Object.keys(q.totals).some(k=>s.totals[k]!==q.totals[k]))throw Error('mismatch');
+   const g=await post(root+'/'+s.id+'/test-grants',{currency:s.currency,amount_cents:s.totals.total_cents});
+   const f=await post(root+'/'+s.id+'/complete',{payment_token:g.payment_token});
+   if(f.status!=='completed'||f.order.charged!==false)throw Error('incomplete');
+   q.order_id=f.order.order_id;
+  }
+  receipt=q;showNotice('');showReceipt()
+ }catch{
+  showNotice(txt('The local quote could not be confirmed. Reopen the catalog.','本机未能确认这笔试算，请重新打开商品表。'));
+  $('notice').scrollIntoView({block:'center'})
+ }finally{$('pay').disabled=!quote}
+});
+const serialize=x=>typeof x==='string'?x:JSON.stringify(x,null,2)+'\n';
+function download(file,content,type='application/json'){
+ const blob=new Blob([content],{type}),href=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=href;a.download=file;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(href),6000)
+}
+on('save',()=>download('test-receipt.json',serialize(receipt)));
+on('savefield',()=>download('field-data.json',serialize(data.field)));
+function renderField(){
+ const wrap=$('matrix');wrap.replaceChildren();
+ const top=node('div','','readout legend');
+ for(const header of [txt('Shop','店铺'),'UCP','ACP','MCP',txt('In UCP','声明')])top.append(node('span',header));
+ wrap.append(top);
+ data.field.forEach((d,idx)=>{
+   const b=node('button','',idx===reportIndex?'readout picked':'readout');
+   b.append(node('span',d.store_name.replace(/^www\./,'').split('.')[0]));
+   for(const key of ['ucp','acp','mcp_index']){
+    const doc=d.documents[key];b.append(node('span',doc.http_status||'—',doc.outcome==='matched'?'plus':'gray'))
+   }
+   b.append(node('span',d.ucp_transports.includes('mcp')?'MCP':'—','plus'));
+   b.setAttribute('aria-pressed',idx===reportIndex);
+   b.onclick=()=>{reportIndex=idx;renderField();if(matchMedia('(max-width:870px)').matches)$('detail').scrollIntoView({block:'start'})};
+   wrap.append(b)
+ });
+ const d=data.field[reportIndex],detail=$('detail');detail.replaceChildren(node('h2',d.store_name.replace(/^www\./,'')));
+ const note=d.robots.http_status===429?txt('Robots returned 429. No more requests.','robots 返回 429，已停止访问。'):
+   d.ucp_transports.length?txt('MCP is listed in UCP '+d.ucp_version+'.','在 UCP '+d.ucp_version+' 中找到 MCP 声明。'):
+   d.documents.products.http_status===403?txt('The feed returned 403. We stopped there.','商品源返回 403，已停止访问。'):
+   txt('No matching offer in the documents read.','本次读取未找到适用报价。');
+ detail.append(node('p',note,'desc'));
+ for(const doc of [d.robots,...Object.values(d.documents)]){
+  const r=node('div','','row detailrow');
+  r.append(node('span',doc.path,'code'),node('strong',doc.http_status||'—',doc.outcome==='matched'?'plus':'gray'));detail.append(r)
+ }
+ if(d.variants_found)detail.append(node('p',txt(d.variants_found+' variants. '+d.priced_available_with_currency+' in stock with price and currency in the feed. Confirm currency before quoting.',d.variants_found+' 个规格。价格、币种及有货标记齐全的有 '+d.priced_available_with_currency+' 个。报价前需向商家确认币种。'),'desc'));
+ detail.append(node('p',d.scanned_at_utc.replace('T',' ').slice(0,19)+' UTC','code'))
+}
+
+
+function outputs(){
+ const base=data.ucp.ucp.services['dev.ucp.shopping'][0].endpoint.slice(0,-4);
+ const guide=`# ${catalog.store_name.replace(/\s+/g,' ').trim()}
+
+> Local catalog search and simulated checkout only. No real payment or shipment.
+
+## Shopping
+- [UCP catalog search profile](${base}/.well-known/ucp)
+- [MCP tool index](${base}/.well-known/mcp.json)
+- [Local checkout sandbox](${base}/acp/openapi.json)
+`;
+ return [['UCP','.well-known/ucp',data.ucp],['MCP','.well-known/mcp.json',data.tools],
+ [txt('Checkout','模拟结账'),'acp_openapi.json',data.checkout],[txt('Catalog','商品表'),'catalog.json',catalog],['llms.txt','llms.txt',guide]]
+}
+function renderFiles(){
+ const files=outputs();
+ text('filesub',txt(`${catalog.store_name} · ${count()} variants. Local templates for the Python service. No live payment handler.`,
+ `${catalog.store_name} · ${count()} 个规格。供本机服务使用，未连接真实支付。`));
+ $('docList').replaceChildren();
+ files.forEach(([label],idx)=>{
+  const b=node('button',label,fileIndex===idx?'act':'');
+  b.onclick=()=>{fileIndex=idx;renderFiles()};b.setAttribute('aria-pressed',fileIndex===idx);
+  $('docList').append(b)
+ });
+ text('filetitle2',files[fileIndex][1]);text('pretty',serialize(files[fileIndex][2]));text('feedback','')
+}
+function archive(entries){
+ // ZIP STORE, UTF-8. Fixed timestamp and no platform attributes or local paths.
+ const enc=new TextEncoder(),body=[],directory=[],crcTable=Array.from({length:256},(_,x)=>{
+   for(let j=0;j<8;j++)x=(x&1)?(0xedb88320^(x>>>1)):(x>>>1);return x>>>0});
+ const u16=n=>[n&255,(n>>>8)&255],u32=n=>[...u16(n),...u16(n>>>16)],bytes=(...items)=>new Uint8Array(items.flat());
+ let pos=0;
+ for(const [,filename,contents] of entries){
+  const name=enc.encode(filename),file=enc.encode(serialize(contents));
+  let crc=-1;for(const b of file)crc=(crc>>>8)^crcTable[(crc^b)&255];crc=(crc^-1)>>>0;
+  const core=[...u16(20),...u16(2048),0,0,0,0,33,0,...u32(crc),...u32(file.length),...u32(file.length),...u16(name.length),0,0];
+  const local=bytes(u32(0x04034b50),core);
+  body.push(local,name,file);
+  directory.push(bytes(u32(0x02014b50),u16(20),core,0,0,0,0,0,0,u32(0),u32(pos)),name);
+  pos+=local.length+name.length+file.length;
+ }
+ const end=bytes(u32(0x06054b50),u32(0),u16(entries.length),u16(entries.length),u32(directory.reduce((n,a)=>n+a.length,0)),u32(pos),u16(0));
+ return new Blob([...body,...directory,end],{type:'application/zip'})
+}
+on('build',()=>download('storefront.zip',archive(outputs()),'application/zip'));
+on('saveone',()=>{
+ const [,name,value]=outputs()[fileIndex];
+ download(name.split('/').pop(),serialize(value),typeof value==='string'?'text/plain':'application/json')
+});
+on('copy',async()=>{
+ try{await navigator.clipboard.writeText($('pretty').textContent);text('feedback',txt('Copied','已复制'))}
+ catch{const range=document.createRange();range.selectNodeContents($('pretty'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+  text('feedback',txt('Selected. Use Copy on your device.','已选中，请使用设备的复制功能。'))}
+});
+const sampleCSV='title,sku,variant,price,currency,in_stock\nPocket stand,ST-01,Slate,24.90,USD,true\nPocket stand,ST-02,Lime,21.00,USD,false\nDesk bracket,DB-01,Black,9.00,USD,\n';
+on('template',()=>download('sample-catalog.csv',sampleCSV,'text/csv'));
+function csvRows(input){
+ // Double-quote escaping, commas and embedded line breaks in quoted fields.
+ let rows=[],row=[],field='',quoted=false,closed=false;
+ for(let n=0;n<input.length;n++){
+  const c=input[n];
+  if(quoted){
+   if(c==='"'){
+     if(input[n+1]==='"'){field+='"';n++}else{quoted=false;closed=true}
+   }else field+=c;
+  }else if(c===','||c==='\r'||c==='\n'){
+   row.push(field.trim());field='';closed=false;
+   if(c!==','){if(row.some(Boolean))rows.push(row);row=[];if(c==='\r'&&input[n+1]==='\n')n++}
+  }else if(c==='"'&&!field&&!closed){quoted=true}
+  else if(closed||c==='"'){throw Error('csv')}
+  else field+=c;
+ }
+ if(quoted)throw Error('csv');
+ if(field||closed||row.length)rows.push([...row,field.trim()]);
+ const keys=rows.shift();
+ if(!keys||!keys.includes('title')||!keys.includes('sku')||new Set(keys).size!==keys.length)throw Error('csv');
+ return rows.map(row=>{if(row.length!==keys.length)throw Error('csv');return Object.fromEntries(keys.map((key,k)=>[key,row[k]]))})
+}
+function stockFlag(x){
+ if(typeof x==='boolean')return x;
+ const v=String(x??'').trim().toLowerCase();
+ return ['true','yes','1','instock','in_stock'].includes(v)?true:
+  ['false','no','0','out','outofstock','soldout','discontinued','out_of_stock'].includes(v)?false:null
+}
+function parseCatalog(src,csv){
+ const input=csv?csvRows(src):JSON.parse(src),raw=Array.isArray(input)?input:null;
+ if(!raw&&!Array.isArray(input?.products))throw Error('catalog');
+ const products=new Map(),seen=new Set();
+ const clean=s=>String(s??'').trim();
+ const add=(p,v)=>{
+  if([p.id,p.product_id,v.id,v.variant_id,v.sku].some(v=>typeof v==='number'&&!Number.isSafeInteger(v)))throw Error('variant');
+  const title=clean(p.title),pid=clean(p.product_id||p.id||title),sku=clean(v.sku),vid=clean(v.variant_id||v.id||sku);
+  if(!title||!pid||!vid||vid.length>160||seen.has(vid))throw Error('variant');
+  seen.add(vid);
+  const cur=clean(Object.hasOwn(v,'currency')?v.currency:(p.currency||input.currency)).toUpperCase()||null;
+  if(cur&&!/^[A-Z]{3}$/.test(cur))throw Error('currency');
+  let price=null;
+  if(v.price_cents!=null&&v.price_cents!==''){
+   if(!/^[0-9]{1,11}$/.test(String(v.price_cents))|| (v.price!=null&&v.price!==''))throw Error('price');
+   price=Number(v.price_cents)
+  }else if(v.price!=null&&v.price!==''){
+   const s=clean(v.price);
+   if(!/^[0-9]{1,10}(\.\d{1,2}0{0,4})?$/.test(s))throw Error('price');
+   let [whole,fraction='']=s.split('.');
+   price=Number(whole)*100+Number(fraction.slice(0,2).padEnd(2,'0'))
+  }
+  if(price>1e10)throw Error('price');
+  if(!products.has(pid))products.set(pid,{title,product_id:pid,variants:[]});
+  if(products.get(pid).title!==title)throw Error('product');
+  products.get(pid).variants.push({variant_id:vid,sku,title:clean(raw?(v.variant||v.variant_title):v.title)||'Standard',
+   currency:cur,price_cents:cur&&!data.currency.includes(cur)?null:price,in_stock:stockFlag(Object.hasOwn(v,'in_stock')?v.in_stock:v.available),
+   requires_shipping:stockFlag(v.requires_shipping)!==false})
+ };
+ if(raw){for(const line of raw)add(line,line)}else for(const p of input.products){
+  if(!Array.isArray(p.variants)||!p.variants.length)throw Error('variant');
+  for(const v of p.variants)add(p,v)
+ }
+ if(!products.size||seen.size>5000)throw Error('catalog');
+ const units=new Set(Array.from(products.values()).flatMap(p=>p.variants.map(v=>v.currency)));
+ return {store_name:clean(input.store_name)||txt('Local catalog','本机商品表'),source_type:'import',currency:units.size===1?[...units][0]:null,products:[...products.values()]}
+}
+function useCatalog(c){
+ catalog=c;i=j=fileIndex=0;qty=1;receipt=null;$('delivery').value='standard';$('code').checked=false;
+ $('load').value='';$('loaderror').hidden=true;$('result').replaceChildren();showNotice('');
+ if($('importer').open)$('importer').close();displayTab('order')
+}
+on('reset',()=>useCatalog(data.catalog));
+on('open',()=>{$('loaderror').hidden=true;$('importer').showModal()});
+on('demo',()=>useCatalog(data.catalog));
+on('choose',()=>$('load').click());
+$('load').onchange=async e=>{
+ const f=e.target.files[0]; if(!f)return;
+ try{
+  if(f.size>4000000)throw Error('size');
+  const src=(await f.text()).replace(/^\uFEFF/,'');
+  useCatalog(parseCatalog(src,/\.csv$/i.test(f.name)))
+ }catch(err){
+  $('load').value='';$('loaderror').hidden=false;
+  text('loaderror',err.message==='price'?txt('Use either a decimal price or integer price_cents per row.','每行只填小数价格或整数分。'):
+   err.message==='variant'?txt('Each variant needs a unique SKU or ID.','请为每个规格填写唯一的 SKU 或 ID。'):
+   txt('Use UTF-8 CSV or catalog JSON, up to 4 MB and 5,000 variants.','请选择 UTF-8 CSV 或商品 JSON，最多 4 MB、5,000 个规格。'))
+ }
+};
+render();
+</script>
+</body>
+</html>
