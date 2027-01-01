@@ -1,0 +1,18 @@
+Additional credits from the unmodified gifenc 1.0.3 source
+
+src/pnnquant2.js
+Copyright (C) 2004-2019 Mark Tyler and Dmitry Groshev
+Copyright (c) 2018-2021 Miller Cy Chan
+The package credits the port to PnnQuant.js, whose upstream repository
+publishes the Mozilla Public License 2.0. See MPL-2.0.txt.
+https://github.com/mcychan/PnnQuant.js
+https://github.com/mattdesl/gifenc/blob/15e2c3e65ed03c977b42fec48de59b05ee9b9f54/src/pnnquant2.js
+
+src/lzwEncode.js
+The author credits include Kevin Weiner, Thibault Imbert and Johan Nordberg.
+GIF compression acknowledgements include David Rowley, Spencer W. Thomas,
+Jim McKie, Steve Davies, Ken Turkowski, James A. Woods and Joe Orost.
+Optimizations by Matt DesLauriers and Mathieu Henri.
+
+For the complete source and comments, see the src directory of
+https://registry.npmjs.org/gifenc/-/gifenc-1.0.3.tgz
