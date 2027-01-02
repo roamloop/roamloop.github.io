@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "publisher": {
+    "name": "RoamLoop",
+    "url": "https://roamloop.github.io/",
+    "github": "https://github.com/roamloop",
+    "contact_email": "yorukagari@proton.me"
+  },
+  "updated_at": "2027-01-02T03:15:00Z",
+  "servers": [
+    {
+      "name": "io.github.roamloop/creaseray",
+      "title": "CreaseRay",
+      "version": "1.0.0",
+      "description": "Render anamorphic corner 3D displays, folded A4/Letter proofs, LED strips, and offline HTML loops locally from any photo or OBJ.",
+      "repository": "https://github.com/roamloop/creaseray",
+      "homepage": "https://roamloop.github.io/creaseray/",
+      "release": "https://github.com/roamloop/creaseray/releases/tag/v1.0.0",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.roamloop%2Fcreaseray/versions/1.0.0",
+      "transport": "stdio",
+      "package": {
+        "type": "mcpb",
+        "identifier": "https://github.com/roamloop/creaseray/releases/download/v1.0.0/creaseray-1.0.0.mcpb"
+      },
+      "license": "Apache-2.0",
+      "categories": ["design", "3d", "multimedia", "creative-tools"]
+    },
+    {
+      "name": "io.github.roamloop/agent-storefront",
+      "title": "Agent Storefront",
+      "version": "1.0.0",
+      "description": "Search storefront catalogs, compare exact variants and stock, and quote UCP, ACP, and MCP sample orders with zero third-party Python runtime dependencies.",
+      "repository": "https://github.com/roamloop/agent-storefront",
+      "homepage": "https://roamloop.github.io/storefront/",
+      "release": "https://github.com/roamloop/agent-storefront/releases/tag/v1.0.0",
+      "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.roamloop%2Fagent-storefront/versions/1.0.0",
+      "transport": "stdio",
+      "package": {
+        "type": "pypi",
+        "identifier": "agent-storefront==1.0.0",
+        "command": "uvx agent-storefront mcp --source demo"
+      },
+      "license": "Apache-2.0",
+      "categories": ["ecommerce", "commerce", "ucp", "acp", "developer-tools"]
+    }
+  ]
+}
