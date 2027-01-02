@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="RoamLoop builds open-source real-world tools and browser studios for AI agents: Agent Storefront (UCP/ACP/MCP), Hardware-Anything (MCP/OpenMHS), and CreaseRay (3D corner display).">
+<meta name="description" content="RoamLoop builds zero-dependency open-source software and offline browser studios for AI agents: CreaseRay (3D corner displays) and Agent Storefront (UCP/ACP/MCP catalogs).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RoamLoop · Real-world tools for AI agents">
+<meta property="og:description" content="Turn any photo into a 3D L-corner billboard (CreaseRay v1.1.0) or quote exact SKUs across UCP, ACP, and MCP (Agent Storefront v1.0.1). Both open-source under Apache-2.0.">
+<meta property="og:url" content="https://roamloop.github.io/">
+<meta property="og:image" content="https://roamloop.github.io/og-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RoamLoop · Real-world tools for AI agents">
+<meta name="twitter:description" content="CreaseRay v1.1.0 (3D corner displays) &amp; Agent Storefront v1.0.1 (UCP/ACP/MCP exact SKU pricing). Apache-2.0, zero runtime deps.">
+<meta name="twitter:image" content="https://roamloop.github.io/og-preview.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>RoamLoop · Real-World Tools for AI Agents</title>
+<title>RoamLoop · Real-world tools for AI agents</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <style>
   :root {
@@ -94,54 +103,72 @@
     box-shadow: 0 1px 2px rgba(20, 26, 23, 0.08);
   }
   .hero {
-    padding: 54px 0 38px;
+    padding: 48px 0 34px;
   }
   .hero h1 {
     margin: 0;
     font-family: var(--serif);
     font-weight: 400;
     font-size: clamp(32px, 5vw, 54px);
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: -0.025em;
-    max-width: 18ch;
+    max-width: 19ch;
     text-wrap: balance;
   }
   :lang(zh) .hero h1 {
     font-family: var(--sans);
     font-weight: 700;
-    font-size: clamp(28px, 6.2vw, 48px);
+    font-size: clamp(28px, 6vw, 48px);
     line-height: 1.18;
     letter-spacing: -0.03em;
     max-width: 16em;
   }
   .hero p {
-    margin: 16px 0 0;
+    margin: 15px 0 0;
     font-size: 17px;
     line-height: 1.55;
     color: var(--muted);
-    max-width: 58ch;
+    max-width: 56ch;
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    padding-bottom: 44px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 40px;
   }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover {
+    border-color: rgba(11, 93, 71, 0.45);
+    box-shadow: 0 6px 22px rgba(20, 26, 23, 0.06);
+  }
+  .card-media {
+    display: block;
+    aspect-ratio: 1200 / 630;
+    background: #101614;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card-body {
     padding: 22px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
-    transition: border-color 0.15s ease;
-  }
-  .card:hover { border-color: #b7c4ba; }
-  .card.featured {
-    border-color: rgba(11, 93, 71, 0.35);
-    box-shadow: 0 2px 14px rgba(11, 93, 71, 0.06);
+    gap: 18px;
+    flex: 1;
   }
   .tag {
     display: inline-block;
@@ -151,16 +178,12 @@
     letter-spacing: 0.04em;
     padding: 3px 8px;
     border-radius: 5px;
-    background: var(--surface-soft);
-    color: var(--muted);
-  }
-  .card.featured .tag {
     background: var(--accent-tint);
     color: var(--accent);
   }
   .card h2 {
-    margin: 12px 0 8px;
-    font-size: 21px;
+    margin: 11px 0 8px;
+    font-size: 22px;
     font-weight: 650;
     letter-spacing: -0.02em;
   }
@@ -175,7 +198,7 @@
     font-family: var(--mono);
     font-size: 12px;
     line-height: 1.5;
-    color: #6b766f;
+    color: #5f6c64;
   }
   .meta-line a {
     color: var(--accent);
@@ -185,7 +208,7 @@
   }
   .actions {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
   }
@@ -197,16 +220,11 @@
     color: #ffffff;
     font-size: 14px;
     font-weight: 600;
-    padding: 9px 14px;
-    border-radius: 7px;
+    padding: 10px 15px;
+    border-radius: 8px;
     white-space: nowrap;
   }
   .btn:hover { background: var(--accent-hover); }
-  .btn.secondary {
-    background: var(--surface-soft);
-    color: var(--ink);
-  }
-  .btn.secondary:hover { background: #e5eae0; }
   .text-link {
     font-size: 13.5px;
     font-weight: 600;
@@ -216,10 +234,10 @@
   .text-link:hover { color: var(--ink); }
   .strip {
     border-top: 1px solid var(--line);
-    padding: 26px 0 42px;
+    padding: 26px 0 40px;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    gap: 18px;
   }
   .mini h3 {
     margin: 0 0 5px;
@@ -229,7 +247,7 @@
   .mini p {
     margin: 0;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.52;
     color: var(--muted);
   }
   .mini a:hover h3 { color: var(--accent); }
@@ -243,23 +261,23 @@
     font-size: 13px;
     color: var(--muted);
   }
+  footer a:hover { color: var(--ink); }
   @media (max-width: 860px) {
-    .grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
     .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 520px) {
-    .wrap { width: calc(100% - 28px); }
+    .wrap { width: calc(100% - 28px); max-width: 100%; }
     .nav { height: 58px; gap: 8px; }
     .brand { font-size: 16px; gap: 7px; }
     .brand img { width: 26px; height: 20px; }
     .brand span { display: none; }
     .nav-right { gap: 8px; font-size: 13px; }
     .lang-btn { font-size: 12px; padding: 4px 8px; }
-    .hero { padding: 30px 0 22px; }
+    .hero { padding: 28px 0 22px; }
     .hero p { font-size: 15px; }
-    .card { padding: 18px; }
-    .actions { flex-wrap: wrap; }
-    .strip { grid-template-columns: 1fr; gap: 14px; }
+    .card-body { padding: 18px; }
+    .strip { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   }
 </style>
 </head>
@@ -283,55 +301,52 @@
 <main class="wrap">
   <section class="hero">
     <h1 id="hero-title">Real-world tools for AI agents.</h1>
-    <p id="hero-sub">Zero-dependency open-source software connecting agents to storefront catalogs, physical hardware buses, and 3D displays — try directly in your browser or run locally over MCP.</p>
+    <p id="hero-sub">Open-source browser studios and local MCP servers for 3D corner displays and exact storefront quoting — try instantly in your browser with zero setup.</p>
   </section>
 
   <section class="grid" aria-label="Flagship projects">
-    <article class="card featured">
-      <div>
-        <span class="tag" id="c1-tag">LIVE STUDIO · v0.2.0</span>
-        <h2>Agent Storefront</h2>
-        <p id="c1-desc">Give shopping agents exact variant prices, stock, shipping, and tax across UCP, ACP preview, and an 8-tool MCP server. Import up to 5,000 SKUs from CSV or JSON with zero runtime dependencies.</p>
-        <div class="meta-line">Python 3.11+ · Apache-2.0 · <a id="c1-study" href="https://github.com/roamloop/agent-storefront/blob/main/BENCHMARK_2026_12.md">6-shop study ↗</a></div>
-      </div>
-      <div class="actions">
-        <a class="btn" id="c1-cta" href="storefront/">Open Quote Studio →</a>
-        <a class="text-link" href="https://github.com/roamloop/agent-storefront">GitHub</a>
+    <article class="card">
+      <a class="card-media" id="c1-media" href="creaseray/#en">
+        <img src="creaseray/og-preview.png" alt="CreaseRay 3D L-corner billboard studio preview" width="1200" height="630">
+      </a>
+      <div class="card-body">
+        <div>
+          <span class="tag" id="c1-tag">v1.1.0 · WEBGL 2 &amp; MCP</span>
+          <h2>CreaseRay</h2>
+          <p id="c1-desc">Turn any photo or OBJ into a naked-eye 3D L-corner billboard, 16:9 / 9:16 loop, dual-panel LED strip, or printable A4/Letter fold card. Photos stay in your browser.</p>
+          <div class="meta-line">Node 22+ · Apache-2.0 · <a href="https://github.com/roamloop/creaseray/releases/tag/v1.1.0">Release v1.1.0 ↗</a></div>
+        </div>
+        <div class="actions">
+          <a class="btn" id="c1-cta" href="creaseray/#en">Open Corner Studio →</a>
+          <a class="text-link" href="https://github.com/roamloop/creaseray">GitHub</a>
+        </div>
       </div>
     </article>
 
     <article class="card">
-      <div>
-        <span class="tag" id="c2-tag">CLI · MCP · OPENMHS</span>
-        <h2>Hardware-Anything</h2>
-        <p id="c2-desc">Give Claude Code, Codex, and Cursor direct read/act tools for cameras, USB serial/ESP32, SCPI lab instruments, Modbus TCP, MQTT 3.1.1, and STS3215 servos.</p>
-        <div class="meta-line">Pure Python · OpenMHS 0.9 · Apache-2.0</div>
-      </div>
-      <div class="actions">
-        <a class="btn secondary" id="c2-cta" href="meter/">Try Modbus Decoder →</a>
-        <a class="text-link" href="https://github.com/roamloop/hardware-anything">GitHub</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div>
-        <span class="tag" id="c3-tag">LIVE STUDIO · v0.3.0</span>
-        <h2>CreaseRay</h2>
-        <p id="c3-desc">Turn any photograph or OBJ mesh into an L-corner 3D display strip, printable A4 fold proof, or offline shareable studio in one zero-dependency Node.js file.</p>
-        <div class="meta-line">Single-file Node.js · stdio MCP · MIT</div>
-      </div>
-      <div class="actions">
-        <a class="btn secondary" id="c3-cta" href="creaseray/#en">Open Corner Studio →</a>
-        <a class="text-link" href="https://github.com/roamloop/creaseray">GitHub</a>
+      <a class="card-media" id="c2-media" href="storefront/">
+        <img src="storefront/og-preview.png" alt="Agent Storefront exact SKU quote studio preview" width="1200" height="630">
+      </a>
+      <div class="card-body">
+        <div>
+          <span class="tag" id="c2-tag">v1.0.1 · PYPI &amp; MCP</span>
+          <h2>Agent Storefront</h2>
+          <p id="c2-desc">Give shopping agents exact SKU prices, stock status, shipping, and tax across UCP, ACP preview, and an 8-tool MCP server. Import up to 5,000 SKUs from CSV or JSON offline.</p>
+          <div class="meta-line">Python 3.11+ · Apache-2.0 · <a href="https://pypi.org/project/agent-storefront/1.0.1/">PyPI 1.0.1 ↗</a></div>
+        </div>
+        <div class="actions">
+          <a class="btn" id="c2-cta" href="storefront/">Open Quote Studio →</a>
+          <a class="text-link" href="https://github.com/roamloop/agent-storefront">GitHub</a>
+        </div>
       </div>
     </article>
   </section>
 
   <section class="strip" aria-label="More repositories">
     <div class="mini">
-      <a href="https://github.com/roamloop/roamloop">
-        <h3 id="m1-t">RoamLoop Skills &amp; UCP ↗</h3>
-        <p id="m1-d">Portable Agent Skills and Shopify UCP per-variant offer quoting.</p>
+      <a href="https://github.com/roamloop/hardware-anything">
+        <h3 id="m1-t">Hardware-Anything (preview) ↗</h3>
+        <p id="m1-d">Modbus TCP, MQTT, SCPI, and USB serial experiments. v0.5.0 deferred.</p>
       </a>
     </div>
     <div class="mini">
@@ -356,32 +371,27 @@
 </main>
 
 <footer class="wrap">
-  <span>RoamLoop · 漫游回路 · Open-source real-world infrastructure for AI</span>
-  <span><a href="https://github.com/roamloop">github.com/roamloop</a> · <a href="SHA256SUMS">SHA256SUMS</a></span>
+  <span>RoamLoop · 漫游回路 · Apache-2.0 open-source tools</span>
+  <span><a href="https://github.com/roamloop">github.com/roamloop</a> · <a href=".well-known/ai-catalog.json">ai-catalog.json</a> · <a href="llms.txt">llms.txt</a></span>
 </footer>
 
 <script>
 (() => {
   const T = {
     en: {
-      title: "RoamLoop · Real-World Tools for AI Agents",
+      title: "RoamLoop · Real-world tools for AI agents",
       heroTitle: "Real-world tools for AI agents.",
-      heroSub: "Zero-dependency open-source software connecting agents to storefront catalogs, physical hardware buses, and 3D displays — try directly in your browser or run locally over MCP.",
-      c1Tag: "LIVE STUDIO · v0.2.0",
-      c1Desc: "Give shopping agents exact variant prices, stock, shipping, and tax across UCP, ACP preview, and an 8-tool MCP server. Import up to 5,000 SKUs from CSV or JSON with zero runtime dependencies.",
-      c1Cta: "Open Quote Studio →",
-      c1Href: "storefront/",
-      c1Study: "6-shop study ↗",
-      c2Tag: "CLI · MCP · OPENMHS",
-      c2Desc: "Give Claude Code, Codex, and Cursor direct read/act tools for cameras, USB serial/ESP32, SCPI lab instruments, Modbus TCP, MQTT 3.1.1, and STS3215 servos.",
-      c2Cta: "Try Modbus Decoder →",
-      c2Href: "meter/",
-      c3Tag: "LIVE STUDIO · v0.3.0",
-      c3Desc: "Turn any photograph or OBJ mesh into an L-corner 3D display strip, printable A4 fold proof, or offline shareable studio in one zero-dependency Node.js file.",
-      c3Cta: "Open Corner Studio →",
-      c3Href: "creaseray/#en",
-      m1T: "RoamLoop Skills & UCP ↗",
-      m1D: "Portable Agent Skills and Shopify UCP per-variant offer quoting.",
+      heroSub: "Open-source browser studios and local MCP servers for 3D corner displays and exact storefront quoting — try instantly in your browser with zero setup.",
+      c1Tag: "v1.1.0 · WEBGL 2 & MCP",
+      c1Desc: "Turn any photo or OBJ into a naked-eye 3D L-corner billboard, 16:9 / 9:16 loop, dual-panel LED strip, or printable A4/Letter fold card. Photos stay in your browser.",
+      c1Cta: "Open Corner Studio →",
+      c1Href: "creaseray/#en",
+      c2Tag: "v1.0.1 · PYPI & MCP",
+      c2Desc: "Give shopping agents exact SKU prices, stock status, shipping, and tax across UCP, ACP preview, and an 8-tool MCP server. Import up to 5,000 SKUs from CSV or JSON offline.",
+      c2Cta: "Open Quote Studio →",
+      c2Href: "storefront/",
+      m1T: "Hardware-Anything (preview) ↗",
+      m1D: "Modbus TCP, MQTT, SCPI, and USB serial experiments. v0.5.0 deferred.",
       m2T: "Order Sync (Reconcile) ↗",
       m2D: "Cross-system order and fulfillment synchronization for Shopify and 3PL.",
       m3T: "RoamLoop Lab ↗",
@@ -392,22 +402,17 @@
     zh: {
       title: "漫游回路 RoamLoop · 面向 AI 智能体的现实世界工具",
       heroTitle: "让 AI 智能体直连真实世界。",
-      heroSub: "零依赖开源工具与浏览器实操台，帮助智能体直接接入电商商品目录、物理硬件总线与裸眼 3D 转角屏——点开即试，或本地一键接入 MCP。",
-      c1Tag: "在线可用 · v0.2.0",
-      c1Desc: "让购物 Agent 跨 UCP、ACP 预览与 8 工具 MCP 精准读取规格价格、库存、运费与税费。支持导入最高 5,000 个 SKU 的 CSV/JSON，零第三方运行时依赖。",
-      c1Cta: "打开报价试算台 →",
-      c1Href: "storefront/#zh",
-      c1Study: "六站实测报告 ↗",
-      c2Tag: "CLI · MCP · OPENMHS",
-      c2Desc: "让 Claude Code、Codex 与 Cursor 直接读写摄像头、USB 串口/ESP32、SCPI 仪器、Modbus TCP、MQTT 3.1.1 与 STS3215 舵机。",
-      c2Cta: "试用 Modbus 解码器 →",
-      c2Href: "meter/#zh",
-      c3Tag: "在线可用 · v0.3.0",
-      c3Desc: "单文件零依赖 Node.js，把照片或 OBJ 模型直接转为转角巨幕双屏片源、A4 折纸卡或离线分享影棚。",
-      c3Cta: "打开转角影棚 →",
-      c3Href: "creaseray/#zh",
-      m1T: "RoamLoop Skills 与 UCP ↗",
-      m1D: "跨客户端 Agent Skill 市场与 Shopify UCP 按规格实时报价。",
+      heroSub: "零依赖开源工具与浏览器实操台，专注裸眼 3D 转角屏与精确电商 SKU 报价——点开即试，或本地一键接入 MCP。",
+      c1Tag: "v1.1.0 · WEBGL 2 与 MCP",
+      c1Desc: "拖入一张照片或 OBJ 模型，直接生成裸眼 3D 转角破框、16:9 / 9:16 短片、双屏 LED 片源与可折叠 A4/Letter 纸样。图片全程在浏览器本地处理。",
+      c1Cta: "打开转角影棚 →",
+      c1Href: "creaseray/#zh",
+      c2Tag: "v1.0.1 · PYPI 与 MCP",
+      c2Desc: "让购物 Agent 跨 UCP、ACP 预览与 8 工具 MCP 精确读取 SKU 价格、库存、运费与税费。离线导入最高 5,000 个规格 CSV/JSON。",
+      c2Cta: "打开报价试算台 →",
+      c2Href: "storefront/#zh",
+      m1T: "Hardware-Anything（预览）↗",
+      m1D: "Modbus TCP、MQTT、SCPI 与 USB 串口实验（v0.5.0 暂缓）。",
       m2T: "跨系统履约同步 (Reconcile) ↗",
       m2D: "面向 AI 电商代理的 Shopify 与 3PL 仓储订单状态同步。",
       m3T: "RoamLoop Lab ↗",
@@ -428,15 +433,12 @@
     $("c1-desc").textContent = d.c1Desc;
     $("c1-cta").textContent = d.c1Cta;
     $("c1-cta").href = d.c1Href;
-    $("c1-study").textContent = d.c1Study;
+    $("c1-media").href = d.c1Href;
     $("c2-tag").textContent = d.c2Tag;
     $("c2-desc").textContent = d.c2Desc;
     $("c2-cta").textContent = d.c2Cta;
     $("c2-cta").href = d.c2Href;
-    $("c3-tag").textContent = d.c3Tag;
-    $("c3-desc").textContent = d.c3Desc;
-    $("c3-cta").textContent = d.c3Cta;
-    $("c3-cta").href = d.c3Href;
+    $("c2-media").href = d.c2Href;
     $("m1-t").textContent = d.m1T;
     $("m1-d").textContent = d.m1D;
     $("m2-t").textContent = d.m2T;
